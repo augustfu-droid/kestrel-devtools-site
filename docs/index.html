@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel DevTools — Local-First AI Developer Tools, Public Data APIs &amp; Technical Monographs</title>
+  <meta name="description" content="Independent software studio building zero-dependency local AI coding tools (TokenGuard, ChatVault MD), browserless public-API data pipelines, and bilingual technical monographs." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121a2b;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "PingFang SC", sans-serif;
+      background: radial-gradient(circle at top, #152340 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 48px 0 36px; max-width: 780px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+      color: var(--accent); font-size: 13px; font-weight: 600;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; transition: opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #22c55e); color: #04111d; }
+    .btn-warm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b0f02; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    h2 { font-size: 26px; margin: 52px 0 18px; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 36px rgba(56,189,248,0.12); }
+    .card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card h3 { margin: 6px 0 8px; font-size: 19px; }
+    .price { font-size: 26px; font-weight: 800; color: var(--green); margin: 8px 0 12px; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    ul { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+    li { margin-bottom: 6px; }
+    .legal-box {
+      margin-top: 52px; padding: 24px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .legal-box h3 { margin: 0 0 10px; font-size: 18px; }
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Kestrel <span>DevTools</span></a>
+      <div class="nav-links">
+        <a href="#software">Developer Tools</a>
+        <a href="#books">Technical Monographs</a>
+        <a href="#apis">Data APIs &amp; n8n</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="#support">Support</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="badge">Independent Software Studio · Zero Telemetry · Instant Digital Delivery</span>
+      <h1>Local-first AI developer tools, public-API data pipelines &amp; technical monographs.</h1>
+      <p class="sub">
+        Kestrel DevTools builds lightweight, privacy-preserving tools for software engineers and AI builders — from zero-dependency CLI &amp; IDE token budgeting tools to rigorous, DRM-free bilingual technical e-books.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#software">Explore Software Tools</a>
+        <a class="btn btn-warm" href="#books">Browse Technical Monographs</a>
+        <a class="btn btn-ghost" href="#apis">11 Apify Data APIs</a>
+      </div>
+    </section>
+
+    <h2 id="software">Developer Software &amp; IDE Extensions</h2>
+    <div class="grid">
+      <div class="card featured">
+        <div>
+          <img src="./media/preview-banner.png" alt="TokenGuard CLI, MCP Server and VS Code Extension Preview" />
+          <div class="tag">CLI · MCP Server · VS Code / Cursor Extension</div>
+          <h3>TokenGuard Pro</h3>
+          <div class="price">$19 <span>one-time perpetual license · MIT free core</span></div>
+          <p>Stop burning AI coding tokens blindly. Zero-dependency local CLI, stdio MCP server (<code>tokenguard-mcp</code>), and VS Code / Cursor / Windsurf extension.</p>
+          <ul>
+            <li>Free MIT Core: Repo token hog scanner, 10-model USD estimator, full-mode XML/MD context packer &amp; live editor secret diagnostics</li>
+            <li>Pro License ($19 once): 60–85% Skeleton Compression, CI Budget Gate &amp; SARIF 2.1.0 Secret Scanner, local AI spend ledger (3 devices + CI)</li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU" target="_blank" rel="noopener">Buy Pro ($19)</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/tokenguard-mcp" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/vscode-tokenguard" target="_blank" rel="noopener">VS Code .vsix</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">Browser Extension (Chrome / Edge / Firefox)</div>
+          <h3>ChatVault MD Pro</h3>
+          <div class="price">$12 <span>one-time perpetual license · Free MD export</span></div>
+          <p>100% local AI conversation archiver exporting ChatGPT, Claude, and Gemini threads into clean Markdown, Obsidian notes, and portable JSON backups with zero cloud upload.</p>
+          <ul>
+            <li>Free Core: Clean 1-click Markdown export directly in browser</li>
+            <li>Pro License ($12 once): Batch archive, custom Obsidian YAML frontmatter templates &amp; structured JSON export</li>
+            <li>Zero external tracking — your conversations stay strictly on your device</li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms" target="_blank" rel="noopener">Buy Pro ($12)</a>
+          <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="books">DRM-Free Technical Monographs &amp; Study Packs (E-Books)</h2>
+    <div class="grid">
+      <div class="card featured">
+        <div>
+          <img src="./media/spia-promo-banner.png" alt="Structure and Proof in Algorithms 2,315-page Bilingual Monograph" />
+          <div class="tag">Flagship E-Book · Bilingual EN / ZH · 2,315 Pages</div>
+          <h3>Structure and Proof in Algorithms</h3>
+          <div class="price">$29 <span>one-time DRM-free PDF &amp; Markdown pack</span></div>
+          <p>56 proof-first English–Chinese bilingual units &amp; 846 solved exercises spanning combinatorial search, graphs, matroids, parsing, context-free languages, and SSA compiler construction. <em>(Unofficial, independently written study text — not affiliated with or endorsed by D. E. Knuth or Addison-Wesley.)</em></p>
+          <ul>
+            <li>Complete 2,315-page PDF (2,621 bookmarks) + all 4 standalone Volume PDFs</li>
+            <li>6.72 MB complete bilingual Markdown edition + reader &amp; reference guides</li>
+            <li>Download our 62-page Free Sample PDF before purchasing</li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-warm" href="https://augustfu-droid.github.io/structure-and-proof-in-algorithms-sample/Structure-and-Proof-in-Algorithms-Free-Sample.pdf" target="_blank" rel="noopener">Free 62p Sample PDF</a>
+          <a class="btn btn-ghost" href="https://augustfu-droid.github.io/structure-and-proof-in-algorithms-sample/" target="_blank" rel="noopener">56-Unit Syllabus</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">Quantitative Finance · E-Book + Code</div>
+          <h3>Code-Driven Financial Math &amp; AI Risk</h3>
+          <div class="price">$14 <span>235-page HD PDF + Python/NumPy scripts</span></div>
+          <p>Hands-on engineering handbook bridging Black-Scholes, PCA factors, VaR/CVaR, and XGBoost second-order optimization with runnable Python verification and production QA pitfalls.</p>
+          <div class="tag" style="margin-top:16px;">LLM Math · 4-in-1 Deluxe Pack</div>
+          <h3>Whispers of Algorithms v2.0</h3>
+          <div class="price">$19 <span>700+ pages (3 PDFs) + 45-min PPTX</span></div>
+          <p>Probability, high-dimensional geometry, Transformer attention, scaling laws, and RL reasoning budgets with 387-page full exercise solutions workbook.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/finance-math-for-geeks" target="_blank" rel="noopener">Finance Math Repo</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/algorithm-whispers" target="_blank" rel="noopener">Algorithms Repo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">Hardware Architecture · Technical Atlas</div>
+          <h3>Semiconductor Full-Stack Atlas v1.13</h3>
+          <div class="price">$12 <span>143-page public PDF + 13 HD charts</span></div>
+          <p>10-volume engineering atlas covering GAAFET/CFET, High-NA EUV, CoWoS, HBM4, CPO, and AI compute hardware (pure technical edition; zero financial advice).</p>
+          <div class="tag" style="margin-top:16px;">Machine Learning · 108 Lectures</div>
+          <h3>Ink into Stars: ML 108 Lectures</h3>
+          <div class="price">$15 <span>108-chapter offline Markdown study pack</span></div>
+          <p>Complete offline study archive matching our 36-hour 4K video course, including hand-calculated derivations, solved exercises, and English sample chapters.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/chip-industry-fullstack-map" target="_blank" rel="noopener">Chip Atlas Repo</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/ml108" target="_blank" rel="noopener">ML 108 Repo</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="apis">Public Data APIs &amp; Automation Workflows</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">Apify Store · 11 Live Pay-Per-Event Actors</div>
+          <h3>Kestrel Browserless Public-API Suite</h3>
+          <div class="price">$0 <span>start fee · Pay-Per-Event usage pricing</span></div>
+          <p>11 MCP-ready Actors calling strictly official public JSON/RSS APIs: 181-Board ATS Jobs, 6-Board Remote Jobs, Apple App Store Reviews, Apple Podcasts &amp; RSS Host Emails, Substack Newsletters, Product Hunt/HN Launch Radar, arXiv/Crossref/OpenAlex Papers, and <code>llms.txt</code> GEO Auditor.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/kestrel_devtools" target="_blank" rel="noopener">Browse All 11 Apify APIs</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">n8n Workflow Templates · 7 Production JSONs</div>
+          <h3>Kestrel AI Ops n8n Bundle</h3>
+          <div class="price">$19 <span>one-time download · 7 ready-to-import JSONs</span></div>
+          <p>Plug-and-play n8n Slack/Discord/Feishu digest workflows backed by official public APIs with zero hardcoded credentials and zero headless browser overhead.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="https://apify.com/kestrel_devtools" target="_blank" rel="noopener">View API Docs</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="support" class="legal-box">
+      <h3>Customer Support, Licensing &amp; Policies</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+        All digital software licenses and DRM-free e-books are delivered instantaneously upon purchase. Checkout, invoicing, and global VAT/sales tax compliance are handled by our Merchant of Record (<strong>Creem</strong>). For license support, invoice inquiries, or 14-day refund requests, open a support ticket via <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues" style="color:var(--accent);">GitHub Support Issues</a> or reply to your Creem order receipt email with your Order ID — responses within 24–48 business hours.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-ghost" href="./terms.html">Terms of Service</a>
+        <a class="btn btn-ghost" href="./refund.html">14-Day Refund Policy</a>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Kestrel DevTools</strong> · Independent Software &amp; Technical Publishing</div>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a> ·
+        <a href="./terms.html">Terms of Service</a> ·
+        <a href="./refund.html">Refund Policy</a> ·
+        <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
