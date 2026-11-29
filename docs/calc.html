@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
+  <title>AI Token Cost Calculator &amp; Secret Leak Redactor — Kestrel DevTools</title>
+  <meta name="description" content="100% browser-local AI Token cost estimator (10 models) and pre-prompt API key redactor enforced by CSP connect-src 'none'. Zero server upload." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121a2b;
+      --surface-2: #172238;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #152340 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 76px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: #04111d; }
+    .sep { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+
+    .hero { padding: 34px 0 22px; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.38);
+      color: #86efac; font-size: 13px; font-weight: 700;
+    }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 14px 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 15.5px; margin: 0; max-width: 860px; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-top: 20px;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn, button.action-btn {
+      display: inline-block; text-decoration: none; cursor: pointer;
+      padding: 9px 15px; border-radius: 9px; font-weight: 700; font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      transition: opacity 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover, button.action-btn:hover { opacity: 0.92; border-color: var(--accent); }
+    .btn-primary, button.action-btn.primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e); color: #04111d; border-color: transparent;
+    }
+    .btn-warm, button.action-btn.warm {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b0f02; border-color: transparent;
+    }
+    button.action-btn.danger { color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+
+    textarea#inputBox {
+      width: 100%; min-height: 210px; resize: vertical;
+      background: #080c15; color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55;
+      outline: none;
+    }
+    textarea#inputBox:focus { border-color: var(--accent); }
+    .drop-hint {
+      margin-top: 8px; font-size: 12.5px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
+    }
+    .controls-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+      margin-top: 16px;
+    }
+    .ctrl-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .ctrl-box label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .ctrl-box select, .ctrl-box input[type="number"] {
+      width: 100%; background: #080c15; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 14px; font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+    .kpi.ok { border-color: rgba(34,197,94,0.45); }
+    .kpi.ok .kpi-val { color: var(--green); }
+    .kpi.alert { border-color: rgba(239,68,68,0.65); background: rgba(239,68,68,0.08); }
+    .kpi.alert .kpi-val { color: #fca5a5; }
+    .kpi.savings .kpi-val { color: var(--accent); }
+
+    .findings {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid rgba(239,68,68,0.5); background: rgba(127,29,29,0.18);
+      display: none;
+    }
+    .findings.visible { display: block; }
+    .findings ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #fecaca; }
+    .findings code { background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 5px; color: #fde68a; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .bar-bg { width: 88px; height: 7px; background: #080c15; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .bar-fill { height: 100%; background: var(--green); border-radius: 99px; }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.danger { background: var(--red); }
+
+    .cta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 26px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--accent); }
+    .card h3 { margin: 4px 0 8px; font-size: 19px; }
+    .card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .disclaimer {
+      margin-top: 26px; padding: 18px 20px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 13px; color: var(--muted);
+    }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    .status-toast { font-size: 12.5px; color: var(--green); font-weight: 700; min-height: 18px; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = localStorage.getItem('kestrel_lang');
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        var mode = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? 'AI Token 账单测算与提示词密钥脱敏自检器 — Kestrel DevTools'
+          : 'AI Token Cost Calculator & Secret Leak Redactor — Kestrel DevTools';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Kestrel <span>DevTools</span></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="active" href="./calc.html"><span class="en">Free Token Calc</span><span class="zh">免费算 Token</span></a>
+          <a href="./#software"><span class="en">Tools</span><span class="zh">开发工具</span></a>
+          <a href="./#books"><span class="en">Books</span><span class="zh">技术专著</span></a>
+          <a href="./sample/" target="_blank" rel="noopener"><span class="en">62p Sample</span><span class="zh">62 页试读</span></a>
+          <a href="./privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="trust-pill">
+        <span class="en">🔒 100% Browser-Local · CSP Network Lock Enforced (connect-src 'none') · Zero Server Upload</span>
+        <span class="zh">🔒 100% 浏览器纯本地运算 · 硬件级 CSP 禁网锁死 (connect-src 'none') · 零数据上传</span>
+      </div>
+      <h1>
+        <span class="en">AI Token Cost Calculator &amp; Pre-Prompt Secret Leak Redactor</span>
+        <span class="zh">AI Token 账单测算与提示词密钥脱敏自检器</span>
+      </h1>
+      <p class="sub">
+        <span class="en">Paste any prompt, source file, or <code>.env</code> snippet to instantly compare 10 LLM API costs (Claude 4, GPT-4.1, o3, Gemini 2.5, DeepSeek V3/R1), catch accidental API key leaks line-by-line, and copy a safe redacted copy. Your text never leaves RAM.</span>
+        <span class="zh">把提示词、源码片段或配置贴在下方，即时估算 Claude 4 / GPT-4.1 / o3 / Gemini 2.5 / DeepSeek V3/R1 等 10 大模型的 Token 消耗与月度账单，并逐行扫描可能误贴的 API 密钥、一键自动脱敏复制。全程零联网、不写缓存。</span>
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button type="button" class="action-btn warm" id="demoBtn">
+            <span class="en">Load Synthetic Demo (with Mock Keys)</span>
+            <span class="zh">载入模拟测试代码（含假密钥示例）</span>
+          </button>
+          <label class="action-btn" style="cursor:pointer;">
+            <input type="file" id="fileInput" multiple accept=".txt,.md,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.go,.rs,.java,.c,.cpp,.h,.json,.yaml,.yml,.toml,.sh,.sql,.html,.css,.env,.example" style="display:none;" />
+            <span class="en">Open Local File(s)</span>
+            <span class="zh">读取本地代码文件</span>
+          </label>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="action-btn primary" id="redactCopyBtn">
+            <span class="en">Redact Secrets &amp; Copy Safe Text</span>
+            <span class="zh">一键自动脱敏并复制安全文本</span>
+          </button>
+          <button type="button" class="action-btn danger" id="clearBtn">
+            <span class="en">Clear RAM</span>
+            <span class="zh">清空内容</span>
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="inputBox"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="Paste prompt, Markdown, or source code here (or drag & drop a local file)... / 在此粘贴需要发给大模型的提示词、代码或日志（支持直接拖入本地文件）..."></textarea>
+
+      <div class="drop-hint">
+        <span>
+          <span class="en">Offline guarantee: CSP blocks all fetch/XHR/forms in this page; nothing is stored in localStorage or cookies.</span>
+          <span class="zh">隐私铁律：页面已启用浏览器内核级 CSP 断网锁死（<code>F12</code> 网络面板可见零外发请求），输入文本不存浏览器本地缓存。</span>
+        </span>
+        <span class="status-toast" id="toastMsg"></span>
+      </div>
+
+      <div class="controls-row">
+        <div class="ctrl-box">
+          <label for="fileType">
+            <span class="en">Content Type (Token Calibration)</span>
+            <span class="zh">内容类型（用于校准分词密度）</span>
+          </label>
+          <select id="fileType">
+            <option value=".ts">Source Code / JSON (Code ~3.5 chars/tok)</option>
+            <option value=".md">Prose / Markdown / Prompt (~4.0 chars/tok)</option>
+          </select>
+        </div>
+        <div class="ctrl-box">
+          <label for="outTokens">
+            <span class="en">Expected Output Tokens per Reply</span>
+            <span class="zh">单次预计模型输出 Token 数</span>
+          </label>
+          <input type="number" id="outTokens" min="0" max="200000" step="100" value="1200" />
+        </div>
+        <div class="ctrl-box">
+          <label for="callsPerDay">
+            <span class="en">Calls per Day (30-Day Monthly Projection)</span>
+            <span class="zh">每日调用次数（按 30 天估算月账单）</span>
+          </label>
+          <input type="number" id="callsPerDay" min="1" max="100000" step="1" value="50" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label"><span class="en">Estimated Input Tokens</span><span class="zh">输入 Token 估算</span></div>
+          <div class="kpi-val" id="kpiTokens">0</div>
+          <div class="kpi-sub" id="kpiChars">0 chars · 0 CJK · 0 lines</div>
+        </div>
+        <div class="kpi ok" id="kpiSecretCard">
+          <div class="kpi-label"><span class="en">Secret Leak Scan</span><span class="zh">密钥安全自检</span></div>
+          <div class="kpi-val" id="kpiSecrets">0</div>
+          <div class="kpi-sub" id="kpiSecretsSub"><span class="en">No common secret patterns detected</span><span class="zh">暂未检出常见明文密钥特征</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label"><span class="en">Monthly Spend Range (30d)</span><span class="zh">10 模型月账单区间（30天）</span></div>
+          <div class="kpi-val" id="kpiMonthly">$0.00</div>
+          <div class="kpi-sub" id="kpiMonthlySub"><span class="en">DeepSeek V3 vs Claude Opus 4</span><span class="zh">最省模型 vs 旗舰重型模型</span></div>
+        </div>
+        <div class="kpi savings">
+          <div class="kpi-label"><span class="en">Est. Monthly Savings (TokenGuard 65% Cut)</span><span class="zh">TokenGuard 骨架压缩预计月省</span></div>
+          <div class="kpi-val" id="kpiSavings">$0.00</div>
+          <div class="kpi-sub"><span class="en">On Claude Sonnet 4 / GPT-4.1 workflows</span><span class="zh">按输入体积压缩 65%（Sonnet 4 口径）</span></div>
+        </div>
+      </div>
+
+      <div class="findings" id="findingsBox">
+        <strong>
+          <span class="en">⚠️ Potential Sensitive Credentials Detected — click "Redact Secrets &amp; Copy Safe Text" before pasting to any AI chat:</span>
+          <span class="zh">⚠️ 检出疑似敏感凭据 — 发给大模型前建议先点击「一键自动脱敏并复制安全文本」：</span>
+        </strong>
+        <ul id="findingsList"></ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="en">Model</span><span class="zh">模型名称</span></th>
+              <th><span class="en">In / Out ($ per 1M)</span><span class="zh">输入/输出单价 ($/1M)</span></th>
+              <th><span class="en">Context Window Fit</span><span class="zh">上下文窗口占比</span></th>
+              <th><span class="en">Single Call</span><span class="zh">单次费用</span></th>
+              <th><span class="en">30-Day Monthly</span><span class="zh">月估费用</span></th>
+              <th><span class="en">With TokenGuard (-65% Input)</span><span class="zh">配合骨架压缩后/月</span></th>
+            </tr>
+          </thead>
+          <tbody id="pricingBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="cta-grid">
+      <div class="card featured">
+        <div>
+          <div class="tag"><span class="en">Automate This Across Your Whole Repo</span><span class="zh">不止算单段文本 — 一键全仓扫描与省流</span></div>
+          <h3>
+            <span class="en">TokenGuard Pro ($19 One-Time)</span>
+            <span class="zh">TokenGuard Pro · 本地全仓审计与 65%–85% 压缩 ($19 买断)</span>
+          </h3>
+          <p class="en">Instead of copying snippets by hand, run <code>npx tokenguard-mcp scan .</code> across entire codebases, plug it straight into Claude Code / Cursor / Windsurf as a zero-dep MCP server, and enforce CI secret &amp; budget gates (SARIF 2.1.0 + AST skeleton compression).</p>
+          <p class="zh">厌倦了手工复制一段段检查？直接用本地 <code>npx tokenguard-mcp scan .</code> 一秒扫穿整个项目谁最烧 Token，接入 Claude Code / Cursor / Windsurf 的 MCP 服务，并在 CI 流水线自动拦截密钥与预算超标（一次买断永久授权，MIT 核心免费开源）。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU" target="_blank" rel="noopener"><span class="en">Get TokenGuard Pro ($19)</span><span class="zh">购买 Pro 买断版 ($19)</span></a>
+          <a class="btn" href="https://github.com/augustfu-droid/tokenguard-mcp" target="_blank" rel="noopener">GitHub (MIT Core)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag"><span class="en">Flagship 2,315-Page Bilingual Monograph</span><span class="zh">镇店旗舰 · 2,315 页英中双语专著</span></div>
+          <h3>
+            <span class="en">Structure and Proof in Algorithms</span>
+            <span class="zh">《算法的结构与证明》+ 62 页免费试读</span>
+          </h3>
+          <p class="en">56 proof-first units &amp; 846 solved exercises spanning combinatorial search, matroids, parsing, CFL theory &amp; SSA compilers. Read the free 62-page sample PDF right in your browser or grab the DRM-free 4-volume edition.</p>
+          <p class="zh">56 节英中对照单元、846 道手算级全解习题，覆盖组合搜索、图流、拟阵、上下文无关语言、LR 分析与 SSA 编译器。先看 62 页全免费试读，再决定是否入手完整四卷典藏版。</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-warm" href="./sample/" target="_blank" rel="noopener"><span class="en">Free 62p Sample PDF</span><span class="zh">免费 62 页试读</span></a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_2aSj4jUd8FreAwWjGWk1To" target="_blank" rel="noopener"><span class="en">Buy Full Edition ($29)</span><span class="zh">购完整版 ($29)</span></a>
+          <a class="btn" href="./#books"><span class="en">All 5 Books</span><span class="zh">全部 5 套书</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <p class="en" style="margin:0;">
+        <strong>Security &amp; Estimation Notice (Provided "AS-IS"):</strong> This calculator executes 100% inside your browser under a strict Content-Security-Policy (<code>connect-src 'none'; form-action 'none'</code>). No input text, files, or redaction results are transmitted, logged, or persisted in browser storage. Secret detection uses heuristic regular expressions for common credential prefixes and does not guarantee exhaustive detection of custom secrets. Token counts and USD estimates are BPE-calibrated approximations based on public standard API tiers; always verify actual billing with your model provider.
+      </p>
+      <p class="zh" style="margin:0;">
+        <strong>安全与估算边界声明（按“原样”免费提供）：</strong>本工具完全在您本机浏览器内存中运行，并通过 HTML 内容安全策略强制禁止联网请求与表单外发（<code>connect-src 'none'; form-action 'none'</code>），绝不采集、记录或缓存在您粘贴的任何文本与代码。密钥扫描基于常见公开凭据前缀的启发式规则匹配，不能替代完整人工代码审计；Token 数量与美元账单均为结合中英文/代码密度及官方标准公开定价的估算参考，实际扣费以各模型厂商后台账单为准。
+      </p>
+    </div>
+
+    <footer>
+      <div>
+        <strong>Kestrel DevTools</strong> ·
+        <span class="en">Independent Software &amp; Technical Publishing</span>
+        <span class="zh">独立软件工具与技术出版</span>
+      </div>
+      <div>
+        <a href="./"><span class="en">Home</span><span class="zh">官网首页</span></a> ·
+        <a href="./privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a> ·
+        <a href="./terms.html"><span class="en">Terms</span><span class="zh">条款</span></a> ·
+        <a href="./refund.html"><span class="en">Refunds</span><span class="zh">退款</span></a> ·
+        <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var MODELS = [
+        { id: 'claude-sonnet-4', label: 'Claude Sonnet 4', inputPer1M: 3.00, outputPer1M: 15.00, contextWindow: 200000 },
+        { id: 'claude-opus-4', label: 'Claude Opus 4', inputPer1M: 15.00, outputPer1M: 75.00, contextWindow: 200000 },
+        { id: 'claude-haiku-3.5', label: 'Claude Haiku 3.5', inputPer1M: 0.80, outputPer1M: 4.00, contextWindow: 200000 },
+        { id: 'gpt-4.1', label: 'GPT-4.1', inputPer1M: 2.00, outputPer1M: 8.00, contextWindow: 1000000 },
+        { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini', inputPer1M: 0.40, outputPer1M: 1.60, contextWindow: 1000000 },
+        { id: 'o3', label: 'OpenAI o3', inputPer1M: 2.00, outputPer1M: 8.00, contextWindow: 200000 },
+        { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', inputPer1M: 1.25, outputPer1M: 10.00, contextWindow: 1000000 },
+        { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 },
+        { id: 'deepseek-v3', label: 'DeepSeek V3', inputPer1M: 0.27, outputPer1M: 1.10, contextWindow: 128000 },
+        { id: 'deepseek-r1', label: 'DeepSeek R1', inputPer1M: 0.55, outputPer1M: 2.19, contextWindow: 128000 }
+      ];
+
+      var SECRET_RULES = [
+        { id: 'AWS_KEY', label: 'AWS Access Key ID', re: /\bAKIA[0-9A-Z]{16}\b/g },
+        { id: 'GITHUB_TOKEN', label: 'GitHub PAT', re: /\b(?:ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|gho_[A-Za-z0-9]{36})\b/g },
+        { id: 'LLM_API_KEY', label: 'OpenAI / Anthropic API Key', re: /\b(?:sk-ant-[A-Za-z0-9_-]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{28,})\b/g },
+        { id: 'PAYMENT_KEY', label: 'Live Payment Key', re: /\b(?:sk_live_[A-Za-z0-9]{20,}|rk_live_[A-Za-z0-9]{20,}|creem_live_[A-Za-z0-9_-]{16,})\b/g },
+        { id: 'GOOGLE_KEY', label: 'Google API Key', re: /\bAIza[0-9A-Za-z\-_]{35}\b/g },
+        { id: 'PEM_PRIVATE_KEY', label: 'Private Key PEM Block', re: /-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/g },
+        { id: 'DB_URI_PASS', label: 'Database URI Credentials', re: /\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis):\/\/[^:\s]+:[^@\s]{4,}@[^\s'"]+/gi },
+        { id: 'BEARER_JWT', label: 'Bearer JWT Token', re: /Bearer\s+eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g }
+      ];
+
+      var inputBox = document.getElementById('inputBox');
+      var fileTypeEl = document.getElementById('fileType');
+      var outTokensEl = document.getElementById('outTokens');
+      var callsPerDayEl = document.getElementById('callsPerDay');
+      var toastMsg = document.getElementById('toastMsg');
+
+      function applyLang(mode, updateUrl) {
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        if (mode !== 'zh' && mode !== 'en') mode = browserZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? 'AI Token 账单测算与提示词密钥脱敏自检器 — Kestrel DevTools'
+          : 'AI Token Cost Calculator & Secret Leak Redactor — Kestrel DevTools';
+        try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === mode);
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', mode);
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+        render();
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang'), true); });
+      });
+
+      function estimateTokens(str, ext) {
+        if (!str) return { tokens: 0, cjk: 0, lines: 0 };
+        var len = str.length;
+        var cjkMatches = str.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g);
+        var cjk = cjkMatches ? cjkMatches.length : 0;
+        var symMatches = str.match(/[{}[\]().,;:+\-*/=<>!&|^~?@#$%\\"`']/g);
+        var sym = symMatches ? symMatches.length : 0;
+        var nonCjk = Math.max(0, len - cjk);
+        var charsPerTok = ext === '.ts' ? 3.5 : 4.0;
+        var density = nonCjk > 0 ? sym / nonCjk : 0;
+        var mult = density > 0.18 ? 1.12 : 1.0;
+        var toks = len === 0 ? 0 : Math.max(1, Math.round((nonCjk / charsPerTok) * mult + cjk * 1.45));
+        return { tokens: toks, cjk: cjk, lines: str.split(/\r?\n/).length };
+      }
+
+      function maskValue(v) {
+        if (v.length <= 12) return '***REDACTED***';
+        return v.slice(0, 6) + '...' + v.slice(-4);
+      }
+
+      function scanSecrets(str) {
+        if (!str) return [];
+        var hits = [];
+        var lines = str.split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          for (var j = 0; j < SECRET_RULES.length; j++) {
+            var r = SECRET_RULES[j];
+            r.re.lastIndex = 0;
+            var m;
+            while ((m = r.re.exec(line)) !== null) {
+              hits.push({ line: i + 1, id: r.id, label: r.label, preview: maskValue(m[0]) });
+            }
+          }
+        }
+        return hits;
+      }
+
+      function fmtUsd(v) {
+        if (v === 0) return '$0.00';
+        if (v < 0.01) return '$' + v.toFixed(4);
+        if (v < 10) return '$' + v.toFixed(2);
+        return '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function render() {
+        var text = inputBox.value || '';
+        var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+        var est = estimateTokens(text, fileTypeEl.value);
+        var outTok = Math.max(0, Number(outTokensEl.value) || 0);
+        var cpd = Math.max(1, Number(callsPerDayEl.value) || 1);
+        var secrets = scanSecrets(text);
+
+        document.getElementById('kpiTokens').textContent = est.tokens.toLocaleString();
+        document.getElementById('kpiChars').textContent = text.length.toLocaleString() + ' chars · ' + est.cjk.toLocaleString() + ' CJK · ' + est.lines.toLocaleString() + (isZh ? ' 行' : ' lines');
+
+        var sCard = document.getElementById('kpiSecretCard');
+        var sSub = document.getElementById('kpiSecretsSub');
+        var fBox = document.getElementById('findingsBox');
+        var fList = document.getElementById('findingsList');
+        document.getElementById('kpiSecrets').textContent = String(secrets.length);
+
+        if (secrets.length > 0) {
+          sCard.className = 'kpi alert';
+          sSub.textContent = isZh ? '发现敏感凭据！切勿直接粘贴给 AI' : 'Sensitive tokens found! Redact before sending';
+          fBox.className = 'findings visible';
+          fList.innerHTML = secrets.slice(0, 20).map(function (h) {
+            return '<li>Line ' + h.line + ' — <strong>' + escapeHtml(h.label) + '</strong>: <code>' + escapeHtml(h.preview) + '</code></li>';
+          }).join('');
+        } else {
+          sCard.className = 'kpi ok';
+          sSub.textContent = isZh ? '暂未检出常见明文密钥特征' : 'No common secret patterns detected';
+          fBox.className = 'findings';
+          fList.innerHTML = '';
+        }
+
+        var rows = MODELS.map(function (m) {
+          var singleCost = (est.tokens / 1e6) * m.inputPer1M + (outTok / 1e6) * m.outputPer1M;
+          var monthlyCost = singleCost * cpd * 30;
+          var compressedMonthly = (((est.tokens * 0.35) / 1e6) * m.inputPer1M + (outTok / 1e6) * m.outputPer1M) * cpd * 30;
+          var pct = (est.tokens / m.contextWindow) * 100;
+          var barCls = pct > 80 ? 'danger' : (pct > 40 ? 'warn' : '');
+          return { m: m, singleCost: singleCost, monthlyCost: monthlyCost, compressedMonthly: compressedMonthly, pct: pct, barCls: barCls };
+        });
+
+        var minMon = Math.min.apply(null, rows.map(function (r) { return r.monthlyCost; }));
+        var maxMon = Math.max.apply(null, rows.map(function (r) { return r.monthlyCost; }));
+        var sonnet = rows[0];
+        var saved = Math.max(0, sonnet.monthlyCost - sonnet.compressedMonthly);
+
+        document.getElementById('kpiMonthly').textContent = (est.tokens === 0 && outTok === 0) ? '$0.00' : (fmtUsd(minMon) + ' – ' + fmtUsd(maxMon));
+        document.getElementById('kpiMonthlySub').textContent = isZh ? ('日均 ' + cpd + ' 次 × 30 天') : (cpd + ' calls/day × 30 days');
+        document.getElementById('kpiSavings').textContent = fmtUsd(saved);
+
+        document.getElementById('pricingBody').innerHTML = rows.map(function (r) {
+          var w = Math.min(100, Math.max(2, r.pct)).toFixed(0);
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(r.m.label) + '</strong></td>' +
+            '<td>$' + r.m.inputPer1M.toFixed(2) + ' / $' + r.m.outputPer1M.toFixed(2) + '</td>' +
+            '<td><span class="bar-bg"><span class="bar-fill ' + r.barCls + '" style="width:' + (r.pct === 0 ? 0 : w) + '%"></span></span>' + r.pct.toFixed(2) + '%</td>' +
+            '<td>' + fmtUsd(r.singleCost) + '</td>' +
+            '<td><strong>' + fmtUsd(r.monthlyCost) + '</strong></td>' +
+            '<td style="color:#86efac;font-weight:700;">' + fmtUsd(r.compressedMonthly) + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      document.getElementById('demoBtn').addEventListener('click', function () {
+        var fakeOpenAi = ['sk', 'proj', 'SYNTHETIC_DEMO_ONLY_0000111122223333'].join('-');
+        var fakeAws = 'AKIA' + 'IOSFODNN7EXAMPLE';
+        var fakeDb = 'postgresql://demo_user:Sup3rS3cretDemoPass' + '@db.example.internal:5432/analytics';
+        inputBox.value =
+          '// Sample AI Coding Context (100% synthetic demo placeholders)\n' +
+          'const CONFIG = {\n' +
+          '  openaiApiKey: "' + fakeOpenAi + '",\n' +
+          '  awsAccessKeyId: "' + fakeAws + '",\n' +
+          '  databaseUrl: "' + fakeDb + '"\n' +
+          '};\n\n' +
+          'export async function rankPortfolioSignals(rows) {\n' +
+          '  // 请帮我重构这段计算风控因子的代码，检查是否存在零除或样本外数据泄露风险\n' +
+          '  return rows.filter(r => r.volatility > 0).map(r => r.ret / r.volatility);\n' +
+          '}\n';
+        toastMsg.textContent = '';
+        render();
+      });
+
+      document.getElementById('redactCopyBtn').addEventListener('click', function () {
+        var redacted = inputBox.value || '';
+        SECRET_RULES.forEach(function (r) {
+          r.re.lastIndex = 0;
+          redacted = redacted.replace(r.re, '[REDACTED_' + r.id + ']');
+        });
+        inputBox.value = redacted;
+        render();
+        var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(redacted).then(function () {
+            toastMsg.textContent = isZh ? '✅ 已脱敏敏感字段并复制安全文本到剪贴板' : '✅ Redacted & copied safe text to clipboard';
+          }, function () {
+            toastMsg.textContent = isZh ? '✅ 文本框内容已原地脱敏（请全选 Ctrl+C 复制）' : '✅ Redacted in editor (press Ctrl+C to copy)';
+          });
+        } else {
+          toastMsg.textContent = isZh ? '✅ 文本框内容已原地脱敏' : '✅ Redacted in editor';
+        }
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', function () {
+        inputBox.value = '';
+        toastMsg.textContent = '';
+        render();
+      });
+
+      function loadFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        var chunks = [];
+        var idx = 0;
+        function next() {
+          if (idx >= fileList.length) {
+            inputBox.value = chunks.join('\n\n');
+            render();
+            return;
+          }
+          var f = fileList[idx++];
+          var reader = new FileReader();
+          reader.onload = function () {
+            chunks.push('/* === File: ' + f.name + ' === */\n' + String(reader.result || ''));
+            next();
+          };
+          reader.readAsText(f);
+        }
+        next();
+      }
+
+      document.getElementById('fileInput').addEventListener('change', function (e) {
+        loadFiles(e.target.files);
+      });
+      inputBox.addEventListener('dragover', function (e) { e.preventDefault(); });
+      inputBox.addEventListener('drop', function (e) {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          loadFiles(e.dataTransfer.files);
+        }
+      });
+
+      [inputBox, fileTypeEl, outTokensEl, callsPerDayEl].forEach(function (el) {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      applyLang(document.documentElement.getAttribute('data-lang'), false);
+    })();
+  </script>
+</body>
+</html>
