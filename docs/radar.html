@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
+<title>Agent Usage Radar · Kestrel DevTools</title>
+<meta name="description" content="Universal AI Agent Token & AIGC Credit Radar. 28+ agents, IDEs, gateways & AIGC studios. 100% local read-only. Zero-PII." />
+<link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
+<style>
+  :root{
+    --bg:#0a0c10; --bg2:#0f131a; --panel:#121722; --panel2:#161c28;
+    --line:#1f2733; --line2:#2a3444;
+    --fg:#e6edf6; --fg2:#a9b6c8; --fg3:#6f7d92;
+    --accent:#5eead4; --accent2:#38bdf8; --gold:#fbbf24; --pink:#f472b6;
+    --green:#34d399; --red:#f87171;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 15% -10%,rgba(94,234,212,.10),transparent 60%),
+               radial-gradient(1000px 500px at 90% 0%,rgba(56,189,248,.08),transparent 55%),
+               var(--bg);
+    color:var(--fg); font-family:var(--sans); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* Language toggle */
+  html[data-lang="zh"] .en{display:none !important}
+  html[data-lang="en"] .zh{display:none !important}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,12,16,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:22px;height:62px}
+  .brand{font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--fg)}
+  .brand span{color:var(--accent)}
+  .brand:hover{text-decoration:none}
+  .nav-links{display:flex;gap:20px;flex:1;flex-wrap:wrap}
+  .nav-links a{color:var(--fg2);font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--fg);text-decoration:none}
+  .nav-links a.active{color:var(--accent)}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .toggle{
+    background:var(--panel);border:1px solid var(--line2);color:var(--fg2);
+    padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer;font-family:var(--sans);
+    transition:all .15s;
+  }
+  .toggle:hover{color:var(--fg);border-color:var(--accent)}
+  .toggle.active{background:var(--accent);color:#062018;border-color:var(--accent);font-weight:700}
+
+  /* Hero */
+  .hero{padding:64px 0 40px;text-align:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.28);
+    color:var(--accent);padding:7px 14px;border-radius:999px;
+    font-size:12.5px;font-weight:600;letter-spacing:.2px;margin-bottom:22px;
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  h1.hero-title{
+    font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 18px;
+    font-weight:800;letter-spacing:-.5px;
+    background:linear-gradient(180deg,#fff 0%,#b8c6d8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{max-width:820px;margin:0 auto 26px;color:var(--fg2);font-size:16px}
+  .hero-sub code{background:var(--panel);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:13.5px;color:var(--accent);border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:900px;margin:0 auto 30px}
+  .chip{
+    background:var(--panel);border:1px solid var(--line);color:var(--fg2);
+    padding:4px 10px;border-radius:6px;font-size:12px;font-family:var(--mono);
+  }
+  .chip.hot{border-color:rgba(94,234,212,.35);color:var(--accent)}
+
+  /* Code box */
+  .codebox{
+    max-width:640px;margin:0 auto;text-align:left;
+    background:var(--panel);border:1px solid var(--line2);border-radius:12px;
+    overflow:hidden;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  }
+  .codebox .bar{
+    display:flex;align-items:center;gap:6px;padding:10px 14px;
+    background:var(--panel2);border-bottom:1px solid var(--line);
+  }
+  .codebox .bar i{width:10px;height:10px;border-radius:50%;background:#3a4557;display:inline-block}
+  .codebox .bar i:nth-child(1){background:#f87171}
+  .codebox .bar i:nth-child(2){background:#fbbf24}
+  .codebox .bar i:nth-child(3){background:#34d399}
+  .codebox .bar span{margin-left:8px;font-size:12px;color:var(--fg3);font-family:var(--mono)}
+  .codebox pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:13.5px;color:var(--fg);overflow-x:auto}
+  .codebox pre .c{color:var(--fg3)}
+  .codebox pre .k{color:var(--accent)}
+  .codebox pre .s{color:var(--gold)}
+
+  /* Sections */
+  section{padding:56px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);margin:0 0 10px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{color:var(--fg2);margin:0;font-size:15px;max-width:720px;margin-left:auto;margin-right:auto}
+  .eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+
+  /* Benchmark */
+  .bench{background:linear-gradient(180deg,transparent,rgba(94,234,212,.03),transparent)}
+  .bench-toolbar{display:flex;justify-content:center;gap:8px;margin-bottom:26px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:26px}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;
+    position:relative;overflow:hidden;
+  }
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .stat .label{font-size:12px;color:var(--fg3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:10px}
+  .stat .big{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.5px;line-height:1.1;font-family:var(--mono)}
+  .stat .big.green{color:var(--green)}
+  .stat .big.gold{color:var(--gold)}
+  .stat .big.pink{color:var(--pink)}
+  .stat .sub{font-size:13px;color:var(--fg2);margin-top:8px}
+  .stat .sub b{color:var(--fg)}
+
+  .breakdown{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .breakdown h3{margin:0 0 18px;font-size:15px;color:var(--fg2);font-weight:600;letter-spacing:.3px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 130px;gap:14px;align-items:center;margin-bottom:12px;font-size:13px}
+  .bar-row .name{color:var(--fg);font-weight:600}
+  .bar-track{height:9px;background:var(--bg2);border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .bar-row .val{text-align:right;font-family:var(--mono);color:var(--fg2);font-size:12.5px}
+  .bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#38bdf8,#818cf8)}
+  .bar-row:nth-child(3) .bar-fill{background:linear-gradient(90deg,#f472b6,#fb7185)}
+  .bar-row:nth-child(4) .bar-fill{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .bar-row:nth-child(5) .bar-fill{background:linear-gradient(90deg,#34d399,#10b981)}
+  .bar-row:nth-child(6) .bar-fill{background:linear-gradient(90deg,#a78bfa,#8b5cf6)}
+  .bar-row:nth-child(7) .bar-fill{background:linear-gradient(90deg,#22d3ee,#06b6d4)}
+  .bar-row:nth-child(8) .bar-fill{background:linear-gradient(90deg,#f97316,#ef4444)}
+  .bench-note{margin-top:18px;font-size:12px;color:var(--fg3);text-align:center}
+
+  /* Matrix */
+  .matrix-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table.matrix{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
+  table.matrix th,table.matrix td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  table.matrix thead th{background:var(--panel2);color:var(--fg2);font-weight:700;font-size:12.5px;letter-spacing:.3px;text-transform:uppercase}
+  table.matrix thead th.us{color:var(--accent)}
+  table.matrix td:first-child{color:var(--fg);font-weight:600}
+  table.matrix td.us{background:rgba(94,234,212,.05);color:var(--accent);font-weight:700}
+  table.matrix tbody tr:hover{background:rgba(255,255,255,.02)}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:var(--fg3)}
+  .partial{color:var(--gold)}
+
+  /* Pricing */
+  .pricing{background:linear-gradient(180deg,transparent,rgba(56,189,248,.03),transparent)}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:900px;margin:0 auto}
+  .tier{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .tier.featured{border-color:rgba(94,234,212,.5);box-shadow:0 0 0 1px rgba(94,234,212,.15),0 30px 80px -30px rgba(94,234,212,.25)}
+  .tier .badge{
+    position:absolute;top:-11px;left:24px;background:var(--accent);color:#062018;
+    font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.5px;
+  }
+  .tier h3{margin:0 0 6px;font-size:18px;font-weight:800}
+  .tier .tagline{color:var(--fg3);font-size:13px;margin-bottom:18px}
+  .tier .price{font-size:38px;font-weight:800;letter-spacing:-1px;font-family:var(--mono);line-height:1}
+  .tier .price small{font-size:14px;color:var(--fg3);font-weight:500;letter-spacing:0;font-family:var(--sans)}
+  .tier .reg{color:var(--fg3);font-size:13px;margin-top:6px}
+  .tier .reg s{color:var(--fg3)}
+  .tier ul{list-style:none;padding:0;margin:20px 0;flex:1}
+  .tier ul li{padding:7px 0;font-size:13.5px;color:var(--fg2);display:flex;gap:9px;align-items:flex-start}
+  .tier ul li::before{content:"✓";color:var(--accent);font-weight:800;flex-shrink:0}
+  .tier ul li code{font-family:var(--mono);font-size:12px;background:var(--bg2);padding:1px 5px;border-radius:4px;color:var(--accent)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;
+    border:1px solid var(--line2);background:var(--panel2);color:var(--fg);
+    cursor:pointer;transition:all .15s;text-decoration:none;
+  }
+  .btn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#062018;border-color:var(--accent)}
+  .btn.primary:hover{background:#7ff0dd;color:#062018}
+  .btn.block{width:100%}
+  .trial-note{
+    text-align:center;margin-top:22px;font-size:13px;color:var(--fg2);
+    background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.25);
+    padding:12px 18px;border-radius:10px;max-width:640px;margin-left:auto;margin-right:auto;
+  }
+  .trial-note b{color:var(--gold)}
+
+  /* Footer */
+  footer.site{border-top:1px solid var(--line);padding:32px 0;margin-top:20px;color:var(--fg3);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--fg2)}
+  .foot .brand{font-size:15px}
+
+  @media(max-width:720px){
+    .nav{height:auto;padding:12px 0;flex-wrap:wrap;gap:12px}
+    .nav-links{order:3;width:100%;gap:14px}
+    .bar-row{grid-template-columns:110px 1fr 90px;font-size:12px}
+    .hero{padding:40px 0 24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./index.html">Kestrel <span>DevTools</span></a>
+    <nav class="nav-links">
+      <a href="./index.html"><span class="zh">Home / 首页</span><span class="en">Home</span></a>
+      <a href="./calc.html"><span class="zh">Token Calc / 算费器</span><span class="en">Token Calc</span></a>
+      <a href="./radar.html" class="active"><span class="zh">Agent Radar / 用量雷达</span><span class="en">Agent Radar</span></a>
+      <a href="./index.html#tools">MCP / Tools</a>
+      <a href="./index.html#books">Books</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="toggle" id="langToggle" type="button" aria-label="Toggle language">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="pill">
+        <span class="dot"></span>
+        <span class="zh">100% 本地只读 · Host + WSL · 零 PII · 每日自动同步价格</span>
+        <span class="en">100% Local Read-Only · Host + WSL · Zero-PII · Daily Auto-Synced Prices</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="zh">AI 全家桶 Token 与算力积分总账雷达</span>
+        <span class="en">Universal AI Agent Token &amp; AIGC Credit Radar</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="zh">
+          <code>ccusage</code> / <code>tokscale</code> 只统计少数几个英文 CLI。而 <b>Agent Usage Radar</b> 在 Windows / macOS / Linux / WSL 本地扫描
+          <b>28+ AI Agents、IDE、网关与 AIGC 视频/图像工作室</b>，把 Token、积分、缓存命中与等效 API 价值一次性算清。
+        </span>
+        <span class="en">
+          <code>ccusage</code> / <code>tokscale</code> only count a handful of English CLIs. <b>Agent Usage Radar</b> scans
+          <b>28+ AI Agents, IDEs, Gateways &amp; AIGC Video/Image Studios</b> locally across Windows / macOS / Linux / WSL — tokens, credits, cache hits and equivalent API value in one ledger.
+        </span>
+      </p>
+      <div class="chips">
+        <span class="chip hot">Antigravity</span>
+        <span class="chip hot">Codex</span>
+        <span class="chip hot">Claude Code</span>
+        <span class="chip">Nous Hermes</span>
+        <span class="chip hot">Tencent WorkBuddy / CodeBuddy</span>
+        <span class="chip hot">即梦 Dreamina / Jimeng</span>
+        <span class="chip hot">火山方舟 Doubao-Seed</span>
+        <span class="chip hot">MiniMax M3 / H3 / Hailuo</span>
+        <span class="chip">QClaw / OpenClaw</span>
+        <span class="chip">Moonshot Kimi</span>
+        <span class="chip">Roo / Cline / 胜算云 Shengsuan</span>
+        <span class="chip">Cursor</span>
+        <span class="chip">Trae CN</span>
+        <span class="chip">豆包工作</span>
+        <span class="chip">通义灵码</span>
+        <span class="chip">Kiro</span>
+      </div>
+
+      <div class="codebox">
+        <div class="bar"><i></i><i></i><i></i><span>quickstart.sh</span></div>
+<pre><span class="c"># 1. Scan every local agent, IDE &amp; AIGC studio</span>
+<span class="k">npx</span> agent-usage-radar scan
+
+<span class="c"># 2. Generate the offline HTML dashboard</span>
+<span class="k">agent-radar</span> html
+
+<span class="c"># 3. Refresh the daily price catalog</span>
+<span class="k">agent-radar</span> sync-prices
+
+<span class="c"># 4. Expose the ledger to any MCP client</span>
+<span class="k">agent-radar</span> mcp</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK / DOGFOODING -->
+  <section class="bench">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="zh">真实匿名工作站基准</span><span class="en">Real Anonymized Workstation Benchmark</span></div>
+        <h2><span class="zh">我们自己的工程工作站，就是最好的证明</span><span class="en">Our own engineering workstation is the proof</span></h2>
+        <p><span class="zh">以下数字来自 Kestrel DevTools 工程工作站的真实审计（Host + WSL:Ubuntu），已完全匿名化。</span><span class="en">Numbers below are from a real audit on a Kestrel DevTools engineering workstation (Host + WSL:Ubuntu), fully anonymized.</span></p>
+      </div>
+
+      <div class="bench-toolbar">
+        <button class="toggle active" id="curUSD" type="button">$ USD</button>
+        <button class="toggle" id="curRMB" type="button">¥ RMB</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="label"><span class="zh">审计 Token 总量</span><span class="en">Tokens Audited</span></div>
+          <div class="big">14.74B+</div>
+          <div class="sub"><span class="zh">Host + <b>WSL:Ubuntu</b> 全量扫描，耗时 <b>8.2s</b></span><span class="en">Host + <b>WSL:Ubuntu</b> full scan in <b>8.2s</b></span></div>
+        </div>
+        <div class="stat">
+          <div class="label"><span class="zh">等效 API 价值</span><span class="en">Equivalent API Value</span></div>
+          <div class="big green" data-usd="$11,917+" data-rmb="¥85,209+">$11,917+</div>
+          <div class="sub"><span class="zh">按每日同步的官方价格折算</span><span class="en">Priced against the daily-synced official catalog</span></div>
+        </div>
+        <div class="stat">
+          <div class="label"><span class="zh">Prompt Cache 节省</span><span class="en">Prompt Cache Savings</span></div>
+          <div class="big gold" data-usd="$38,928+" data-rmb="¥278,336+">$38,928+</div>
+          <div class="sub"><span class="zh">缓存命中率 <b>90.9%</b></span><span class="en">Cache hit ratio <b>90.9%</b></span></div>
+        </div>
+        <div class="stat">
+          <div class="label"><span class="zh">AIGC &amp; Agent 积分</span><span class="en">AIGC &amp; Agent Credits</span></div>
+          <div class="big pink">101,454+</div>
+          <div class="sub"><span class="zh">即梦 <b>1,550 任务</b> + WorkBuddy <b>5,754 积分</b></span><span class="en">Dreamina <b>1,550 tasks</b> + WorkBuddy <b>5,754 credits</b></span></div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <h3><span class="zh">多厂商用量分布</span><span class="en">Multi-vendor usage breakdown</span></h3>
+        <div class="bar-row"><div class="name">Google Gemini</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="val">11.05B tok</div></div>
+        <div class="bar-row"><div class="name">OpenAI Codex</div><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div><div class="val">3.21B tok</div></div>
+        <div class="bar-row"><div class="name">Anthropic</div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="val">225.8M tok</div></div>
+        <div class="bar-row"><div class="name">Volcengine Doubao / Dreamina</div><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><div class="val">96.9M tok + 95,700 cr</div></div>
+        <div class="bar-row"><div class="name">Alibaba Qwen</div><div class="bar-track"><div class="bar-fill" style="width:.4%"></div></div><div class="val">42.2M tok</div></div>
+        <div class="bar-row"><div class="name">DeepSeek</div><div class="bar-track"><div class="bar-fill" style="width:.22%"></div></div><div class="val">24.1M tok</div></div>
+        <div class="bar-row"><div class="name">Zhipu GLM</div><div class="bar-track"><div class="bar-fill" style="width:.15%"></div></div><div class="val">16.9M tok</div></div>
+        <div class="bar-row"><div class="name">MiniMax M3</div><div class="bar-track"><div class="bar-fill" style="width:.1%"></div></div><div class="val">M3</div></div>
+      </div>
+      <div class="bench-note">
+        <span class="zh">数据来源：Kestrel DevTools 工程工作站匿名审计 · 价格目录 <code>kestreldevtools.site/api/model-prices.json</code></span>
+        <span class="en">Source: anonymized Kestrel DevTools engineering workstation audit · price catalog <code>kestreldevtools.site/api/model-prices.json</code></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITOR MATRIX -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="zh">为什么我们更强</span><span class="en">Why We Win</span></div>
+        <h2><span class="zh">对比 ccusage、tokscale、splitrail 与 TokenTracker</span><span class="en">Why We Beat ccusage, tokscale, splitrail &amp; TokenTracker</span></h2>
+        <p><span class="zh">同样的本地只读原则，覆盖更广的生态、更深的账本、更完整的 FinOps 能力。</span><span class="en">Same local read-only principle — broader ecosystem coverage, deeper ledger, complete FinOps.</span></p>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th><span class="zh">能力</span><span class="en">Capability</span></th>
+              <th class="us">Agent Usage Radar</th>
+              <th>ccusage</th>
+              <th>tokscale</th>
+              <th>splitrail</th>
+              <th>TokenTracker</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="zh">多 CLI LLM Token 统计</span><span class="en">Multi-CLI LLM Tokens</span></td>
+              <td class="us"><span class="yes">✓ 28+</span></td>
+              <td class="partial">~5</td>
+              <td class="partial">~6</td>
+              <td class="no">✗</td>
+              <td class="partial">~4</td>
+            </tr>
+            <tr>
+              <td><span class="zh">中文生态（WorkBuddy / 豆包 / 胜算云 / QClaw / Kimi）</span><span class="en">Chinese Ecosystem (WorkBuddy / Doubao / Shengsuan / QClaw / Kimi)</span></td>
+              <td class="us"><span class="yes">✓ 全覆盖</span></td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td><span class="zh">AIGC 多媒体积分（即梦 Seedance / MiniMax H3）</span><span class="en">AIGC Multimedia Credits (Dreamina Seedance / MiniMax H3)</span></td>
+              <td class="us"><span class="yes">✓</span></td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td><span class="zh">Windows + WSL2 无锁 SQLite WAL</span><span class="en">Windows + WSL2 Lock-Free SQLite WAL</span></td>
+              <td class="us"><span class="yes">✓</span></td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="partial">部分</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td><span class="zh">持久化历史账本</span><span class="en">Persistent History Ledger</span></td>
+              <td class="us"><span class="yes">✓</span></td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="partial">部分</td>
+              <td class="partial">部分</td>
+            </tr>
+            <tr>
+              <td><span class="zh">内置 MCP Server</span><span class="en">Built-in MCP Server</span></td>
+              <td class="us"><span class="yes">✓</span></td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+            <tr>
+              <td><span class="zh">自动更新价格源</span><span class="en">Auto-Updating Price Feed</span></td>
+              <td class="us"><span class="yes">✓ 每日</span></td>
+              <td class="no">✗</td>
+              <td class="partial">手动</td>
+              <td class="no">✗</td>
+              <td class="no">✗</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="buy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="zh">定价</span><span class="en">Pricing</span></div>
+        <h2><span class="zh">14 天 Pro 免费试用 + 一次性永久买断</span><span class="en">Free 14-Day Pro Trial + One-Time Perpetual Buyout</span></h2>
+        <p><span class="zh">社区版永久免费。Pro 版首次运行自动开启 14 天全功能免费试用，无需信用卡。</span><span class="en">Community is free forever. Pro auto-enables a 14-day full-feature trial on first run — no credit card.</span></p>
+      </div>
+
+      <div class="price-grid">
+        <!-- Community -->
+        <div class="tier">
+          <h3><span class="zh">Community CLI</span><span class="en">Community CLI</span></h3>
+          <div class="tagline"><span class="zh">永久免费 · 零遥测 · MIT 核心</span><span class="en">Forever Free · Zero Telemetry · MIT Core</span></div>
+          <div class="price">¥0 <small>/ $0</small></div>
+          <div class="reg"><span class="zh">无需注册，直接运行</span><span class="en">No signup, just run</span></div>
+          <ul>
+            <li><code>agent-radar scan</code> <span class="zh">本地扫描</span><span class="en">local scan</span></li>
+            <li><code>agent-radar sync-prices</code> <span class="zh">价格同步</span><span class="en">price sync</span></li>
+            <li><span class="zh">零遥测、零 PII</span><span class="en">Zero telemetry, zero PII</span></li>
+            <li><span class="zh">MIT 开源核心</span><span class="en">MIT open-source core</span></li>
+          </ul>
+          <a class="btn block" href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="tier featured">
+          <div class="badge"><span class="zh">早鸟买断</span><span class="en">EARLY-BIRD</span></div>
+          <h3><span class="zh">Pro 永久买断</span><span class="en">Pro Perpetual Buyout</span></h3>
+          <div class="tagline"><span class="zh">一次性付费 · 永久使用 · 3 设备离线授权</span><span class="en">One-time · Perpetual · 3-device offline license</span></div>
+          <div class="price" data-usd="$14.90" data-rmb="¥69">¥69 <small>/ $14.90</small></div>
+          <div class="reg"><span class="zh">原价 <s>¥99 / $19</s></span><span class="en">Reg <s>¥99 / $19</s></span></div>
+          <ul>
+            <li><span class="zh">交互式离线 HTML Dashboard</span><span class="en">Interactive offline HTML Dashboard</span></li>
+            <li><span class="zh">持久化 SQLite 历史账本</span><span class="en">Persistent SQLite History Ledger</span></li>
+            <li><span class="zh">JSON / CSV FinOps 导出</span><span class="en">JSON / CSV FinOps export</span></li>
+            <li><span class="zh">内置 MCP Server（<code>agent-radar mcp</code>）</span><span class="en">Built-in MCP Server (<code>agent-radar mcp</code>)</span></li>
+            <li><span class="zh">3 设备离线 Ed25519 授权</span><span class="en">3-device offline Ed25519 key</span></li>
+            <li><span class="zh">终身每日自动同步 Token &amp; AIGC 价格目录</span><span class="en">Lifetime daily auto-synced Token &amp; AIGC price catalog</span></li>
+          </ul>
+          <a class="btn primary block" href="https://kestreldevtools.site/store" target="_blank" rel="noopener">
+            <span class="zh">立即买断 · 国内早鸟通道</span><span class="en">Buy Now · Early-Bird</span>
+          </a>
+          <div style="height:10px"></div>
+          <a class="btn block" href="./calc.html">
+            <span class="zh">先算算能省多少 →</span><span class="en">Estimate your savings →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="trial-note">
+        <span class="zh"><b>14 天全功能免费试用</b> 首次运行自动开启 · 无需信用卡 · 到期后自动降级为 Community CLI，数据不丢失。</span>
+        <span class="en"><b>14-day full-feature free trial</b> auto-enabled on first run · no credit card · auto-downgrades to Community CLI after expiry, data preserved.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="./index.html">Kestrel <span>DevTools</span></a>
+      <div style="margin-top:6px;font-size:12px;color:var(--fg3)">
+        <span class="zh">100% 本地只读 · 零 PII · 每日自动同步价格</span>
+        <span class="en">100% Local Read-Only · Zero-PII · Daily Auto-Synced Prices</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="./index.html">Home</a>
+      <a href="./calc.html">Token Calc</a>
+      <a href="./radar.html">Agent Radar</a>
+      <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var langBtn = document.getElementById('langToggle');
+  function setLang(l){
+    html.setAttribute('data-lang', l);
+    html.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+    langBtn.textContent = l === 'zh' ? 'English' : '中文';
+  }
+  langBtn.addEventListener('click', function(){
+    setLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+  });
+
+  var usdBtn = document.getElementById('curUSD');
+  var rmbBtn = document.getElementById('curRMB');
+  function setCurrency(cur){
+    usdBtn.classList.toggle('active', cur === 'usd');
+    rmbBtn.classList.toggle('active', cur === 'rmb');
+    document.querySelectorAll('[data-usd][data-rmb]').forEach(function(el){
+      el.textContent = el.getAttribute(cur === 'usd' ? 'data-usd' : 'data-rmb');
+    });
+  }
+  usdBtn.addEventListener('click', function(){ setCurrency('usd'); });
+  rmbBtn.addEventListener('click', function(){ setCurrency('rmb'); });
+})();
+</script>
+
+</body>
+</html>
