@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
   <title>AI Token Cost Calculator &amp; Secret Leak Redactor — Kestrel DevTools</title>
-  <meta name="description" content="100% browser-local AI Token cost estimator (10 models) and pre-prompt API key redactor enforced by CSP connect-src 'none'. Zero server upload." />
+  <meta name="description" content="100% browser-local AI Token cost estimator (22 late-2026 Global & Chinese frontier models: Claude 5.5/Fable 5.2, GPT-5.6/5.5 Pro, Gemini 4/3.8, Grok 4.7, DeepSeek V4, Qwen3.8, Kimi K3.1, GLM-5.3, Doubao Seed 2.1, MiniMax M3) and pre-prompt API key redactor enforced by CSP connect-src 'none'." />
   <style>
     :root {
       --bg: #0b0f19;
@@ -166,6 +166,21 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
     .status-toast { font-size: 12.5px; color: var(--green); font-weight: 700; min-height: 18px; }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .pill-switch {
+      display: inline-flex; flex-wrap: wrap; background: #080c15; border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px; gap: 3px;
+    }
+    .pill-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 700;
+    }
+    .pill-btn:hover { color: var(--text); }
+    .pill-btn.active { background: var(--surface-2); color: var(--accent); border: 1px solid rgba(56,189,248,0.4); }
+    .pill-btn.curr.active { background: var(--green); color: #04111d; border-color: transparent; }
   </style>
   <script>
     (function () {
@@ -212,8 +227,8 @@
         <span class="zh">AI Token 账单测算与提示词密钥脱敏自检器</span>
       </h1>
       <p class="sub">
-        <span class="en">Paste any prompt, source file, or <code>.env</code> snippet to instantly compare 10 LLM API costs (Claude 4, GPT-4.1, o3, Gemini 2.5, DeepSeek V3/R1), catch accidental API key leaks line-by-line, and copy a safe redacted copy. Your text never leaves RAM.</span>
-        <span class="zh">把提示词、源码片段或配置贴在下方，即时估算 Claude 4 / GPT-4.1 / o3 / Gemini 2.5 / DeepSeek V3/R1 等 10 大模型的 Token 消耗与月度账单，并逐行扫描可能误贴的 API 密钥、一键自动脱敏复制。全程零联网、不写缓存。</span>
+        <span class="en">Paste any prompt, source file, or <code>.env</code> snippet to instantly compare 22 late-2026 global &amp; Chinese flagship APIs (Claude 5.5 / Fable 5.2, GPT-5.6 / 5.5 Pro, Gemini 4 / 3.8, Grok 4.7, DeepSeek V4, Qwen3.8, Kimi K3.1, GLM-5.3, Doubao Seed 2.1, MiniMax-M3), catch API key leaks, and copy a safe redacted copy. Your text never leaves RAM.</span>
+        <span class="zh">把提示词、源码片段或配置贴在下方，即时横评 <strong>2026 年 11 月最新 22 款海内外主力大模型</strong>（海外：Claude 5.5 / Fable 5.2、GPT-5.6 / 5.5 Pro、Gemini 4 / 3.8 Flash、Grok 4.7；国模：DeepSeek V4、通义 Qwen3.8、Kimi K3.1、智谱 GLM-5.3、豆包 Seed 2.1、MiniMax-M3）的 Token 账单与美元/人民币换算，并逐行扫描泄露密钥一键脱敏。全程零联网、不写缓存。</span>
       </p>
     </section>
 
@@ -265,8 +280,8 @@
             <span class="zh">内容类型（用于校准分词密度）</span>
           </label>
           <select id="fileType">
-            <option value=".ts">Source Code / JSON (Code ~3.5 chars/tok)</option>
-            <option value=".md">Prose / Markdown / Prompt (~4.0 chars/tok)</option>
+            <option value=".ts" id="optCode">源代码 / JSON / 配置（代码高密度 ~3.5 字符/Token）</option>
+            <option value=".md" id="optProse">自然语言 / Markdown / 提示词（~4.0 字符/Token）</option>
           </select>
         </div>
         <div class="ctrl-box">
@@ -297,14 +312,14 @@
           <div class="kpi-sub" id="kpiSecretsSub"><span class="en">No common secret patterns detected</span><span class="zh">暂未检出常见明文密钥特征</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-label"><span class="en">Monthly Spend Range (30d)</span><span class="zh">10 模型月账单区间（30天）</span></div>
+          <div class="kpi-label"><span class="en">22-Model Monthly Range (30d)</span><span class="zh">22 模型月账单区间（30天）</span></div>
           <div class="kpi-val" id="kpiMonthly">$0.00</div>
-          <div class="kpi-sub" id="kpiMonthlySub"><span class="en">DeepSeek V3 vs Claude Opus 4</span><span class="zh">最省模型 vs 旗舰重型模型</span></div>
+          <div class="kpi-sub" id="kpiMonthlySub"><span class="en">Paste text or load demo above</span><span class="zh">粘贴内容或点上方「载入模拟测试代码」实时计算</span></div>
         </div>
         <div class="kpi savings">
           <div class="kpi-label"><span class="en">Est. Monthly Savings (TokenGuard 65% Cut)</span><span class="zh">TokenGuard 骨架压缩预计月省</span></div>
           <div class="kpi-val" id="kpiSavings">$0.00</div>
-          <div class="kpi-sub"><span class="en">On Claude Sonnet 4 / GPT-4.1 workflows</span><span class="zh">按输入体积压缩 65%（Sonnet 4 口径）</span></div>
+          <div class="kpi-sub"><span class="en">65% input cut on Claude Opus 5.5 / GPT-5.6 Sol</span><span class="zh">按输入体积压缩 65%（Claude Opus 5.5 / GPT-5.6 Sol 口径）</span></div>
         </div>
       </div>
 
@@ -316,12 +331,24 @@
         <ul id="findingsList"></ul>
       </div>
 
+      <div class="filter-bar">
+        <div class="pill-switch" role="group" aria-label="Model region filter">
+          <button type="button" class="pill-btn active" data-region="all"><span class="en">All Models (22)</span><span class="zh">全部最新模型 (22)</span></button>
+          <button type="button" class="pill-btn" data-region="cn"><span class="en">Chinese Models (10)</span><span class="zh">🇨🇳 国产大模型 (10)</span></button>
+          <button type="button" class="pill-btn" data-region="global"><span class="en">Global Models (12)</span><span class="zh">🌐 海外大模型 (12)</span></button>
+        </div>
+        <div class="pill-switch" role="group" aria-label="Display currency">
+          <button type="button" class="pill-btn curr active" data-curr="usd">$ USD</button>
+          <button type="button" class="pill-btn curr" data-curr="cny">¥ RMB (≈7.15)</button>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th><span class="en">Model</span><span class="zh">模型名称</span></th>
-              <th><span class="en">In / Out ($ per 1M)</span><span class="zh">输入/输出单价 ($/1M)</span></th>
+              <th><span class="en">Model (Nov 2026)</span><span class="zh">模型名称（2026-11 最新）</span></th>
+              <th id="thRate"><span class="en">In / Out ($ per 1M)</span><span class="zh">输入/输出单价 ($/1M)</span></th>
               <th><span class="en">Context Window Fit</span><span class="zh">上下文窗口占比</span></th>
               <th><span class="en">Single Call</span><span class="zh">单次费用</span></th>
               <th><span class="en">30-Day Monthly</span><span class="zh">月估费用</span></th>
@@ -396,17 +423,34 @@
   <script>
     (function () {
       var MODELS = [
-        { id: 'claude-sonnet-4', label: 'Claude Sonnet 4', inputPer1M: 3.00, outputPer1M: 15.00, contextWindow: 200000 },
-        { id: 'claude-opus-4', label: 'Claude Opus 4', inputPer1M: 15.00, outputPer1M: 75.00, contextWindow: 200000 },
-        { id: 'claude-haiku-3.5', label: 'Claude Haiku 3.5', inputPer1M: 0.80, outputPer1M: 4.00, contextWindow: 200000 },
-        { id: 'gpt-4.1', label: 'GPT-4.1', inputPer1M: 2.00, outputPer1M: 8.00, contextWindow: 1000000 },
-        { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini', inputPer1M: 0.40, outputPer1M: 1.60, contextWindow: 1000000 },
-        { id: 'o3', label: 'OpenAI o3', inputPer1M: 2.00, outputPer1M: 8.00, contextWindow: 200000 },
-        { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', inputPer1M: 1.25, outputPer1M: 10.00, contextWindow: 1000000 },
-        { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 },
-        { id: 'deepseek-v3', label: 'DeepSeek V3', inputPer1M: 0.27, outputPer1M: 1.10, contextWindow: 128000 },
-        { id: 'deepseek-r1', label: 'DeepSeek R1', inputPer1M: 0.55, outputPer1M: 2.19, contextWindow: 128000 }
+        // Global Flagships (12)
+        { id: 'claude-fable-5-2', region: 'global', provider: 'Anthropic', label: 'Claude Fable 5.2', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1000000 },
+        { id: 'claude-opus-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Opus 5.5', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
+        { id: 'claude-sonnet-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Sonnet 5.5', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1000000 },
+        { id: 'claude-haiku-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Haiku 5.5', inputPer1M: 0.10, outputPer1M: 0.50, contextWindow: 1000000 },
+        { id: 'gpt-5.6-sol', region: 'global', provider: 'OpenAI', label: 'GPT-5.6 Sol', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1050000 },
+        { id: 'gpt-5.6-terra', region: 'global', provider: 'OpenAI', label: 'GPT-5.6 Terra', inputPer1M: 2.00, outputPer1M: 12.00, contextWindow: 1050000 },
+        { id: 'gpt-5.5-pro', region: 'global', provider: 'OpenAI', label: 'GPT-5.5 Pro', inputPer1M: 30.00, outputPer1M: 180.00, contextWindow: 1050000 },
+        { id: 'gpt-5.4-mini', region: 'global', provider: 'OpenAI', label: 'GPT-5.4 mini', inputPer1M: 0.75, outputPer1M: 4.50, contextWindow: 400000 },
+        { id: 'gemini-4-carbon', region: 'global', provider: 'Google', label: 'Gemini 4 Carbon', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
+        { id: 'gemini-4-hydrogen', region: 'global', provider: 'Google', label: 'Gemini 4 Hydrogen', inputPer1M: 1.50, outputPer1M: 7.50, contextWindow: 1000000 },
+        { id: 'gemini-3.8-flash', region: 'global', provider: 'Google', label: 'Gemini 3.8 Flash', inputPer1M: 0.75, outputPer1M: 3.75, contextWindow: 1000000 },
+        { id: 'grok-4.7', region: 'global', provider: 'xAI', label: 'Grok 4.7', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 500000 },
+        // Chinese Flagships (10)
+        { id: 'deepseek-v4-pro', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4 Pro', inputPer1M: 1.32, outputPer1M: 3.96, contextWindow: 1000000 },
+        { id: 'deepseek-v4.1-flash', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4.1 Flash', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 1000000 },
+        { id: 'qwen3.8-max', region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.8-Max', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 1000000 },
+        { id: 'qwen3.8-flash', region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.8-Flash', inputPer1M: 0.15, outputPer1M: 0.47, contextWindow: 1000000 },
+        { id: 'kimi-k3.1-pro', region: 'cn', provider: 'Kimi', label: 'Kimi K3.1 Pro', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1048576 },
+        { id: 'glm-5.3', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3', inputPer1M: 1.40, outputPer1M: 4.40, contextWindow: 1000000 },
+        { id: 'glm-5.3-flash', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3-Flash', inputPer1M: 0.15, outputPer1M: 0.50, contextWindow: 1000000 },
+        { id: 'doubao-seed-2.1-pro', region: 'cn', provider: '字节豆包', label: 'Doubao Seed 2.1 Pro', inputPer1M: 0.88, outputPer1M: 4.41, contextWindow: 256000 },
+        { id: 'minimax-m3', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 512000 },
+        { id: 'minimax-m3.1-flash', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3.1-Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 }
       ];
+      var regionFilter = 'all';
+      var currencyMode = 'usd';
+      var USD_TO_CNY = 7.15;
 
       var SECRET_RULES = [
         { id: 'AWS_KEY', label: 'AWS Access Key ID', re: /\bAKIA[0-9A-Z]{16}\b/g },
@@ -487,11 +531,21 @@
         return hits;
       }
 
-      function fmtUsd(v) {
-        if (v === 0) return '$0.00';
-        if (v < 0.01) return '$' + v.toFixed(4);
-        if (v < 10) return '$' + v.toFixed(2);
-        return '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      function fmtMoney(usd) {
+        var isCny = currencyMode === 'cny';
+        var sym = isCny ? '¥' : '$';
+        var v = isCny ? usd * USD_TO_CNY : usd;
+        if (v === 0) return sym + '0.00';
+        if (v < 0.01) return sym + v.toFixed(4);
+        if (v < 10) return sym + v.toFixed(2);
+        return sym + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtRate(usdPer1M) {
+        var isCny = currencyMode === 'cny';
+        var sym = isCny ? '¥' : '$';
+        var v = isCny ? usdPer1M * USD_TO_CNY : usdPer1M;
+        return sym + v.toFixed(2);
       }
 
       function escapeHtml(s) {
@@ -503,13 +557,28 @@
       function render() {
         var text = inputBox.value || '';
         var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+        var isCny = currencyMode === 'cny';
+        var optCode = document.getElementById('optCode');
+        var optProse = document.getElementById('optProse');
+        if (optCode) optCode.textContent = isZh ? '源代码 / JSON / 配置（代码高密度 ~3.5 字符/Token）' : 'Source Code / JSON (Code ~3.5 chars/tok)';
+        if (optProse) optProse.textContent = isZh ? '自然语言 / Markdown / 提示词（~4.0 字符/Token）' : 'Prose / Markdown / Prompt (~4.0 chars/tok)';
+
+        var thRate = document.getElementById('thRate');
+        if (thRate) {
+          thRate.innerHTML = isCny
+            ? '<span class="en">In / Out (¥ per 1M)</span><span class="zh">输入/输出单价 (¥/1M)</span>'
+            : '<span class="en">In / Out ($ per 1M)</span><span class="zh">输入/输出单价 ($/1M)</span>';
+        }
+
         var est = estimateTokens(text, fileTypeEl.value);
-        var outTok = Math.max(0, Number(outTokensEl.value) || 0);
+        var outTok = est.tokens > 0 ? Math.max(0, Number(outTokensEl.value) || 0) : 0;
         var cpd = Math.max(1, Number(callsPerDayEl.value) || 1);
         var secrets = scanSecrets(text);
 
         document.getElementById('kpiTokens').textContent = est.tokens.toLocaleString();
-        document.getElementById('kpiChars').textContent = text.length.toLocaleString() + ' chars · ' + est.cjk.toLocaleString() + ' CJK · ' + est.lines.toLocaleString() + (isZh ? ' 行' : ' lines');
+        document.getElementById('kpiChars').textContent = isZh
+          ? (text.length.toLocaleString() + ' 字符 · ' + est.cjk.toLocaleString() + ' 中文 · ' + est.lines.toLocaleString() + ' 行')
+          : (text.length.toLocaleString() + ' chars · ' + est.cjk.toLocaleString() + ' CJK · ' + est.lines.toLocaleString() + ' lines');
 
         var sCard = document.getElementById('kpiSecretCard');
         var sSub = document.getElementById('kpiSecretsSub');
@@ -531,7 +600,11 @@
           fList.innerHTML = '';
         }
 
-        var rows = MODELS.map(function (m) {
+        var visibleModels = MODELS.filter(function (m) {
+          return regionFilter === 'all' || m.region === regionFilter;
+        });
+
+        var rows = visibleModels.map(function (m) {
           var singleCost = (est.tokens / 1e6) * m.inputPer1M + (outTok / 1e6) * m.outputPer1M;
           var monthlyCost = singleCost * cpd * 30;
           var compressedMonthly = (((est.tokens * 0.35) / 1e6) * m.inputPer1M + (outTok / 1e6) * m.outputPer1M) * cpd * 30;
@@ -542,25 +615,50 @@
 
         var minMon = Math.min.apply(null, rows.map(function (r) { return r.monthlyCost; }));
         var maxMon = Math.max.apply(null, rows.map(function (r) { return r.monthlyCost; }));
-        var sonnet = rows[0];
-        var saved = Math.max(0, sonnet.monthlyCost - sonnet.compressedMonthly);
+        var opusRef = MODELS[1]; // Claude Opus 5.5 ($4/$20, matching GPT-5.6 Sol & Gemini 4 Carbon)
+        var refMonthly = ((est.tokens / 1e6) * opusRef.inputPer1M + (outTok / 1e6) * opusRef.outputPer1M) * cpd * 30;
+        var refComp = (((est.tokens * 0.35) / 1e6) * opusRef.inputPer1M + (outTok / 1e6) * opusRef.outputPer1M) * cpd * 30;
+        var saved = Math.max(0, refMonthly - refComp);
 
-        document.getElementById('kpiMonthly').textContent = (est.tokens === 0 && outTok === 0) ? '$0.00' : (fmtUsd(minMon) + ' – ' + fmtUsd(maxMon));
-        document.getElementById('kpiMonthlySub').textContent = isZh ? ('日均 ' + cpd + ' 次 × 30 天') : (cpd + ' calls/day × 30 days');
-        document.getElementById('kpiSavings').textContent = fmtUsd(saved);
+        document.getElementById('kpiMonthly').textContent = est.tokens === 0 ? fmtMoney(0) : (fmtMoney(minMon) + ' – ' + fmtMoney(maxMon));
+        document.getElementById('kpiMonthlySub').textContent = est.tokens === 0
+          ? (isZh ? '粘贴内容或点「载入模拟测试代码」实时计算' : 'Paste text or click "Load Synthetic Demo"')
+          : (isZh ? ('日均 ' + cpd + ' 次 × 30 天（' + rows.length + ' 款模型）') : (cpd + ' calls/day × 30 days (' + rows.length + ' models)'));
+        document.getElementById('kpiSavings').textContent = fmtMoney(saved);
 
         document.getElementById('pricingBody').innerHTML = rows.map(function (r) {
           var w = Math.min(100, Math.max(2, r.pct)).toFixed(0);
+          var badge = r.m.region === 'cn' ? '🇨🇳 ' : '';
           return '<tr>' +
-            '<td><strong>' + escapeHtml(r.m.label) + '</strong></td>' +
-            '<td>$' + r.m.inputPer1M.toFixed(2) + ' / $' + r.m.outputPer1M.toFixed(2) + '</td>' +
+            '<td><span style="display:inline-block;min-width:86px;color:#94a3b8;font-size:12px;">' + badge + escapeHtml(r.m.provider) + '</span> <strong>' + escapeHtml(r.m.label) + '</strong></td>' +
+            '<td>' + fmtRate(r.m.inputPer1M) + ' / ' + fmtRate(r.m.outputPer1M) + '</td>' +
             '<td><span class="bar-bg"><span class="bar-fill ' + r.barCls + '" style="width:' + (r.pct === 0 ? 0 : w) + '%"></span></span>' + r.pct.toFixed(2) + '%</td>' +
-            '<td>' + fmtUsd(r.singleCost) + '</td>' +
-            '<td><strong>' + fmtUsd(r.monthlyCost) + '</strong></td>' +
-            '<td style="color:#86efac;font-weight:700;">' + fmtUsd(r.compressedMonthly) + '</td>' +
+            '<td>' + fmtMoney(r.singleCost) + '</td>' +
+            '<td><strong>' + fmtMoney(r.monthlyCost) + '</strong></td>' +
+            '<td style="color:#86efac;font-weight:700;">' + fmtMoney(r.compressedMonthly) + '</td>' +
           '</tr>';
         }).join('');
       }
+
+      document.querySelectorAll('[data-region]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          regionFilter = b.getAttribute('data-region') || 'all';
+          document.querySelectorAll('[data-region]').forEach(function (el) {
+            el.classList.toggle('active', el === b);
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-curr]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          currencyMode = b.getAttribute('data-curr') || 'usd';
+          document.querySelectorAll('[data-curr]').forEach(function (el) {
+            el.classList.toggle('active', el === b);
+          });
+          render();
+        });
+      });
 
       document.getElementById('demoBtn').addEventListener('click', function () {
         var fakeOpenAi = ['sk', 'proj', 'SYNTHETIC_DEMO_ONLY_0000111122223333'].join('-');
