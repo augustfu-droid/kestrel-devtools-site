@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-lang="bilingual">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kestrel DevTools — Local-First AI Developer Tools &amp; Bilingual Technical Monographs | 本地优先 AI 开发工具与双语技术专著</title>
+  <title>Kestrel DevTools — Local-First AI Developer Tools &amp; Technical Monographs</title>
   <meta name="description" content="Independent software studio building zero-dependency local AI coding tools (TokenGuard, ChatVault MD), 11 browserless public-API data pipelines, and DRM-free bilingual technical monographs. 独立软件与技术出版工作室。" />
   <style>
     :root {
@@ -49,15 +49,10 @@
     .lang-btn:hover { color: var(--text); }
     .lang-btn.active { background: var(--accent); color: #04111d; }
 
-    [data-lang="zh"] .en, [data-lang="zh"] .sep { display: none !important; }
-    [data-lang="en"] .zh, [data-lang="en"] .sep { display: none !important; }
-    [data-lang="bilingual"] p.zh,
-    [data-lang="bilingual"] div.zh { color: var(--zh-text); margin-top: 4px; }
-    [data-lang="bilingual"] .zh-block {
-      margin-top: 6px; padding-left: 10px; border-left: 2px solid rgba(56,189,248,0.35);
-      color: var(--zh-text); font-size: 0.95em;
-    }
-    [data-lang="zh"] .zh-block { border-left: none; padding-left: 0; margin-top: 0; }
+    .sep { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .zh-block { margin-top: 0; color: var(--muted); }
 
     .hero { padding: 44px 0 32px; max-width: 860px; }
     .badge {
@@ -113,9 +108,13 @@
       try {
         var q = new URLSearchParams(window.location.search).get('lang');
         var saved = localStorage.getItem('kestrel_lang');
-        var mode = (q === 'zh' || q === 'en' || q === 'bilingual') ? q : ((saved === 'zh' || saved === 'en' || saved === 'bilingual') ? saved : 'bilingual');
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        var mode = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
         document.documentElement.setAttribute('data-lang', mode);
         document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? 'Kestrel DevTools — 本地优先 AI 开发工具与硬核技术专著'
+          : 'Kestrel DevTools — Local-First AI Developer Tools & Technical Monographs';
       } catch (e) {}
     })();
   </script>
@@ -135,8 +134,7 @@
           <a href="./refund.html"><span class="en">Refunds</span><span class="sep"> · </span><span class="zh">退款</span></a>
         </div>
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-set-lang="bilingual">中英对照</button>
-          <button type="button" class="lang-btn" data-set-lang="zh">中文版</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
           <button type="button" class="lang-btn" data-set-lang="en">English</button>
         </div>
       </div>
@@ -411,10 +409,14 @@
   <script>
     (function () {
       var btns = document.querySelectorAll('[data-set-lang]');
+      var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
       function applyLang(mode, updateUrl) {
-        if (mode !== 'zh' && mode !== 'en' && mode !== 'bilingual') mode = 'bilingual';
+        if (mode !== 'zh' && mode !== 'en') mode = browserZh ? 'zh' : 'en';
         document.documentElement.setAttribute('data-lang', mode);
         document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? 'Kestrel DevTools — 本地优先 AI 开发工具与硬核技术专著'
+          : 'Kestrel DevTools — Local-First AI Developer Tools & Technical Monographs';
         try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
         btns.forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-set-lang') === mode);
@@ -425,7 +427,7 @@
           window.history.replaceState(null, '', u.pathname + u.search + u.hash);
         }
       }
-      var cur = document.documentElement.getAttribute('data-lang') || 'bilingual';
+      var cur = document.documentElement.getAttribute('data-lang');
       applyLang(cur, false);
       btns.forEach(function (b) {
         b.addEventListener('click', function () {

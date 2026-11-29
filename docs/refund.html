@@ -1,77 +1,80 @@
 <!doctype html>
-<html lang="en" data-lang="bilingual">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>14-Day Refund Policy · 14 天退款政策 — Kestrel DevTools</title>
+  <title>14-Day Refund Policy — Kestrel DevTools</title>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
     .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 72px; }
     a { color: #38bdf8; }
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
-    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .lang-btn.active { background: #38bdf8; color: #04111d; }
-    [data-lang="zh"] .en, [data-lang="zh"] .sep { display: none !important; }
-    [data-lang="en"] .zh, [data-lang="en"] .sep { display: none !important; }
+    .sep { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
     h1, h2 { color: #fff; }
     p, li { color: #cbd5e1; }
-    .zh-block { border-left: 2px solid rgba(56,189,248,0.35); padding-left: 10px; color: #e2e8f0; margin-top: 4px; }
-    [data-lang="zh"] .zh-block { border-left: none; padding-left: 0; }
   </style>
   <script>
     try {
-      var m = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kestrel_lang') || 'bilingual';
-      if (m === 'zh' || m === 'en' || m === 'bilingual') {
-        document.documentElement.setAttribute('data-lang', m);
-        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
-      }
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+      document.title = m === 'zh' ? '14 天退款政策 — Kestrel DevTools' : '14-Day Refund Policy — Kestrel DevTools';
     } catch (e) {}
   </script>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="sep"> / </span><span class="zh">返回官网首页</span></a>
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
       <div class="lang-switch">
-        <button type="button" class="lang-btn" data-set-lang="bilingual">中英对照</button>
-        <button type="button" class="lang-btn" data-set-lang="zh">中文版</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
         <button type="button" class="lang-btn" data-set-lang="en">English</button>
       </div>
     </div>
 
-    <h1><span class="en">14-Day Refund Policy</span><span class="sep"> · </span><span class="zh">14 天无理由退款政策</span></h1>
-    <p><em><span class="en">Effective Date: November 28, 2026</span><span class="sep"> · </span><span class="zh">生效日期：2026 年 11 月 28 日</span></em></p>
+    <h1><span class="en">14-Day Refund Policy</span><span class="zh">14 天无理由退款政策</span></h1>
+    <p><em><span class="en">Effective Date: November 28, 2026</span><span class="zh">生效日期：2026 年 11 月 28 日</span></em></p>
 
     <p class="en">We want you to be completely satisfied with every Kestrel DevTools software license, e-book, and workflow template pack.</p>
-    <p class="zh zh-block">我们希望您对每一款 Kestrel DevTools 软件授权、数字电子书与工作流模板感到完全满意。</p>
+    <p class="zh">我们希望您对每一款 Kestrel DevTools 软件授权、数字电子书与工作流模板感到完全满意。</p>
 
-    <h2><span class="en">Eligibility</span><span class="sep"> · </span><span class="zh">退款资格</span></h2>
+    <h2><span class="en">Eligibility</span><span class="zh">退款资格</span></h2>
     <ul>
       <li>
         <span class="en">You may request a full refund within <strong>14 calendar days</strong> of your purchase date if a tool does not work as described in your environment or a digital bundle does not meet your expectations.</span>
-        <span class="zh zh-block">自购买之日起 <strong>14 个自然日内</strong>，如工具在您的环境中无法按预期运行，或数字书籍/模板未能达到预期，均可申请全额退款。</span>
+        <span class="zh">自购买之日起 <strong>14 个自然日内</strong>，如工具在您的环境中无法按预期运行，或数字书籍/模板未能达到预期，均可申请全额退款。</span>
       </li>
       <li>
         <span class="en">No-questions-asked refunds are processed promptly through our Merchant of Record (Creem) back to your original payment method.</span>
-        <span class="zh zh-block">无门槛退款由 Creem 按原支付路径原路退回。</span>
+        <span class="zh">无门槛退款由 Creem 按原支付路径原路退回。</span>
       </li>
     </ul>
 
-    <h2><span class="en">How to Request a Refund</span><span class="sep"> · </span><span class="zh">如何申请退款</span></h2>
+    <h2><span class="en">How to Request a Refund</span><span class="zh">如何申请退款</span></h2>
     <p class="en">Simply reply to your order confirmation email with your Order ID, or open a refund inquiry via <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues">Kestrel DevTools Support</a>. Approved refunds are initiated within 2 business days (and any associated Pro software license key is deactivated upon refund).</p>
-    <p class="zh zh-block">只需直接回复您的订单确认邮件并附上订单号（Order ID），或通过 <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues">Kestrel DevTools 支持工单</a> 提交退款申请。我们将在 2 个工作日内发起退款（同时停用对应的 Pro 授权码）。</p>
+    <p class="zh">只需直接回复您的订单确认邮件并附上订单号（Order ID），或通过 <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues">Kestrel DevTools 支持工单</a> 提交退款申请。我们将在 2 个工作日内发起退款（同时停用对应的 Pro 授权码）。</p>
   </div>
   <script>
     (function () {
       var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
       function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
         document.documentElement.setAttribute('data-lang', m);
         document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        document.title = m === 'zh' ? '14 天退款政策 — Kestrel DevTools' : '14-Day Refund Policy — Kestrel DevTools';
         try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
         btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
       }
-      setM(document.documentElement.getAttribute('data-lang') || 'bilingual');
+      setM(document.documentElement.getAttribute('data-lang'));
       btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
     })();
   </script>
