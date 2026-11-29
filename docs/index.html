@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="bilingual">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kestrel DevTools — Local-First AI Developer Tools, Public Data APIs &amp; Technical Monographs</title>
-  <meta name="description" content="Independent software studio building zero-dependency local AI coding tools (TokenGuard, ChatVault MD), browserless public-API data pipelines, and bilingual technical monographs." />
+  <title>Kestrel DevTools — Local-First AI Developer Tools &amp; Bilingual Technical Monographs | 本地优先 AI 开发工具与双语技术专著</title>
+  <meta name="description" content="Independent software studio building zero-dependency local AI coding tools (TokenGuard, ChatVault MD), 11 browserless public-API data pipelines, and DRM-free bilingual technical monographs. 独立软件与技术出版工作室。" />
   <style>
     :root {
       --bg: #0b0f19;
       --surface: #121a2b;
+      --surface-2: #172238;
       --border: #22304a;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --zh-text: #cbd5e1;
       --accent: #38bdf8;
       --green: #22c55e;
       --amber: #f59e0b;
@@ -19,40 +21,66 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "PingFang SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Inter, sans-serif;
       background: radial-gradient(circle at top, #152340 0%, var(--bg) 52%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; }
     nav {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border);
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
     }
     .brand { font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
     .nav-links a:hover { color: var(--text); }
-    .hero { padding: 48px 0 36px; max-width: 780px; }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: #04111d; }
+
+    [data-lang="zh"] .en, [data-lang="zh"] .sep { display: none !important; }
+    [data-lang="en"] .zh, [data-lang="en"] .sep { display: none !important; }
+    [data-lang="bilingual"] p.zh,
+    [data-lang="bilingual"] div.zh { color: var(--zh-text); margin-top: 4px; }
+    [data-lang="bilingual"] .zh-block {
+      margin-top: 6px; padding-left: 10px; border-left: 2px solid rgba(56,189,248,0.35);
+      color: var(--zh-text); font-size: 0.95em;
+    }
+    [data-lang="zh"] .zh-block { border-left: none; padding-left: 0; margin-top: 0; }
+
+    .hero { padding: 44px 0 32px; max-width: 860px; }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
       color: var(--accent); font-size: 13px; font-weight: 600;
     }
-    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 16px 0 12px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.18; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    h1 .zh { display: block; font-size: 0.72em; color: #e2e8f0; margin-top: 8px; font-weight: 700; }
+    [data-lang="zh"] h1 .zh { font-size: 0.92em; margin-top: 0; }
+    .sub { color: var(--muted); font-size: 16.5px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 10px;
-      font-weight: 700; font-size: 14px; transition: opacity 0.12s ease;
+      display: inline-block; text-decoration: none; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 13.5px; transition: opacity 0.12s ease;
     }
     .btn:hover { opacity: 0.9; }
     .btn-primary { background: linear-gradient(135deg, #38bdf8, #22c55e); color: #04111d; }
     .btn-warm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b0f02; }
     .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    h2 { font-size: 26px; margin: 52px 0 18px; letter-spacing: -0.01em; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    h2 { font-size: 25px; margin: 52px 0 18px; letter-spacing: -0.01em; }
+    h2 .zh { font-size: 0.85em; color: var(--zh-text); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
@@ -60,12 +88,15 @@
     .card.featured { border-color: var(--accent); box-shadow: 0 0 36px rgba(56,189,248,0.12); }
     .card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
     .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
-    .card h3 { margin: 6px 0 8px; font-size: 19px; }
-    .price { font-size: 26px; font-weight: 800; color: var(--green); margin: 8px 0 12px; }
+    .card h3 { margin: 6px 0 6px; font-size: 19px; line-height: 1.35; }
+    .card h3 .zh { display: block; font-size: 0.88em; color: #e2e8f0; margin-top: 2px; }
+    [data-lang="zh"] .card h3 .zh { font-size: 1em; margin-top: 0; }
+    .price { font-size: 25px; font-weight: 800; color: var(--green); margin: 8px 0 12px; }
     .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .card p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
     ul { margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
-    li { margin-bottom: 6px; }
+    li { margin-bottom: 7px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
     .legal-box {
       margin-top: 52px; padding: 24px; border-radius: 16px;
       background: var(--surface); border: 1px solid var(--border);
@@ -77,51 +108,92 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
   </style>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = localStorage.getItem('kestrel_lang');
+        var mode = (q === 'zh' || q === 'en' || q === 'bilingual') ? q : ((saved === 'zh' || saved === 'en' || saved === 'bilingual') ? saved : 'bilingual');
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <nav>
       <a class="brand" href="./">Kestrel <span>DevTools</span></a>
-      <div class="nav-links">
-        <a href="#software">Developer Tools</a>
-        <a href="#books">Technical Monographs</a>
-        <a href="#apis">Data APIs &amp; n8n</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <a href="./refund.html">Refund Policy</a>
-        <a href="#support">Support</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#software"><span class="en">Tools</span><span class="sep"> · </span><span class="zh">开发工具</span></a>
+          <a href="#books"><span class="en">Books</span><span class="sep"> · </span><span class="zh">技术专著</span></a>
+          <a href="#apis"><span class="en">APIs &amp; Workflows</span><span class="sep"> · </span><span class="zh">数据接口</span></a>
+          <a href="./adguard.html"><span class="en">AdGuard</span><span class="sep"> · </span><span class="zh">独立站巡检</span></a>
+          <a href="./privacy.html"><span class="en">Privacy</span><span class="sep"> · </span><span class="zh">隐私</span></a>
+          <a href="./terms.html"><span class="en">Terms</span><span class="sep"> · </span><span class="zh">条款</span></a>
+          <a href="./refund.html"><span class="en">Refunds</span><span class="sep"> · </span><span class="zh">退款</span></a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="bilingual">中英对照</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文版</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
       </div>
     </nav>
 
     <section class="hero">
-      <span class="badge">Independent Software Studio · Zero Telemetry · Instant Digital Delivery</span>
-      <h1>Local-first AI developer tools, public-API data pipelines &amp; technical monographs.</h1>
+      <span class="badge">
+        <span class="en">Independent Software Studio · Zero Telemetry · Instant Digital Delivery</span>
+        <span class="sep"> ｜ </span>
+        <span class="zh">独立软件与出版工作室 · 零遥测 · 付款即发无 DRM</span>
+      </span>
+      <h1>
+        <span class="en">Local-first AI developer tools, public-API data pipelines &amp; technical monographs.</span>
+        <span class="zh">本地优先 AI 开发者工具、公开数据接口管线与硬核双语技术专著</span>
+      </h1>
       <p class="sub">
-        Kestrel DevTools builds lightweight, privacy-preserving tools for software engineers and AI builders — from zero-dependency CLI &amp; IDE token budgeting tools to rigorous, DRM-free bilingual technical e-books.
+        <span class="en">Kestrel DevTools builds zero-dependency CLI &amp; IDE token budgeting tools, browserless public-API data Actors, and proof-first bilingual engineering e-books.</span>
+        <span class="zh zh-block">Kestrel DevTools 专注于打造零依赖本地运行的 AI 编程省 Token 工具、免浏览器合规公开数据 API，以及面向工程师与研究者的双语无 DRM 硬核技术专著。</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#software">Explore Software Tools</a>
-        <a class="btn btn-warm" href="#books">Browse Technical Monographs</a>
-        <a class="btn btn-ghost" href="#apis">11 Apify Data APIs</a>
+        <a class="btn btn-primary" href="#software"><span class="en">Explore Software Tools</span><span class="sep"> · </span><span class="zh">浏览开发工具</span></a>
+        <a class="btn btn-warm" href="#books"><span class="en">Browse 5 Technical Books</span><span class="sep"> · </span><span class="zh">浏览 5 套技术书</span></a>
+        <a class="btn btn-ghost" href="./sample/" target="_blank" rel="noopener"><span class="en">Free 62p Monograph Sample</span><span class="sep"> · </span><span class="zh">62 页免费算法试读</span></a>
+        <a class="btn btn-ghost" href="#apis"><span class="en">11 Apify APIs &amp; n8n</span><span class="sep"> · </span><span class="zh">数据 API 与工作流</span></a>
       </div>
     </section>
 
-    <h2 id="software">Developer Software &amp; IDE Extensions</h2>
+    <h2 id="software">
+      <span class="en">Developer Software &amp; IDE Extensions</span>
+      <span class="sep"> / </span>
+      <span class="zh">开发者效率工具与编辑器扩展</span>
+    </h2>
     <div class="grid">
       <div class="card featured">
         <div>
           <img src="./media/preview-banner.png" alt="TokenGuard CLI, MCP Server and VS Code Extension Preview" />
-          <div class="tag">CLI · MCP Server · VS Code / Cursor Extension</div>
-          <h3>TokenGuard Pro</h3>
-          <div class="price">$19 <span>one-time perpetual license · MIT free core</span></div>
-          <p>Stop burning AI coding tokens blindly. Zero-dependency local CLI, stdio MCP server (<code>tokenguard-mcp</code>), and VS Code / Cursor / Windsurf extension.</p>
+          <div class="tag">CLI · MCP Server · VS Code / Cursor / Windsurf</div>
+          <h3>
+            <span class="en">TokenGuard Pro</span>
+            <span class="zh">TokenGuard Pro · AI 编程省 Token 与密钥防泄露套件</span>
+          </h3>
+          <div class="price">$19 <span><span class="en">one-time perpetual license · MIT free core</span><span class="sep"> · </span><span class="zh">一次买断永久授权 · 含 MIT 免费开源核心</span></span></div>
+          <p class="en">Stop burning AI coding tokens blindly. Zero-dependency local CLI, stdio MCP server (<code>tokenguard-mcp</code>), and VS Code / Cursor / Windsurf extension.</p>
+          <p class="zh zh-block">告别盲烧大模型 Token：集零依赖本地 CLI、<code>tokenguard-mcp</code> 标准 stdio MCP 服务与 VS Code / Cursor 扩展于一体。</p>
           <ul>
-            <li>Free MIT Core: Repo token hog scanner, 10-model USD estimator, full-mode XML/MD context packer &amp; live editor secret diagnostics</li>
-            <li>Pro License ($19 once): 60–85% Skeleton Compression, CI Budget Gate &amp; SARIF 2.1.0 Secret Scanner, local AI spend ledger (3 devices + CI)</li>
+            <li>
+              <span class="en"><strong>Free MIT Core:</strong> Repo token hog scanner, 10-model USD estimator, XML/MD context packer &amp; live editor secret diagnostics</span>
+              <span class="zh zh-block"><strong>免费 MIT 核心：</strong>仓库 Token 占用排行扫描、10 大主流模型费用估算、一键上下文打包、编辑器密钥泄露红线拦截</span>
+            </li>
+            <li>
+              <span class="en"><strong>Pro License ($19 once):</strong> 60–85% Skeleton Compression, CI Budget Gate &amp; SARIF 2.1.0 secret scanner, local AI spend ledger (3 devices + CI)</span>
+              <span class="zh zh-block"><strong>Pro 专业版（$19 买断）：</strong>60–85% AST 骨架压缩省流、CI 预算门禁与 SARIF 2.1.0 密钥审计、本地花销台账（支持 3 台设备 + CI）</span>
+            </li>
           </ul>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU" target="_blank" rel="noopener">Buy Pro ($19)</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU" target="_blank" rel="noopener"><span class="en">Buy Pro ($19)</span><span class="sep"> · </span><span class="zh">购买 Pro ($19)</span></a>
           <a class="btn btn-ghost" href="https://github.com/augustfu-droid/tokenguard-mcp" target="_blank" rel="noopener">GitHub (MIT)</a>
           <a class="btn btn-ghost" href="https://github.com/augustfu-droid/vscode-tokenguard" target="_blank" rel="noopener">VS Code .vsix</a>
         </div>
@@ -130,132 +202,237 @@
       <div class="card">
         <div>
           <div class="tag">Browser Extension (Chrome / Edge / Firefox)</div>
-          <h3>ChatVault MD Pro</h3>
-          <div class="price">$12 <span>one-time perpetual license · Free MD export</span></div>
-          <p>100% local AI conversation archiver exporting ChatGPT, Claude, and Gemini threads into clean Markdown, Obsidian notes, and portable JSON backups with zero cloud upload.</p>
+          <h3>
+            <span class="en">ChatVault MD Pro</span>
+            <span class="zh">ChatVault MD Pro · 本地 AI 对话一键导出归档</span>
+          </h3>
+          <div class="price">$12 <span><span class="en">one-time perpetual license · Free MD export</span><span class="sep"> · </span><span class="zh">一次买断永久授权 · 免费单篇导出 MD</span></span></div>
+          <p class="en">100% local AI conversation archiver exporting ChatGPT, Claude, and Gemini threads into clean Markdown, Obsidian notes, and portable JSON backups with zero cloud upload.</p>
+          <p class="zh zh-block">100% 浏览器本地运行，将 ChatGPT、Claude 与 Gemini 对话无损导出为干净的 Markdown、Obsidian 双链笔记与结构化 JSON，零云端上传。</p>
           <ul>
-            <li>Free Core: Clean 1-click Markdown export directly in browser</li>
-            <li>Pro License ($12 once): Batch archive, custom Obsidian YAML frontmatter templates &amp; structured JSON export</li>
-            <li>Zero external tracking — your conversations stay strictly on your device</li>
+            <li>
+              <span class="en"><strong>Free Core:</strong> Clean 1-click Markdown export directly in browser</span>
+              <span class="zh zh-block"><strong>免费核心：</strong>浏览器内一键导出整段干净 Markdown</span>
+            </li>
+            <li>
+              <span class="en"><strong>Pro License ($12 once):</strong> Batch archive, custom Obsidian YAML frontmatter templates &amp; structured JSON backup</span>
+              <span class="zh zh-block"><strong>Pro 专业版（$12 买断）：</strong>批量归档、自定义 Obsidian YAML 模板、结构化 JSON 全量备份</span>
+            </li>
+            <li>
+              <span class="en"><strong>Zero Telemetry:</strong> Your conversations stay strictly on your own device</span>
+              <span class="zh zh-block"><strong>零遥测隐私保障：</strong>所有聊天记录绝不离开您的本地设备</span>
+            </li>
           </ul>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms" target="_blank" rel="noopener">Buy Pro ($12)</a>
-          <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms" target="_blank" rel="noopener"><span class="en">Buy Pro ($12)</span><span class="sep"> · </span><span class="zh">购买 Pro ($12)</span></a>
+          <a class="btn btn-ghost" href="./privacy.html"><span class="en">Privacy Policy</span><span class="sep"> · </span><span class="zh">隐私政策</span></a>
         </div>
       </div>
     </div>
 
-    <h2 id="books">DRM-Free Technical Monographs &amp; Study Packs (E-Books)</h2>
+    <h2 id="books">
+      <span class="en">DRM-Free Technical Monographs &amp; Study Packs (E-Books)</span>
+      <span class="sep"> / </span>
+      <span class="zh">无 DRM 硬核技术专著与双语离线书库（共 5 套）</span>
+    </h2>
     <div class="grid">
       <div class="card featured">
         <div>
           <img src="./media/spia-promo-banner.png" alt="Structure and Proof in Algorithms 2,315-page Bilingual Monograph" />
-          <div class="tag">Flagship E-Book · Bilingual EN / ZH · 2,315 Pages</div>
-          <h3>Structure and Proof in Algorithms</h3>
-          <div class="price">$29 <span>one-time DRM-free PDF &amp; Markdown pack</span></div>
-          <p>56 proof-first English–Chinese bilingual units &amp; 846 solved exercises spanning combinatorial search, graphs, matroids, parsing, context-free languages, and SSA compiler construction. <em>(Unofficial, independently written study text — not affiliated with or endorsed by D. E. Knuth or Addison-Wesley.)</em></p>
+          <div class="tag"><span class="en">Flagship E-Book · Bilingual EN / ZH · 2,315 Pages</span><span class="sep"> · </span><span class="zh">镇店旗舰 · 英中双语 · 2,315 页</span></div>
+          <h3>
+            <span class="en">Structure and Proof in Algorithms</span>
+            <span class="zh">《算法的结构与证明》全四卷双语完整典藏版</span>
+          </h3>
+          <div class="price">$29 <span><span class="en">one-time DRM-free PDF &amp; Markdown pack</span><span class="sep"> · </span><span class="zh">无 DRM 完整 PDF + 分卷 + Markdown 全集</span></span></div>
+          <p class="en">56 proof-first English–Chinese bilingual units &amp; 846 solved exercises spanning combinatorial search, graphs, matroids, parsing, context-free languages, and SSA compiler construction. <em>(Unofficial, independently written study text — not affiliated with or endorsed by D. E. Knuth or Addison-Wesley.)</em></p>
+          <p class="zh zh-block">56 节英中段落对照单元、846 道附手算级完整答案习题，覆盖组合搜索、图与网络流、拟阵、上下文无关语言、LR 分析与 SSA 编译器构造。<em>（独立编写的非官方续写学习文本，与 Donald E. Knuth 及原出版方无关；AI 辅助起草 + 多阶段独立数学审校。）</em></p>
           <ul>
-            <li>Complete 2,315-page PDF (2,621 bookmarks) + all 4 standalone Volume PDFs</li>
-            <li>6.72 MB complete bilingual Markdown edition + reader &amp; reference guides</li>
-            <li>Download our 62-page Free Sample PDF before purchasing</li>
+            <li>
+              <span class="en">Complete 2,315-page PDF (2,621 bookmarks) + all 4 standalone Volume PDFs (1,471p / 689p / 642p / 745p)</span>
+              <span class="zh zh-block">2,315 页全书典藏版 PDF（2,621 条书签）+ 全部 4 卷独立分卷 PDF</span>
+            </li>
+            <li>
+              <span class="en">6.72 MB complete bilingual Markdown edition + reader &amp; reference guides</span>
+              <span class="zh zh-block">6.72 MB 完整双语 Markdown 版（Obsidian/Notion 直读）+ 阅读指南</span>
+            </li>
+            <li>
+              <span class="en">Download our free 62-page sample PDF before purchasing</span>
+              <span class="zh zh-block">支持先免费下载 62 页完整试读样章（含 56 节目录与 §7.2.2.5 全解）</span>
+            </li>
           </ul>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_2aSj4jUd8FreAwWjGWk1To" target="_blank" rel="noopener">Buy Complete Pack ($29)</a>
-          <a class="btn btn-warm" href="./sample/Structure-and-Proof-in-Algorithms-Free-Sample.pdf" target="_blank" rel="noopener">Free 62p Sample PDF</a>
-          <a class="btn btn-ghost" href="./sample/" target="_blank" rel="noopener">56-Unit Syllabus</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_2aSj4jUd8FreAwWjGWk1To" target="_blank" rel="noopener"><span class="en">Buy Complete Pack ($29)</span><span class="sep"> · </span><span class="zh">购买完整典藏版 ($29)</span></a>
+          <a class="btn btn-warm" href="./sample/Structure-and-Proof-in-Algorithms-Free-Sample.pdf" target="_blank" rel="noopener"><span class="en">Free 62p Sample PDF</span><span class="sep"> · </span><span class="zh">免费 62 页试读 PDF</span></a>
+          <a class="btn btn-ghost" href="./sample/" target="_blank" rel="noopener"><span class="en">56-Unit Syllabus</span><span class="sep"> · </span><span class="zh">56 节在线目录</span></a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="tag">Quantitative Finance · E-Book + Code</div>
-          <h3>Code-Driven Financial Math &amp; AI Risk</h3>
-          <div class="price">$14 <span>235-page HD PDF + Python/NumPy scripts</span></div>
-          <p>Hands-on engineering handbook bridging Black-Scholes, PCA factors, VaR/CVaR, and XGBoost second-order optimization with runnable Python verification and production QA pitfalls.</p>
-          <div class="tag" style="margin-top:16px;">LLM Math · 4-in-1 Deluxe Pack</div>
-          <h3>Whispers of Algorithms v2.0</h3>
-          <div class="price">$19 <span>700+ pages (3 PDFs) + 45-min PPTX</span></div>
-          <p>Probability, high-dimensional geometry, Transformer attention, scaling laws, and RL reasoning budgets with 387-page full exercise solutions workbook.</p>
+          <div class="tag"><span class="en">Quantitative Finance · E-Book + Code</span><span class="sep"> · </span><span class="zh">数理金融 · 电子书 + Python 源码</span></div>
+          <h3>
+            <span class="en">Code-Driven Financial Math &amp; AI Risk</span>
+            <span class="zh">《代码驱动的金融数学与 AI 风控》</span>
+          </h3>
+          <div class="price">$14 <span><span class="en">235-page HD PDF + Python/NumPy scripts</span><span class="sep"> · </span><span class="zh">235 页高清 PDF + 可运行 Python 验证代码</span></span></div>
+          <p class="en">Hands-on engineering handbook bridging Black-Scholes PDEs, PCA risk factors, VaR/CVaR, and XGBoost second-order optimization with runnable Python verification and production QA pitfalls (educational reference only; not investment advice).</p>
+          <p class="zh zh-block">打通 Black-Scholes 偏微分方程、PCA 风险因子、VaR/CVaR 与 XGBoost 二阶泰勒优化的数理工程手册，附全套 Python/NumPy 验证脚本（纯技术教学参考，非投资建议）。</p>
+
+          <hr class="divider" />
+
+          <div class="tag"><span class="en">LLM Math · 4-in-1 Deluxe Pack</span><span class="sep"> · </span><span class="zh">大模型数学 · 四合一豪华包</span></div>
+          <h3>
+            <span class="en">Whispers of Algorithms v2.0</span>
+            <span class="zh">《算法密语 v2.0》4 合 1 典藏包</span>
+          </h3>
+          <div class="price">$19 <span><span class="en">700+ pages (3 PDFs) + 45-min PPTX</span><span class="sep"> · </span><span class="zh">700+ 页（3 册印刷级 PDF）+ 45 分钟演讲 PPTX</span></span></div>
+          <p class="en">Probability, high-dimensional geometry, Transformer attention, scaling laws, and RL reasoning budgets with a 387-page full exercise solutions workbook.</p>
+          <p class="zh zh-block">覆盖概率论、高维空间几何、Transformer 注意力机制、缩放定律与 RL 推理预算，含 387 页完整习题逐题解答。</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_2qDXm2Nbzt1CsgjeHcWllO" target="_blank" rel="noopener">Buy Finance Math ($14)</a>
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_3vWCMOLybKpPnA8tq0NhmN" target="_blank" rel="noopener">Buy Algorithms ($19)</a>
-          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/finance-math-for-geeks" target="_blank" rel="noopener">Finance Repo</a>
-          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/algorithm-whispers" target="_blank" rel="noopener">Algorithms Repo</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_2qDXm2Nbzt1CsgjeHcWllO" target="_blank" rel="noopener"><span class="en">Buy Finance ($14)</span><span class="sep"> · </span><span class="zh">购金融数学 ($14)</span></a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_3vWCMOLybKpPnA8tq0NhmN" target="_blank" rel="noopener"><span class="en">Buy Algorithms ($19)</span><span class="sep"> · </span><span class="zh">购算法密语 ($19)</span></a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/finance-math-for-geeks" target="_blank" rel="noopener">GitHub #1</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/algorithm-whispers" target="_blank" rel="noopener">GitHub #2</a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="tag">Hardware Architecture · Technical Atlas</div>
-          <h3>Semiconductor Full-Stack Atlas v1.13</h3>
-          <div class="price">$12 <span>143-page public PDF + 13 HD charts</span></div>
-          <p>10-volume engineering atlas covering GAAFET/CFET, High-NA EUV, CoWoS, HBM4, CPO, and AI compute hardware (pure technical edition; zero financial advice).</p>
-          <div class="tag" style="margin-top:16px;">Machine Learning · 108 Lectures</div>
-          <h3>Ink into Stars: ML 108 Lectures</h3>
-          <div class="price">$15 <span>108-chapter offline Markdown study pack</span></div>
-          <p>Complete offline study archive matching our 36-hour 4K video course, including hand-calculated derivations, solved exercises, and English sample chapters.</p>
+          <div class="tag"><span class="en">Hardware Architecture · Technical Atlas</span><span class="sep"> · </span><span class="zh">半导体架构 · 技术图谱</span></div>
+          <h3>
+            <span class="en">Semiconductor Full-Stack Atlas v1.13</span>
+            <span class="zh">《芯片行业全栈全景图谱 v1.13》技术精编版</span>
+          </h3>
+          <div class="price">$12 <span><span class="en">143-page public PDF + 13 HD charts</span><span class="sep"> · </span><span class="zh">143 页公开版 PDF + 13 张高清架构图</span></span></div>
+          <p class="en">10-volume engineering atlas covering GAAFET/CFET, High-NA EUV lithography, CoWoS advanced packaging, HBM4 memory, CPO optics, and AI compute hardware (pure technical edition; zero financial advice).</p>
+          <p class="zh zh-block">十卷本芯片制造与 AI 算力硬核工程图谱，系统拆解 GAAFET/CFET、High-NA EUV 光刻、CoWoS 封装、HBM4 与光电合封技术路线（纯工程科普版，不含金融建议）。</p>
+
+          <hr class="divider" />
+
+          <div class="tag"><span class="en">Machine Learning · 108 Lectures</span><span class="sep"> · </span><span class="zh">机器学习 · 108 讲体系课</span></div>
+          <h3>
+            <span class="en">Ink into Stars: ML 108 Lectures</span>
+            <span class="zh">《点墨成星：机器学习 108 讲》离线学习全集</span>
+          </h3>
+          <div class="price">$15 <span><span class="en">108-chapter offline Markdown study pack</span><span class="sep"> · </span><span class="zh">108 讲完整离线 Markdown 讲义 + 习题全解</span></span></div>
+          <p class="en">Complete offline study archive matching our 36-hour 4K video course, including hand-calculated derivations, solved exercises, and English sample lectures.</p>
+          <p class="zh zh-block">配套 36 小时 4K 视频体系课的 108 讲离线精校全集，含全手算数学推导、课后习题解答与英文试读章节。</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_35yiH6unmDrDY91mPxBdhO" target="_blank" rel="noopener">Buy Chip Atlas ($12)</a>
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="noopener">Buy ML 108 ($15)</a>
-          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/chip-industry-fullstack-map" target="_blank" rel="noopener">Chip Repo</a>
-          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/ml108" target="_blank" rel="noopener">ML 108 Repo</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_35yiH6unmDrDY91mPxBdhO" target="_blank" rel="noopener"><span class="en">Buy Chip Atlas ($12)</span><span class="sep"> · </span><span class="zh">购芯片图谱 ($12)</span></a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="noopener"><span class="en">Buy ML 108 ($15)</span><span class="sep"> · </span><span class="zh">购 ML 108 讲 ($15)</span></a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/chip-industry-fullstack-map" target="_blank" rel="noopener">GitHub #3</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/ml108" target="_blank" rel="noopener">GitHub #4</a>
         </div>
       </div>
     </div>
 
-    <h2 id="apis">Public Data APIs &amp; Automation Workflows</h2>
+    <h2 id="apis">
+      <span class="en">Public Data APIs &amp; Automation Workflows</span>
+      <span class="sep"> / </span>
+      <span class="zh">公开数据 API 套件与自动化工作流模板</span>
+    </h2>
     <div class="grid">
       <div class="card">
         <div>
-          <div class="tag">Apify Store · 11 Live Pay-Per-Event Actors</div>
-          <h3>Kestrel Browserless Public-API Suite</h3>
-          <div class="price">$0 <span>start fee · Pay-Per-Event usage pricing</span></div>
-          <p>11 MCP-ready Actors calling strictly official public JSON/RSS APIs: 181-Board ATS Jobs, 6-Board Remote Jobs, Apple App Store Reviews, Apple Podcasts &amp; RSS Host Emails, Substack Newsletters, Product Hunt/HN Launch Radar, arXiv/Crossref/OpenAlex Papers, and <code>llms.txt</code> GEO Auditor.</p>
+          <div class="tag"><span class="en">Apify Store · 11 Live Pay-Per-Event Actors</span><span class="sep"> · </span><span class="zh">Apify 商店 · 11 款在线按事件计费 API</span></div>
+          <h3>
+            <span class="en">Kestrel Browserless Public-API Suite</span>
+            <span class="zh">Kestrel 免浏览器公开数据源 API 矩阵</span>
+          </h3>
+          <div class="price">$0 <span><span class="en">start fee · Pay-Per-Event usage pricing</span><span class="sep"> · </span><span class="zh">零启动费 · 仅按实际返回条目按量计费</span></span></div>
+          <p class="en">11 MCP-ready Actors calling strictly official public JSON/RSS APIs: 181-Board ATS Jobs, 6-Board Remote Jobs, Apple App Store Reviews, Apple Podcasts &amp; RSS Host Emails, Substack Newsletters, Product Hunt/HN Launch Radar, arXiv/Crossref/OpenAlex Papers, and <code>llms.txt</code> GEO Auditor.</p>
+          <p class="zh zh-block">全部 11 款已公开上架且支持 MCP 调用的合规管道，纯调官方 JSON/RSS：181 家名企 ATS 岗位、6 大远程招聘源、App Store 评分差评、播客主公开联系邮箱、Substack 专栏全文、PH/HN 新品雷达、arXiv/OpenAlex 论文及 <code>llms.txt</code> GEO 审计。</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apify.com/kestrel_devtools" target="_blank" rel="noopener">Browse All 11 Apify APIs</a>
+          <a class="btn btn-primary" href="https://apify.com/kestrel_devtools" target="_blank" rel="noopener"><span class="en">Browse All 11 Apify APIs</span><span class="sep"> · </span><span class="zh">查看全部 11 款 API</span></a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="tag">n8n Workflow Templates · 7 Production JSONs</div>
-          <h3>Kestrel AI Ops n8n Bundle</h3>
-          <div class="price">$19 <span>one-time download · 7 ready-to-import JSONs</span></div>
-          <p>Plug-and-play n8n Slack/Discord/Feishu digest workflows backed by official public APIs with zero hardcoded credentials and zero headless browser overhead.</p>
+          <div class="tag"><span class="en">n8n Workflow Templates · 7 Production JSONs</span><span class="sep"> · </span><span class="zh">n8n 工作流模板包 · 7 套即导即用 JSON</span></div>
+          <h3>
+            <span class="en">Kestrel AI Ops n8n Bundle</span>
+            <span class="zh">Kestrel AI Ops — 7 套 n8n 自动化模板合集</span>
+          </h3>
+          <div class="price">$19 <span><span class="en">one-time download · 7 ready-to-import JSONs</span><span class="sep"> · </span><span class="zh">一次购买永久下载 · 含完整配置指南</span></span></div>
+          <p class="en">Plug-and-play n8n Slack/Discord/Feishu digest workflows backed by official public APIs with zero hardcoded credentials and zero headless browser overhead.</p>
+          <p class="zh zh-block">直接对接上述公开数据源的 7 套零硬编码密钥 n8n 模板，一键将远程高薪、竞品差评、Substack AI 精选与播客摘要推送到飞书 / Slack / Discord。</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_1MMnWcqcvxKkNOWEXFdkyX" target="_blank" rel="noopener">Buy 7-Workflow Pack ($19)</a>
-          <a class="btn btn-ghost" href="https://apify.com/kestrel_devtools" target="_blank" rel="noopener">View API Docs</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_1MMnWcqcvxKkNOWEXFdkyX" target="_blank" rel="noopener"><span class="en">Buy 7-Workflow Pack ($19)</span><span class="sep"> · </span><span class="zh">购买 7 套工作流 ($19)</span></a>
+          <a class="btn btn-ghost" href="./adguard.html"><span class="en">Shopify AdGuard Pilot</span><span class="sep"> · </span><span class="zh">独立站广告巡检方案</span></a>
         </div>
       </div>
     </div>
 
     <section id="support" class="legal-box">
-      <h3>Customer Support, Licensing &amp; Policies</h3>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+      <h3>
+        <span class="en">Customer Support, Licensing &amp; Policies</span>
+        <span class="sep"> / </span>
+        <span class="zh">售后支持、授权说明与合规政策</span>
+      </h3>
+      <p class="en" style="margin:0 0 10px;color:var(--muted);font-size:14px;">
         All digital software licenses and DRM-free e-books are delivered instantaneously upon purchase. Checkout, invoicing, and global VAT/sales tax compliance are handled by our Merchant of Record (<strong>Creem</strong>). For license support, invoice inquiries, or 14-day refund requests, open a support ticket via <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues" style="color:var(--accent);">GitHub Support Issues</a> or reply to your Creem order receipt email with your Order ID — responses within 24–48 business hours.
       </p>
+      <p class="zh zh-block" style="margin:0 0 14px;font-size:14px;">
+        所有软件 Pro 授权与无 DRM 技术电子书均支持付款后即时自动交付。订单结账、收据发票与全球税费合规由 Merchant of Record（<strong>Creem</strong>）统一处理；如需激活帮助、发票咨询或申请 14 天无理由退款，请通过 <a href="https://github.com/augustfu-droid/tokenguard-mcp/issues" style="color:var(--accent);">GitHub 客服工单</a> 联系或直接回复您的 Creem 订单收据邮件并附上订单号（24–48 工作小时内响应）。
+      </p>
       <div class="cta-row">
-        <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
-        <a class="btn btn-ghost" href="./terms.html">Terms of Service</a>
-        <a class="btn btn-ghost" href="./refund.html">14-Day Refund Policy</a>
+        <a class="btn btn-ghost" href="./privacy.html"><span class="en">Privacy Policy</span><span class="sep"> · </span><span class="zh">隐私政策</span></a>
+        <a class="btn btn-ghost" href="./terms.html"><span class="en">Terms of Service</span><span class="sep"> · </span><span class="zh">服务条款</span></a>
+        <a class="btn btn-ghost" href="./refund.html"><span class="en">14-Day Refund Policy</span><span class="sep"> · </span><span class="zh">14 天退款政策</span></a>
       </div>
     </section>
 
     <footer>
-      <div><strong>Kestrel DevTools</strong> · Independent Software &amp; Technical Publishing</div>
       <div>
-        <a href="./privacy.html">Privacy Policy</a> ·
-        <a href="./terms.html">Terms of Service</a> ·
-        <a href="./refund.html">Refund Policy</a> ·
+        <strong>Kestrel DevTools</strong> ·
+        <span class="en">Independent Software &amp; Technical Publishing</span>
+        <span class="sep"> / </span>
+        <span class="zh">独立软件工具与技术出版</span>
+      </div>
+      <div>
+        <a href="./zh.html">中文版</a> ·
+        <a href="./en.html">English</a> ·
+        <a href="./privacy.html"><span class="en">Privacy</span><span class="sep">/</span><span class="zh">隐私</span></a> ·
+        <a href="./terms.html"><span class="en">Terms</span><span class="sep">/</span><span class="zh">条款</span></a> ·
+        <a href="./refund.html"><span class="en">Refunds</span><span class="sep">/</span><span class="zh">退款</span></a> ·
         <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      function applyLang(mode, updateUrl) {
+        if (mode !== 'zh' && mode !== 'en' && mode !== 'bilingual') mode = 'bilingual';
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === mode);
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', mode);
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      }
+      var cur = document.documentElement.getAttribute('data-lang') || 'bilingual';
+      applyLang(cur, false);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyLang(b.getAttribute('data-set-lang'), true);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

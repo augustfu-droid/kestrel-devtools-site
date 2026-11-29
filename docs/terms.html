@@ -1,30 +1,76 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="bilingual">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Terms of Service — Kestrel DevTools</title>
+  <title>Terms of Service · 服务条款 — Kestrel DevTools</title>
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.7; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 72px; }
     a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en, [data-lang="zh"] .sep { display: none !important; }
+    [data-lang="en"] .zh, [data-lang="en"] .sep { display: none !important; }
     h1, h2 { color: #fff; }
     p, li { color: #cbd5e1; }
+    .zh-block { border-left: 2px solid rgba(56,189,248,0.35); padding-left: 10px; color: #e2e8f0; margin-top: 4px; }
+    [data-lang="zh"] .zh-block { border-left: none; padding-left: 0; }
   </style>
+  <script>
+    try {
+      var m = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kestrel_lang') || 'bilingual';
+      if (m === 'zh' || m === 'en' || m === 'bilingual') {
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="wrap">
-    <p><a href="./">&larr; Back to Kestrel DevTools</a></p>
-    <h1>Terms of Service</h1>
-    <p><em>Effective Date: November 28, 2026</em></p>
-    <h2>1. Software Licenses</h2>
-    <p>Open-source core modules are licensed under the MIT License. Paid Pro software licenses (TokenGuard Pro, ChatVault MD Pro) grant a non-transferable, perpetual personal license for up to 3 devices (plus CI runner usage for TokenGuard Pro). No recurring subscription fees apply to one-time purchases.</p>
-    <h2>2. Digital E-Books &amp; Workflow Templates</h2>
-    <p>Paid e-book downloads (including <em>Structure and Proof in Algorithms</em> and technical study packs) and n8n workflow template bundles are delivered DRM-free for individual personal or internal team study and engineering use. Unauthorized commercial redistribution or resale of paid bundles is prohibited.</p>
-    <h2>3. Independent Technical Content Notice</h2>
-    <p>All technical monographs and public-data tools are provided for educational and software engineering purposes only and do not constitute financial, investment, or legal advice. <em>Structure and Proof in Algorithms</em> is an unofficial, independently written study monograph not affiliated with or endorsed by Donald E. Knuth or Addison-Wesley.</p>
-    <h2>4. Merchant of Record</h2>
-    <p>All purchases are processed by Creem acting as Merchant of Record. Software and digital goods are provided "as is" without warranty beyond statutory consumer rights and our <a href="./refund.html">14-Day Refund Policy</a>.</p>
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="sep"> / </span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="bilingual">中英对照</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">中文版</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <h1><span class="en">Terms of Service</span><span class="sep"> · </span><span class="zh">服务条款</span></h1>
+    <p><em><span class="en">Effective Date: November 28, 2026</span><span class="sep"> · </span><span class="zh">生效日期：2026 年 11 月 28 日</span></em></p>
+
+    <h2><span class="en">1. Software Licenses</span><span class="sep"> · </span><span class="zh">一、软件授权说明</span></h2>
+    <p class="en">Open-source core modules are licensed under the MIT License. Paid Pro software licenses (TokenGuard Pro, ChatVault MD Pro) grant a non-transferable, perpetual personal license for up to 3 devices (plus CI runner usage for TokenGuard Pro). No recurring subscription fees apply to one-time purchases.</p>
+    <p class="zh zh-block">开源核心模块采用 MIT 协议开源。付费 Pro 授权（TokenGuard Pro、ChatVault MD Pro）均为一次性买断、不可转让的个人永久授权，最多可用于 3 台个人设备（TokenGuard Pro 额外支持团队 CI 流水线），无任何隐形续费。</p>
+
+    <h2><span class="en">2. Digital E-Books &amp; Workflow Templates</span><span class="sep"> · </span><span class="zh">二、数字电子书与工作流模板</span></h2>
+    <p class="en">Paid e-book downloads (including <em>Structure and Proof in Algorithms</em> and technical study packs) and n8n workflow template bundles are delivered DRM-free for individual personal or internal team study and engineering use. Unauthorized commercial redistribution or resale of paid bundles is prohibited.</p>
+    <p class="zh zh-block">所有付费电子书（含《算法的结构与证明》及各技术学习合集包）与 n8n 工作流模板均以无 DRM 格式即时交付，限个人或团队内部学习研发使用，严禁未经授权将付费合集包用于二次倒卖或公开分发。</p>
+
+    <h2><span class="en">3. Independent Technical Content Notice</span><span class="sep"> · </span><span class="zh">三、独立编写与免责声明</span></h2>
+    <p class="en">All technical monographs and public-data tools are provided for educational and software engineering purposes only and do not constitute financial, investment, or legal advice. <em>Structure and Proof in Algorithms</em> is an unofficial, independently written study monograph not affiliated with or endorsed by Donald E. Knuth or Addison-Wesley.</p>
+    <p class="zh zh-block">所有技术专著与公开数据工具仅用于计算机科学与软件工程教学科研目的，不构成任何金融、投资或法律建议。《算法的结构与证明》是一部非官方独立编写的学习专著，与 Donald E. Knuth 及原出版方无关。</p>
+
+    <h2><span class="en">4. Merchant of Record</span><span class="sep"> · </span><span class="zh">四、订单收单主体</span></h2>
+    <p class="en">All purchases are processed by Creem acting as Merchant of Record. Software and digital goods are provided "as is" without warranty beyond statutory consumer rights and our <a href="./refund.html">14-Day Refund Policy</a>.</p>
+    <p class="zh zh-block">全部交易由 Creem 作为 Merchant of Record 处理收款、发票与税务合规，并受我们的 <a href="./refund.html">14 天无理由退款政策</a> 保障。</p>
   </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      function setM(m) {
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang') || 'bilingual');
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+    })();
+  </script>
 </body>
 </html>
