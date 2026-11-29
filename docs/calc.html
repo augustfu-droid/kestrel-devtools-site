@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
   <title>AI Token Cost Calculator &amp; Secret Leak Redactor — Kestrel DevTools</title>
-  <meta name="description" content="100% browser-local AI Token cost estimator (22 late-2026 Global & Chinese frontier models: Claude 5.5/Fable 5.2, GPT-5.6/5.5 Pro, Gemini 4/3.8, Grok 4.7, DeepSeek V4, Qwen3.8, Kimi K3.1, GLM-5.3, Doubao Seed 2.1, MiniMax M3) and pre-prompt API key redactor enforced by CSP connect-src 'none'." />
+  <meta name="description" content="100% browser-local AI Token cost estimator (24 late-Nov 2026 Global & Chinese frontier models: GPT-6.2/6.1, Claude 5.5/Fable 5.2, Gemini 4/3.8, Grok 4.7, Qwen4, GLM-5.4, DeepSeek V4, Kimi K3.1, Doubao Seed 2.1, MiniMax-M3) enforced by CSP connect-src 'none'." />
   <style>
     :root {
       --bg: #0b0f19;
@@ -227,8 +228,8 @@
         <span class="zh">AI Token 账单测算与提示词密钥脱敏自检器</span>
       </h1>
       <p class="sub">
-        <span class="en">Paste any prompt, source file, or <code>.env</code> snippet to instantly compare 22 late-2026 global &amp; Chinese flagship APIs (Claude 5.5 / Fable 5.2, GPT-5.6 / 5.5 Pro, Gemini 4 / 3.8, Grok 4.7, DeepSeek V4, Qwen3.8, Kimi K3.1, GLM-5.3, Doubao Seed 2.1, MiniMax-M3), catch API key leaks, and copy a safe redacted copy. Your text never leaves RAM.</span>
-        <span class="zh">把提示词、源码片段或配置贴在下方，即时横评 <strong>2026 年 11 月最新 22 款海内外主力大模型</strong>（海外：Claude 5.5 / Fable 5.2、GPT-5.6 / 5.5 Pro、Gemini 4 / 3.8 Flash、Grok 4.7；国模：DeepSeek V4、通义 Qwen3.8、Kimi K3.1、智谱 GLM-5.3、豆包 Seed 2.1、MiniMax-M3）的 Token 账单与美元/人民币换算，并逐行扫描泄露密钥一键脱敏。全程零联网、不写缓存。</span>
+        <span class="en">Paste any prompt, source file, or <code>.env</code> snippet to instantly compare 24 Nov 2026 global &amp; Chinese flagship APIs (GPT-6.2 / 6.1, Claude 5.5 / Fable 5.2, Gemini 4 / 3.8, Grok 4.7, Qwen4, GLM-5.4, DeepSeek V4, Kimi K3.1, Doubao Seed 2.1, MiniMax-M3), catch API key leaks, and copy a safe redacted copy. Your text never leaves RAM.</span>
+        <span class="zh">把提示词、源码片段或配置贴在下方，即时横评 <strong>2026 年 11 月底最新 24 款海内外主力大模型</strong>（国模：<strong>Qwen4、GLM-5.4 / 5.3</strong>、DeepSeek V4、Kimi K3.1、豆包 Seed 2.1、MiniMax-M3；海外：<strong>GPT-6.2 / 6.1</strong>、Claude 5.5 / Fable 5.2、Gemini 4 / 3.8、Grok 4.7）的 Token 账单与美元/人民币换算，并逐行扫描泄露密钥一键脱敏。全程零联网、不写缓存。</span>
       </p>
     </section>
 
@@ -312,14 +313,14 @@
           <div class="kpi-sub" id="kpiSecretsSub"><span class="en">No common secret patterns detected</span><span class="zh">暂未检出常见明文密钥特征</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-label"><span class="en">22-Model Monthly Range (30d)</span><span class="zh">22 模型月账单区间（30天）</span></div>
+          <div class="kpi-label"><span class="en">24-Model Monthly Range (30d)</span><span class="zh">24 模型月账单区间（30天）</span></div>
           <div class="kpi-val" id="kpiMonthly">$0.00</div>
           <div class="kpi-sub" id="kpiMonthlySub"><span class="en">Paste text or load demo above</span><span class="zh">粘贴内容或点上方「载入模拟测试代码」实时计算</span></div>
         </div>
         <div class="kpi savings">
           <div class="kpi-label"><span class="en">Est. Monthly Savings (TokenGuard 65% Cut)</span><span class="zh">TokenGuard 骨架压缩预计月省</span></div>
           <div class="kpi-val" id="kpiSavings">$0.00</div>
-          <div class="kpi-sub"><span class="en">65% input cut on Claude Opus 5.5 / GPT-5.6 Sol</span><span class="zh">按输入体积压缩 65%（Claude Opus 5.5 / GPT-5.6 Sol 口径）</span></div>
+          <div class="kpi-sub"><span class="en">65% input cut on Claude Opus 5.5 / Gemini 4 Carbon</span><span class="zh">按输入体积压缩 65%（Claude Opus 5.5 / Gemini 4 Carbon 口径）</span></div>
         </div>
       </div>
 
@@ -333,9 +334,9 @@
 
       <div class="filter-bar">
         <div class="pill-switch" role="group" aria-label="Model region filter">
-          <button type="button" class="pill-btn active" data-region="all"><span class="en">All Models (22)</span><span class="zh">全部最新模型 (22)</span></button>
-          <button type="button" class="pill-btn" data-region="cn"><span class="en">Chinese Models (10)</span><span class="zh">🇨🇳 国产大模型 (10)</span></button>
-          <button type="button" class="pill-btn" data-region="global"><span class="en">Global Models (12)</span><span class="zh">🌐 海外大模型 (12)</span></button>
+          <button type="button" class="pill-btn active" data-region="all"><span class="en">All Models (24)</span><span class="zh">全部最新模型 (24)</span></button>
+          <button type="button" class="pill-btn" data-region="cn"><span class="en">Chinese Models (11)</span><span class="zh">[CN] 国产大模型 (11)</span></button>
+          <button type="button" class="pill-btn" data-region="global"><span class="en">Global Models (13)</span><span class="zh">[GLB] 海外大模型 (13)</span></button>
         </div>
         <div class="pill-switch" role="group" aria-label="Display currency">
           <button type="button" class="pill-btn curr active" data-curr="usd">$ USD</button>
@@ -423,30 +424,32 @@
   <script>
     (function () {
       var MODELS = [
-        // Global Flagships (12)
+        // Chinese Flagships (11)
+        { id: 'qwen4-max', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Max', inputPer1M: 1.50, outputPer1M: 4.50, contextWindow: 1000000 },
+        { id: 'qwen4-plus', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Plus', inputPer1M: 0.35, outputPer1M: 1.40, contextWindow: 1000000 },
+        { id: 'qwen4-flash', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Flash', inputPer1M: 0.15, outputPer1M: 0.45, contextWindow: 1000000 },
+        { id: 'glm-5.4', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.4', inputPer1M: 0.56, outputPer1M: 1.76, contextWindow: 1000000 },
+        { id: 'glm-5.3', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3', inputPer1M: 1.40, outputPer1M: 4.40, contextWindow: 1000000 },
+        { id: 'deepseek-v4-pro', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4 Pro', inputPer1M: 1.32, outputPer1M: 3.96, contextWindow: 1000000 },
+        { id: 'deepseek-v4.1-flash', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4.1 Flash', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 1000000 },
+        { id: 'kimi-k3.1-pro', region: 'cn', provider: '月之暗面 Kimi', label: 'Kimi K3.1 Pro', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1048576 },
+        { id: 'doubao-seed-2.1-pro', region: 'cn', provider: '字节豆包', label: 'Doubao Seed 2.1 Pro', inputPer1M: 0.88, outputPer1M: 4.41, contextWindow: 256000 },
+        { id: 'minimax-m3', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 512000 },
+        { id: 'minimax-m3.1-flash', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3.1-Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 },
+        // Global Flagships (13)
+        { id: 'gpt-6.2-astra', region: 'global', provider: 'OpenAI', label: 'GPT-6.2 Astra', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1050000 },
+        { id: 'gpt-6.2-sol', region: 'global', provider: 'OpenAI', label: 'GPT-6.2 Sol', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1050000 },
+        { id: 'gpt-6.1-terra', region: 'global', provider: 'OpenAI', label: 'GPT-6.1 Terra', inputPer1M: 1.00, outputPer1M: 5.00, contextWindow: 1050000 },
+        { id: 'gpt-6-luna', region: 'global', provider: 'OpenAI', label: 'GPT-6 Luna', inputPer1M: 0.10, outputPer1M: 0.50, contextWindow: 400000 },
+        { id: 'gpt-5.5-pro', region: 'global', provider: 'OpenAI', label: 'GPT-5.5 Pro', inputPer1M: 30.00, outputPer1M: 180.00, contextWindow: 1050000 },
         { id: 'claude-fable-5-2', region: 'global', provider: 'Anthropic', label: 'Claude Fable 5.2', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1000000 },
         { id: 'claude-opus-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Opus 5.5', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
         { id: 'claude-sonnet-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Sonnet 5.5', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1000000 },
         { id: 'claude-haiku-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Haiku 5.5', inputPer1M: 0.10, outputPer1M: 0.50, contextWindow: 1000000 },
-        { id: 'gpt-5.6-sol', region: 'global', provider: 'OpenAI', label: 'GPT-5.6 Sol', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1050000 },
-        { id: 'gpt-5.6-terra', region: 'global', provider: 'OpenAI', label: 'GPT-5.6 Terra', inputPer1M: 2.00, outputPer1M: 12.00, contextWindow: 1050000 },
-        { id: 'gpt-5.5-pro', region: 'global', provider: 'OpenAI', label: 'GPT-5.5 Pro', inputPer1M: 30.00, outputPer1M: 180.00, contextWindow: 1050000 },
-        { id: 'gpt-5.4-mini', region: 'global', provider: 'OpenAI', label: 'GPT-5.4 mini', inputPer1M: 0.75, outputPer1M: 4.50, contextWindow: 400000 },
         { id: 'gemini-4-carbon', region: 'global', provider: 'Google', label: 'Gemini 4 Carbon', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
         { id: 'gemini-4-hydrogen', region: 'global', provider: 'Google', label: 'Gemini 4 Hydrogen', inputPer1M: 1.50, outputPer1M: 7.50, contextWindow: 1000000 },
         { id: 'gemini-3.8-flash', region: 'global', provider: 'Google', label: 'Gemini 3.8 Flash', inputPer1M: 0.75, outputPer1M: 3.75, contextWindow: 1000000 },
-        { id: 'grok-4.7', region: 'global', provider: 'xAI', label: 'Grok 4.7', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 500000 },
-        // Chinese Flagships (10)
-        { id: 'deepseek-v4-pro', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4 Pro', inputPer1M: 1.32, outputPer1M: 3.96, contextWindow: 1000000 },
-        { id: 'deepseek-v4.1-flash', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4.1 Flash', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 1000000 },
-        { id: 'qwen3.8-max', region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.8-Max', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 1000000 },
-        { id: 'qwen3.8-flash', region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.8-Flash', inputPer1M: 0.15, outputPer1M: 0.47, contextWindow: 1000000 },
-        { id: 'kimi-k3.1-pro', region: 'cn', provider: 'Kimi', label: 'Kimi K3.1 Pro', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1048576 },
-        { id: 'glm-5.3', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3', inputPer1M: 1.40, outputPer1M: 4.40, contextWindow: 1000000 },
-        { id: 'glm-5.3-flash', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3-Flash', inputPer1M: 0.15, outputPer1M: 0.50, contextWindow: 1000000 },
-        { id: 'doubao-seed-2.1-pro', region: 'cn', provider: '字节豆包', label: 'Doubao Seed 2.1 Pro', inputPer1M: 0.88, outputPer1M: 4.41, contextWindow: 256000 },
-        { id: 'minimax-m3', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 512000 },
-        { id: 'minimax-m3.1-flash', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3.1-Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 }
+        { id: 'grok-4.7', region: 'global', provider: 'xAI', label: 'Grok 4.7', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 500000 }
       ];
       var regionFilter = 'all';
       var currencyMode = 'usd';
@@ -615,7 +618,7 @@
 
         var minMon = Math.min.apply(null, rows.map(function (r) { return r.monthlyCost; }));
         var maxMon = Math.max.apply(null, rows.map(function (r) { return r.monthlyCost; }));
-        var opusRef = MODELS[1]; // Claude Opus 5.5 ($4/$20, matching GPT-5.6 Sol & Gemini 4 Carbon)
+        var opusRef = MODELS.find(function (m) { return m.id === 'claude-opus-5-5'; }) || MODELS[0];
         var refMonthly = ((est.tokens / 1e6) * opusRef.inputPer1M + (outTok / 1e6) * opusRef.outputPer1M) * cpd * 30;
         var refComp = (((est.tokens * 0.35) / 1e6) * opusRef.inputPer1M + (outTok / 1e6) * opusRef.outputPer1M) * cpd * 30;
         var saved = Math.max(0, refMonthly - refComp);
@@ -628,9 +631,9 @@
 
         document.getElementById('pricingBody').innerHTML = rows.map(function (r) {
           var w = Math.min(100, Math.max(2, r.pct)).toFixed(0);
-          var badge = r.m.region === 'cn' ? '🇨🇳 ' : '';
+          var badge = r.m.region === 'cn' ? '<span style="color:#38bdf8;font-weight:700;">CN</span> ' : '';
           return '<tr>' +
-            '<td><span style="display:inline-block;min-width:86px;color:#94a3b8;font-size:12px;">' + badge + escapeHtml(r.m.provider) + '</span> <strong>' + escapeHtml(r.m.label) + '</strong></td>' +
+            '<td><span style="display:inline-block;min-width:108px;color:#94a3b8;font-size:12px;">' + badge + escapeHtml(r.m.provider) + '</span> <strong>' + escapeHtml(r.m.label) + '</strong></td>' +
             '<td>' + fmtRate(r.m.inputPer1M) + ' / ' + fmtRate(r.m.outputPer1M) + '</td>' +
             '<td><span class="bar-bg"><span class="bar-fill ' + r.barCls + '" style="width:' + (r.pct === 0 ? 0 : w) + '%"></span></span>' + r.pct.toFixed(2) + '%</td>' +
             '<td>' + fmtMoney(r.singleCost) + '</td>' +
