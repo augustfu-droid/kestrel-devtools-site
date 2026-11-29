@@ -223,6 +223,10 @@
         <span class="en">🔒 100% Browser-Local · CSP Network Lock Enforced (connect-src 'none') · Zero Server Upload</span>
         <span class="zh">🔒 100% 浏览器纯本地运算 · 硬件级 CSP 禁网锁死 (connect-src 'none') · 零数据上传</span>
       </div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">
+        <span class="en">🔄 Auto-synced daily via CI · Catalog date: <code><!-- AUTO_SYNC_DATE_START -->2026-11-29<!-- AUTO_SYNC_DATE_END --></code></span>
+        <span class="zh">🔄 模型库与公开价格每日云端自动巡检同步 · 最新校对日期：<code><!-- AUTO_SYNC_DATE_START -->2026-11-29<!-- AUTO_SYNC_DATE_END --></code></span>
+      </div>
       <h1>
         <span class="en">AI Token Cost Calculator &amp; Pre-Prompt Secret Leak Redactor</span>
         <span class="zh">AI Token 账单测算与提示词密钥脱敏自检器</span>
@@ -313,7 +317,7 @@
           <div class="kpi-sub" id="kpiSecretsSub"><span class="en">No common secret patterns detected</span><span class="zh">暂未检出常见明文密钥特征</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-label"><span class="en">24-Model Monthly Range (30d)</span><span class="zh">24 模型月账单区间（30天）</span></div>
+          <div class="kpi-label" id="kpiRangeLabel"><span class="en">Monthly Spend Range (30d)</span><span class="zh">全模型月账单区间（30天）</span></div>
           <div class="kpi-val" id="kpiMonthly">$0.00</div>
           <div class="kpi-sub" id="kpiMonthlySub"><span class="en">Paste text or load demo above</span><span class="zh">粘贴内容或点上方「载入模拟测试代码」实时计算</span></div>
         </div>
@@ -334,9 +338,9 @@
 
       <div class="filter-bar">
         <div class="pill-switch" role="group" aria-label="Model region filter">
-          <button type="button" class="pill-btn active" data-region="all"><span class="en">All Models (24)</span><span class="zh">全部最新模型 (24)</span></button>
-          <button type="button" class="pill-btn" data-region="cn"><span class="en">Chinese Models (11)</span><span class="zh">[CN] 国产大模型 (11)</span></button>
-          <button type="button" class="pill-btn" data-region="global"><span class="en">Global Models (13)</span><span class="zh">[GLB] 海外大模型 (13)</span></button>
+          <button type="button" class="pill-btn active" id="btnAll" data-region="all"><span class="en">All Models</span><span class="zh">全部最新模型</span></button>
+          <button type="button" class="pill-btn" id="btnCn" data-region="cn"><span class="en">Chinese Models</span><span class="zh">[CN] 国产大模型</span></button>
+          <button type="button" class="pill-btn" id="btnGlobal" data-region="global"><span class="en">Global Models</span><span class="zh">[GLB] 海外大模型</span></button>
         </div>
         <div class="pill-switch" role="group" aria-label="Display currency">
           <button type="button" class="pill-btn curr active" data-curr="usd">$ USD</button>
@@ -423,34 +427,37 @@
 
   <script>
     (function () {
+      /* === AUTO_SYNC_MODELS_START === */
       var MODELS = [
         // Chinese Flagships (11)
-        { id: 'qwen4-max', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Max', inputPer1M: 1.50, outputPer1M: 4.50, contextWindow: 1000000 },
-        { id: 'qwen4-plus', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Plus', inputPer1M: 0.35, outputPer1M: 1.40, contextWindow: 1000000 },
-        { id: 'qwen4-flash', region: 'cn', provider: '阿里 Qwen', label: 'Qwen4-Flash', inputPer1M: 0.15, outputPer1M: 0.45, contextWindow: 1000000 },
-        { id: 'glm-5.4', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.4', inputPer1M: 0.56, outputPer1M: 1.76, contextWindow: 1000000 },
-        { id: 'glm-5.3', region: 'cn', provider: '智谱 GLM', label: 'GLM-5.3', inputPer1M: 1.40, outputPer1M: 4.40, contextWindow: 1000000 },
-        { id: 'deepseek-v4-pro', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4 Pro', inputPer1M: 1.32, outputPer1M: 3.96, contextWindow: 1000000 },
-        { id: 'deepseek-v4.1-flash', region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4.1 Flash', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 1000000 },
-        { id: 'kimi-k3.1-pro', region: 'cn', provider: '月之暗面 Kimi', label: 'Kimi K3.1 Pro', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1048576 },
-        { id: 'doubao-seed-2.1-pro', region: 'cn', provider: '字节豆包', label: 'Doubao Seed 2.1 Pro', inputPer1M: 0.88, outputPer1M: 4.41, contextWindow: 256000 },
-        { id: 'minimax-m3', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3', inputPer1M: 0.30, outputPer1M: 1.20, contextWindow: 512000 },
-        { id: 'minimax-m3.1-flash', region: 'cn', provider: 'MiniMax', label: 'MiniMax-M3.1-Flash', inputPer1M: 0.15, outputPer1M: 0.60, contextWindow: 1000000 },
-        // Global Flagships (13)
-        { id: 'gpt-6.2-astra', region: 'global', provider: 'OpenAI', label: 'GPT-6.2 Astra', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1050000 },
-        { id: 'gpt-6.2-sol', region: 'global', provider: 'OpenAI', label: 'GPT-6.2 Sol', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1050000 },
-        { id: 'gpt-6.1-terra', region: 'global', provider: 'OpenAI', label: 'GPT-6.1 Terra', inputPer1M: 1.00, outputPer1M: 5.00, contextWindow: 1050000 },
-        { id: 'gpt-6-luna', region: 'global', provider: 'OpenAI', label: 'GPT-6 Luna', inputPer1M: 0.10, outputPer1M: 0.50, contextWindow: 400000 },
-        { id: 'gpt-5.5-pro', region: 'global', provider: 'OpenAI', label: 'GPT-5.5 Pro', inputPer1M: 30.00, outputPer1M: 180.00, contextWindow: 1050000 },
-        { id: 'claude-fable-5-2', region: 'global', provider: 'Anthropic', label: 'Claude Fable 5.2', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1000000 },
-        { id: 'claude-opus-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Opus 5.5', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
-        { id: 'claude-sonnet-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Sonnet 5.5', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1000000 },
-        { id: 'claude-haiku-5-5', region: 'global', provider: 'Anthropic', label: 'Claude Haiku 5.5', inputPer1M: 0.10, outputPer1M: 0.50, contextWindow: 1000000 },
-        { id: 'gemini-4-carbon', region: 'global', provider: 'Google', label: 'Gemini 4 Carbon', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1000000 },
-        { id: 'gemini-4-hydrogen', region: 'global', provider: 'Google', label: 'Gemini 4 Hydrogen', inputPer1M: 1.50, outputPer1M: 7.50, contextWindow: 1000000 },
-        { id: 'gemini-3.8-flash', region: 'global', provider: 'Google', label: 'Gemini 3.8 Flash', inputPer1M: 0.75, outputPer1M: 3.75, contextWindow: 1000000 },
-        { id: 'grok-4.7', region: 'global', provider: 'xAI', label: 'Grok 4.7', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 500000 }
+        {"id":"qwen4-max","region":"cn","provider":"阿里 Qwen","label":"Qwen4-Max","inputPer1M":1.5,"outputPer1M":4.5,"contextWindow":1000000},
+        {"id":"qwen4-plus","region":"cn","provider":"阿里 Qwen","label":"Qwen4-Plus","inputPer1M":0.35,"outputPer1M":1.4,"contextWindow":1000000},
+        {"id":"qwen4-flash","region":"cn","provider":"阿里 Qwen","label":"Qwen4-Flash","inputPer1M":0.15,"outputPer1M":0.45,"contextWindow":1000000},
+        {"id":"glm-5.4","region":"cn","provider":"智谱 GLM","label":"GLM-5.4","inputPer1M":0.56,"outputPer1M":1.76,"contextWindow":1000000},
+        {"id":"glm-5.3","region":"cn","provider":"智谱 GLM","label":"GLM-5.3","inputPer1M":1.4,"outputPer1M":4.4,"contextWindow":1000000},
+        {"id":"deepseek-v4-pro","region":"cn","provider":"DeepSeek","label":"DeepSeek V4 Pro","inputPer1M":1.32,"outputPer1M":3.96,"contextWindow":1000000},
+        {"id":"deepseek-v4.1-flash","region":"cn","provider":"DeepSeek","label":"DeepSeek V4.1 Flash","inputPer1M":0.3,"outputPer1M":1.2,"contextWindow":1048576},
+        {"id":"kimi-k3.1-pro","region":"cn","provider":"月之暗面 Kimi","label":"Kimi K3.1 Pro","inputPer1M":2,"outputPer1M":10,"contextWindow":1048576},
+        {"id":"doubao-seed-2.1-pro","region":"cn","provider":"字节豆包","label":"Doubao Seed 2.1 Pro","inputPer1M":0.88,"outputPer1M":4.41,"contextWindow":256000},
+        {"id":"minimax-m3","region":"cn","provider":"MiniMax","label":"MiniMax-M3","inputPer1M":0.3,"outputPer1M":1.2,"contextWindow":512000},
+        {"id":"minimax-m3.1-flash","region":"cn","provider":"MiniMax","label":"MiniMax-M3.1-Flash","inputPer1M":0.15,"outputPer1M":0.6,"contextWindow":1048576},
+        // Global Flagships (14)
+        {"id":"gpt-6.2-astra","region":"global","provider":"OpenAI","label":"GPT-6.2 Astra","inputPer1M":8,"outputPer1M":40,"contextWindow":1050000},
+        {"id":"gpt-6.2-sol","region":"global","provider":"OpenAI","label":"GPT-6.2 Sol","inputPer1M":2,"outputPer1M":10,"contextWindow":1050000},
+        {"id":"gpt-6.1-terra","region":"global","provider":"OpenAI","label":"GPT-6.1 Terra","inputPer1M":1,"outputPer1M":5,"contextWindow":1050000},
+        {"id":"gpt-6-luna","region":"global","provider":"OpenAI","label":"GPT-6 Luna","inputPer1M":0.1,"outputPer1M":0.5,"contextWindow":1050000},
+        {"id":"gpt-5.5-pro","region":"global","provider":"OpenAI","label":"GPT-5.5 Pro","inputPer1M":30,"outputPer1M":180,"contextWindow":1050000},
+        {"id":"claude-fable-5-2","region":"global","provider":"Anthropic","label":"Claude Fable 5.2","inputPer1M":8,"outputPer1M":40,"contextWindow":1000000},
+        {"id":"claude-opus-5-5","region":"global","provider":"Anthropic","label":"Claude Opus 5.5","inputPer1M":4,"outputPer1M":20,"contextWindow":1000000},
+        {"id":"claude-sonnet-5-5","region":"global","provider":"Anthropic","label":"Claude Sonnet 5.5","inputPer1M":2,"outputPer1M":10,"contextWindow":1000000},
+        {"id":"claude-haiku-5-5","region":"global","provider":"Anthropic","label":"Claude Haiku 5.5","inputPer1M":0.1,"outputPer1M":0.5,"contextWindow":1000000},
+        {"id":"gemini-4-neon","region":"global","provider":"Google","label":"Gemini 4 Neon","inputPer1M":3,"outputPer1M":15,"contextWindow":1048576},
+        {"id":"gemini-4-carbon","region":"global","provider":"Google","label":"Gemini 4 Carbon","inputPer1M":4,"outputPer1M":20,"contextWindow":1048576},
+        {"id":"gemini-4-hydrogen","region":"global","provider":"Google","label":"Gemini 4 Hydrogen","inputPer1M":1.5,"outputPer1M":7.5,"contextWindow":1048576},
+        {"id":"gemini-3.8-flash","region":"global","provider":"Google","label":"Gemini 3.8 Flash","inputPer1M":0.75,"outputPer1M":3.75,"contextWindow":1048576},
+        {"id":"grok-4.7","region":"global","provider":"xAI","label":"Grok 4.7","inputPer1M":2,"outputPer1M":6,"contextWindow":500000}
       ];
+      /* === AUTO_SYNC_MODELS_END === */
       var regionFilter = 'all';
       var currencyMode = 'usd';
       var USD_TO_CNY = 7.15;
@@ -602,6 +609,17 @@
           fBox.className = 'findings';
           fList.innerHTML = '';
         }
+
+        var cnCount = MODELS.filter(function (m) { return m.region === 'cn'; }).length;
+        var glCount = MODELS.filter(function (m) { return m.region === 'global'; }).length;
+        var btnAll = document.getElementById('btnAll');
+        var btnCn = document.getElementById('btnCn');
+        var btnGlobal = document.getElementById('btnGlobal');
+        var kpiRangeLabel = document.getElementById('kpiRangeLabel');
+        if (btnAll) btnAll.innerHTML = isZh ? ('全部最新模型 (' + MODELS.length + ')') : ('All Models (' + MODELS.length + ')');
+        if (btnCn) btnCn.innerHTML = isZh ? ('[CN] 国产大模型 (' + cnCount + ')') : ('Chinese Models (' + cnCount + ')');
+        if (btnGlobal) btnGlobal.innerHTML = isZh ? ('[GLB] 海外大模型 (' + glCount + ')') : ('Global Models (' + glCount + ')');
+        if (kpiRangeLabel) kpiRangeLabel.textContent = isZh ? (MODELS.length + ' 模型月账单区间（30天）') : (MODELS.length + '-Model Monthly Range (30d)');
 
         var visibleModels = MODELS.filter(function (m) {
           return regionFilter === 'all' || m.region === regionFilter;

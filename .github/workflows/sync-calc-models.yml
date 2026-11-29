@@ -1,0 +1,37 @@
+name: Auto-Sync Latest AI Models to Calculator
+
+on:
+  schedule:
+    # Runs daily at 01:20 UTC (09:20 Asia/Shanghai)
+    - cron: '20 1 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync latest LLM catalog and pricing
+        run: node scripts/sync-calc-models.mjs
+
+      - name: Commit and push updated calc.html if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Kestrel DevTools"
+            git config user.email "augustfu-droid@users.noreply.github.com"
+            git add scripts/curated-models.json docs/calc.html
+            git commit -m "chore(calc): auto-sync latest LLM models & pricing [skip actions-bot]"
+            git push origin main
+          else
+            echo "No new model updates detected today."
+          fi

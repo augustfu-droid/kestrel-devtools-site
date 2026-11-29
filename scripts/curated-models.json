@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "lastSyncedDate": "2026-11-29",
+  "cutoffCreatedUnix": 1795046400,
+  "watchedVendors": {
+    "qwen": {
+      "region": "cn",
+      "provider": "阿里 Qwen"
+    },
+    "z-ai": {
+      "region": "cn",
+      "provider": "智谱 GLM"
+    },
+    "deepseek": {
+      "region": "cn",
+      "provider": "DeepSeek"
+    },
+    "moonshotai": {
+      "region": "cn",
+      "provider": "月之暗面 Kimi"
+    },
+    "minimax": {
+      "region": "cn",
+      "provider": "MiniMax"
+    },
+    "bytedance": {
+      "region": "cn",
+      "provider": "字节豆包"
+    },
+    "openai": {
+      "region": "global",
+      "provider": "OpenAI"
+    },
+    "anthropic": {
+      "region": "global",
+      "provider": "Anthropic"
+    },
+    "google": {
+      "region": "global",
+      "provider": "Google"
+    },
+    "x-ai": {
+      "region": "global",
+      "provider": "xAI"
+    }
+  },
+  "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
+  "baselineModels": [
+    {
+      "id": "qwen4-max",
+      "openrouterId": "qwen/qwen4-max",
+      "region": "cn",
+      "provider": "阿里 Qwen",
+      "label": "Qwen4-Max",
+      "inputPer1M": 1.5,
+      "outputPer1M": 4.5,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "qwen4-plus",
+      "region": "cn",
+      "provider": "阿里 Qwen",
+      "label": "Qwen4-Plus",
+      "inputPer1M": 0.35,
+      "outputPer1M": 1.4,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "qwen4-flash",
+      "region": "cn",
+      "provider": "阿里 Qwen",
+      "label": "Qwen4-Flash",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.45,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "glm-5.4",
+      "region": "cn",
+      "provider": "智谱 GLM",
+      "label": "GLM-5.4",
+      "inputPer1M": 0.56,
+      "outputPer1M": 1.76,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "glm-5.3",
+      "openrouterId": "z-ai/glm-5.3",
+      "region": "cn",
+      "provider": "智谱 GLM",
+      "label": "GLM-5.3",
+      "inputPer1M": 1.4,
+      "outputPer1M": 4.4,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "region": "cn",
+      "provider": "DeepSeek",
+      "label": "DeepSeek V4 Pro",
+      "inputPer1M": 1.32,
+      "outputPer1M": 3.96,
+      "contextWindow": 1000000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "openrouterId": "deepseek/deepseek-v4.1-flash-1017",
+      "region": "cn",
+      "provider": "DeepSeek",
+      "label": "DeepSeek V4.1 Flash",
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "openrouterId": "moonshotai/kimi-k3.1-pro",
+      "region": "cn",
+      "provider": "月之暗面 Kimi",
+      "label": "Kimi K3.1 Pro",
+      "inputPer1M": 2,
+      "outputPer1M": 10,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "doubao-seed-2.1-pro",
+      "region": "cn",
+      "provider": "字节豆包",
+      "label": "Doubao Seed 2.1 Pro",
+      "inputPer1M": 0.88,
+      "outputPer1M": 4.41,
+      "contextWindow": 256000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "minimax-m3",
+      "region": "cn",
+      "provider": "MiniMax",
+      "label": "MiniMax-M3",
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "contextWindow": 512000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "openrouterId": "minimax/minimax-m3.1-flash",
+      "region": "cn",
+      "provider": "MiniMax",
+      "label": "MiniMax-M3.1-Flash",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "openrouterId": "openai/gpt-6.2-astra",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-6.2 Astra",
+      "inputPer1M": 8,
+      "outputPer1M": 40,
+      "contextWindow": 1050000
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "openrouterId": "openai/gpt-6.2-sol",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-6.2 Sol",
+      "inputPer1M": 2,
+      "outputPer1M": 10,
+      "contextWindow": 1050000
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "openrouterId": "openai/gpt-6.1-terra",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-6.1 Terra",
+      "inputPer1M": 1,
+      "outputPer1M": 5,
+      "contextWindow": 1050000
+    },
+    {
+      "id": "gpt-6-luna",
+      "openrouterId": "openai/gpt-6-luna",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-6 Luna",
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.5,
+      "contextWindow": 1050000
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-5.5 Pro",
+      "inputPer1M": 30,
+      "outputPer1M": 180,
+      "contextWindow": 1050000,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "claude-fable-5-2",
+      "openrouterId": "anthropic/claude-fable-5.2",
+      "region": "global",
+      "provider": "Anthropic",
+      "label": "Claude Fable 5.2",
+      "inputPer1M": 8,
+      "outputPer1M": 40,
+      "contextWindow": 1000000
+    },
+    {
+      "id": "claude-opus-5-5",
+      "openrouterId": "anthropic/claude-opus-5.5",
+      "region": "global",
+      "provider": "Anthropic",
+      "label": "Claude Opus 5.5",
+      "inputPer1M": 4,
+      "outputPer1M": 20,
+      "contextWindow": 1000000
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "openrouterId": "anthropic/claude-sonnet-5.5",
+      "region": "global",
+      "provider": "Anthropic",
+      "label": "Claude Sonnet 5.5",
+      "inputPer1M": 2,
+      "outputPer1M": 10,
+      "contextWindow": 1000000
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "openrouterId": "anthropic/claude-haiku-5.5",
+      "region": "global",
+      "provider": "Anthropic",
+      "label": "Claude Haiku 5.5",
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.5,
+      "contextWindow": 1000000
+    },
+    {
+      "id": "gemini-4-neon",
+      "openrouterId": "google/gemini-4-neon",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini 4 Neon",
+      "inputPer1M": 3,
+      "outputPer1M": 15,
+      "contextWindow": 1048576
+    },
+    {
+      "id": "gemini-4-carbon",
+      "openrouterId": "google/gemini-4-carbon",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini 4 Carbon",
+      "inputPer1M": 4,
+      "outputPer1M": 20,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "openrouterId": "google/gemini-4-hydrogen",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini 4 Hydrogen",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "contextWindow": 1048576
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "openrouterId": "google/gemini-3.8-flash",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini 3.8 Flash",
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "grok-4.7",
+      "openrouterId": "x-ai/grok-4.7",
+      "region": "global",
+      "provider": "xAI",
+      "label": "Grok 4.7",
+      "inputPer1M": 2,
+      "outputPer1M": 6,
+      "contextWindow": 500000
+    }
+  ]
+}
