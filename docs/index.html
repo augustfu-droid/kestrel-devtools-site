@@ -4,8 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
+  <link rel="canonical" href="https://kestreldevtools.site/" />
+  <link rel="alternate" hreflang="en" href="https://kestreldevtools.site/en.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://kestreldevtools.site/zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://kestreldevtools.site/" />
   <title>Kestrel DevTools — Local-First AI Developer Tools &amp; Technical Monographs</title>
-  <meta name="description" content="Independent software studio building zero-dependency local AI coding tools (TokenGuard, ChatVault MD), 11 browserless public-API data pipelines, and DRM-free bilingual technical monographs. 独立软件与技术出版工作室。" />
+  <meta name="description" content="Independent software studio building Agent Usage Radar v1.0.0 (npx agent-usage-radar), TokenGuard, ChatVault MD, 11 browserless public-API data pipelines, and DRM-free bilingual technical monographs. 独立软件与技术出版工作室。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kestrel DevTools — Agent Usage Radar v1.0.0, TokenGuard &amp; Technical Monographs" />
+  <meta property="og:description" content="Zero-dependency local AI tools (Agent Usage Radar v1.0.0, TokenGuard Pro, ChatVault MD), 11 Apify public-API Actors, and DRM-free monographs." />
+  <meta property="og:url" content="https://kestreldevtools.site/" />
+  <meta property="og:image" content="https://kestreldevtools.site/media/agent-radar-promo-banner.png" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -158,7 +167,8 @@
         <span class="zh zh-block">Kestrel DevTools 专注于打造零依赖本地运行的 AI 编程省 Token 工具、免浏览器合规公开数据 API，以及面向工程师与研究者的双语无 DRM 硬核技术专著。</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#software"><span class="en">Explore Software Tools</span><span class="sep"> · </span><span class="zh">浏览开发工具</span></a>
+        <a class="btn btn-primary" href="./radar.html"><span class="en">NEW: Agent Usage Radar v1.0.0</span><span class="sep"> · </span><span class="zh">新品：Agent 用量雷达 v1.0.0</span></a>
+        <a class="btn btn-ghost" href="#software"><span class="en">Explore Software Tools</span><span class="sep"> · </span><span class="zh">浏览开发工具</span></a>
         <a class="btn btn-warm" href="#books"><span class="en">Browse 5 Technical Books</span><span class="sep"> · </span><span class="zh">浏览 5 套技术书</span></a>
         <a class="btn btn-ghost" href="./calc.html"><span class="en">Free Token &amp; Secret Checker</span><span class="sep"> · </span><span class="zh">免费算 Token / 查密钥</span></a>
         <a class="btn btn-ghost" href="./sample/" target="_blank" rel="noopener"><span class="en">Free 62p Monograph Sample</span><span class="sep"> · </span><span class="zh">62 页免费算法试读</span></a>
@@ -172,6 +182,36 @@
       <span class="zh">开发者效率工具与编辑器扩展</span>
     </h2>
     <div class="grid">
+      <div class="card featured">
+        <div>
+          <img src="./media/agent-radar-promo-banner.png" alt="Agent Usage Radar v1.0.0 — Local AI Agent Token &amp; AIGC Credit Auditor" />
+          <div class="tag">NEW v1.0.0 · Universal AI CLI · Host + WSL2 · MCP Server</div>
+          <h3>
+            <span class="en">Agent Usage Radar v1.0.0</span>
+            <span class="zh">Agent Usage Radar v1.0.0 · AI 全家桶 Token 与积分总账雷达</span>
+          </h3>
+          <div class="price">$14.90 / ¥69 <span><span class="en">Early-Bird buyout (3 devices) · 14-Day Free Pro Trial + Free MIT CLI</span><span class="sep"> · </span><span class="zh">早鸟买断（原价 $19/¥99，3 设备）· 14 天免费 Pro 试用 + 免费 CLI</span></span></div>
+          <p class="en">Run <code>npx agent-usage-radar scan</code> to audit 28+ local AI coding agents, IDEs &amp; AIGC studios (Antigravity, Codex, Claude Code, Hermes WSL, WorkBuddy, Dreamina/Jimeng, Volcengine Ark, MiniMax, QClaw, Kimi, Roo/Cline, Cursor, Trae) offline with daily-synced Schema 2 pricing.</p>
+          <p class="zh zh-block">一行 <code>npx agent-usage-radar scan</code> 扫穿本机 + WSL2 下 28+ 款 AI Agent、IDE 与多模态创作工具（Antigravity、Codex、Claude Code、Hermes WSL、WorkBuddy、即梦 Dreamina、火山方舟、MiniMax、QClaw、Kimi、Roo/Cline/胜算云、Cursor、Trae），纯本地脱敏核算并与云端每日价格库自动同步。</p>
+          <ul>
+            <li>
+              <span class="en"><strong>Exact Token + AIGC Credit Ledger:</strong> Separates inclusive vs disjoint cache savings and Dreamina/WorkBuddy credits with WAL-safe SQLite reads</span>
+              <span class="zh zh-block"><strong>Token + AIGC 积分双账本：</strong>精确扣除重复缓存、WAL 免锁直读即梦积分与 WSL2 库，绝不虚报</span>
+            </li>
+            <li>
+              <span class="en"><strong>Lifetime Auto-Synced Prices + MCP:</strong> Syncs latest Schema 2 rates daily from <code>kestreldevtools.site/api/model-prices.json</code> + built-in <code>npx agent-usage-radar mcp</code></span>
+              <span class="zh zh-block"><strong>每日云端更新单价 + 原生 MCP：</strong>一键拉取 Schema 2 海内外大模型价格库，自带零依赖 stdio MCP 自省工具</span>
+            </li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk" target="_blank" rel="noopener"><span class="en">Buy Pro ($14.90)</span><span class="sep"> · </span><span class="zh">早鸟买断 ($14.90)</span></a>
+          <a class="btn btn-warm" href="./radar.html"><span class="en">Live Benchmark &amp; Trial</span><span class="sep"> · </span><span class="zh">实测与 14 天试用</span></a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/agent-usage-radar" target="_blank" rel="noopener">npm (npx)</a>
+          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </div>
+      </div>
+
       <div class="card featured">
         <div>
           <img src="./media/preview-banner.png" alt="TokenGuard CLI, MCP Server and VS Code Extension Preview" />
@@ -230,34 +270,6 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms" target="_blank" rel="noopener"><span class="en">Buy Pro ($12)</span><span class="sep"> · </span><span class="zh">购买 Pro ($12)</span></a>
           <a class="btn btn-ghost" href="./privacy.html"><span class="en">Privacy Policy</span><span class="sep"> · </span><span class="zh">隐私政策</span></a>
-        </div>
-      </div>
-
-      <div class="card featured">
-        <div>
-          <div class="tag">NEW · Universal AI CLI · Host + WSL2 · MCP Server</div>
-          <h3>
-            <span class="en">Agent Usage Radar</span>
-            <span class="zh">Agent Usage Radar · AI 全家桶 Token 与积分总账雷达</span>
-          </h3>
-          <div class="price">$14.90 / ¥69 <span><span class="en">Early-Bird buyout · 14-Day Free Pro Trial + Free CLI</span><span class="sep"> · </span><span class="zh">早鸟买断（原价 $19/¥99）· 14 天免费 Pro 试用 + 免费 CLI</span></span></div>
-          <p class="en">Scans 28+ local AI coding agents, IDEs &amp; AIGC studios (Antigravity, Codex, Claude Code, Hermes WSL, WorkBuddy, Dreamina/Jimeng, Volcengine Ark, MiniMax, QClaw, Kimi, Roo/Cline, Cursor, Trae) offline with auto-synced daily token &amp; credit pricing.</p>
-          <p class="zh zh-block">一键扫描本机 + WSL2 下 28+ 款 AI Agent、IDE 与多模态创作工具（Antigravity、Codex、Claude Code、Hermes WSL、WorkBuddy、即梦 Dreamina、火山方舟、MiniMax、QClaw、Kimi、Roo/Cline/胜算云、Cursor、Trae），纯本地脱敏核算并与云端每日价格库自动同步。</p>
-          <ul>
-            <li>
-              <span class="en"><strong>Exact Token + AIGC Credit Ledger:</strong> Separates exact logs, prompt cache savings, and Dreamina/WorkBuddy credits with WAL-safe SQLite reads</span>
-              <span class="zh zh-block"><strong>Token + AIGC 积分双账本：</strong>精确扣除重复缓存、WAL 免锁直读即梦积分与 WSL2 库，绝不虚报</span>
-            </li>
-            <li>
-              <span class="en"><strong>Lifetime Auto-Synced Prices + MCP:</strong> Syncs latest model rates daily from <code>kestreldevtools.site/api/model-prices.json</code> + built-in <code>agent-radar mcp</code></span>
-              <span class="zh zh-block"><strong>每日云端更新单价 + 原生 MCP：</strong>一键拉取最新海内外大模型价格库，自带零依赖 stdio MCP 自省工具</span>
-            </li>
-          </ul>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk" target="_blank" rel="noopener"><span class="en">Buy Pro ($14.90)</span><span class="sep"> · </span><span class="zh">早鸟买断 ($14.90)</span></a>
-          <a class="btn btn-warm" href="./radar.html"><span class="en">Live Benchmark &amp; Trial</span><span class="sep"> · </span><span class="zh">实测与 14 天试用</span></a>
-          <a class="btn btn-ghost" href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">GitHub (MIT)</a>
         </div>
       </div>
     </div>

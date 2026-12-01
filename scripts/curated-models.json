@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-11-29",
+  "lastSyncedDate": "2026-12-01",
   "cutoffCreatedUnix": 1795046400,
   "watchedVendors": {
     "qwen": {
@@ -272,12 +272,23 @@
       "region": "global",
       "provider": "Google",
       "label": "Gemini 4 Carbon",
-      "inputPer1M": 2,
-      "outputPer1M": 10,
+      "inputPer1M": 4,
+      "outputPer1M": 20,
       "contextWindow": 1048576,
-      "lockDirectPrice": true,
-      "cacheReadPer1M": 0.1,
-      "priceNote": "standard 2/10 until 2026-12-01; re-check afterwards"
+      "cacheReadPer1M": 0.2,
+      "priceNote": "standard 4/20 effective 2026-12-01"
+    },
+    {
+      "id": "gemini-4-argon",
+      "openrouterId": "google/gemini-4-argon",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini 4 Argon",
+      "inputPer1M": 4,
+      "outputPer1M": 20,
+      "contextWindow": 1048576,
+      "cacheReadPer1M": 0.2,
+      "priceNote": "standard 4/20 effective 2026-12-01"
     },
     {
       "id": "gemini-4-hydrogen",

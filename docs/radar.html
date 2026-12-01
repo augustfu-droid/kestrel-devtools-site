@@ -4,8 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
-<title>Agent Usage Radar · Kestrel DevTools</title>
-<meta name="description" content="Universal AI Agent Token & AIGC Credit Radar. 28+ agents, IDEs, gateways & AIGC studios. 100% local read-only. Zero-PII." />
+<title>Agent Usage Radar v1.0.0 · Kestrel DevTools</title>
+<meta name="description" content="Universal AI Agent Token & AIGC Credit Radar (v1.0.0). npx agent-usage-radar scan across 28+ agents, IDEs, WSL2 & AIGC studios. 100% local read-only, Zero-PII, Early-Bird Pro $14.90." />
+<link rel="canonical" href="https://kestreldevtools.site/radar.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Agent Usage Radar v1.0.0 — Universal AI Agent Token &amp; AIGC Credit Radar" />
+<meta property="og:description" content="Zero-dependency Node 24 CLI + local GUI + stdio MCP server auditing 28+ AI agents &amp; AIGC credits across Host + WSL2. 14-day free trial, $14.90 buyout." />
+<meta property="og:url" content="https://kestreldevtools.site/radar.html" />
+<meta property="og:image" content="https://kestreldevtools.site/media/agent-radar-promo-banner.png" />
 <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
 <style>
   :root{
@@ -217,7 +223,7 @@
       <a href="./index.html"><span class="zh">Home / 首页</span><span class="en">Home</span></a>
       <a href="./calc.html"><span class="zh">Token Calc / 算费器</span><span class="en">Token Calc</span></a>
       <a href="./radar.html" class="active"><span class="zh">Agent Radar / 用量雷达</span><span class="en">Agent Radar</span></a>
-      <a href="./index.html#tools">MCP / Tools</a>
+      <a href="./index.html#software">MCP / Tools</a>
       <a href="./index.html#books">Books</a>
     </nav>
     <div class="nav-actions">
@@ -271,17 +277,33 @@
 
       <div class="codebox">
         <div class="bar"><i></i><i></i><i></i><span>quickstart.sh</span></div>
-<pre><span class="c"># 1. Scan every local agent, IDE &amp; AIGC studio</span>
+<pre><span class="c"># 1. Scan every local agent, IDE &amp; AIGC studio (forever free MIT CLI)</span>
 <span class="k">npx</span> agent-usage-radar scan
 
-<span class="c"># 2. Generate the offline HTML dashboard</span>
-<span class="k">agent-radar</span> html
+<span class="c"># 2. Launch the offline bilingual GUI (14-day free Pro trial)</span>
+<span class="k">npx</span> agent-usage-radar ui
 
-<span class="c"># 3. Refresh the daily price catalog</span>
-<span class="k">agent-radar</span> sync-prices
+<span class="c"># 3. Refresh the daily Schema 2 price catalog</span>
+<span class="k">npx</span> agent-usage-radar sync-prices
 
-<span class="c"># 4. Expose the ledger to any MCP client</span>
-<span class="k">agent-radar</span> mcp</pre>
+<span class="c"># 4. Expose the ledger to any MCP client (or use global `agent-radar`)</span>
+<span class="k">npx</span> agent-usage-radar mcp</pre>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;">
+        <a class="btn primary" href="https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk" target="_blank" rel="noopener">
+          <span class="zh">早鸟买断 Pro $14.90（Creem 3 设备永久授权）</span><span class="en">Buy Pro Early-Bird ($14.90 · 3 Devices)</span>
+        </a>
+        <a class="btn" href="https://www.npmjs.com/package/agent-usage-radar" target="_blank" rel="noopener">
+          <span class="zh">npm 包（v1.0.0 · npx 运行）</span><span class="en">npm (v1.0.0 · npx)</span>
+        </a>
+        <a class="btn" href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">
+          <span class="zh">GitHub 仓库 &amp; Release v1.0.0</span><span class="en">GitHub Repo &amp; v1.0.0 Release</span>
+        </a>
+      </div>
+
+      <div style="max-width:960px;margin:28px auto 0;">
+        <img src="./media/agent-radar-promo-banner.png" alt="Agent Usage Radar v1.0.0 Benchmark &amp; Architecture Banner" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line2);box-shadow:0 24px 64px -24px rgba(0,0,0,.7);" />
       </div>
     </div>
   </section>
@@ -501,7 +523,11 @@
       <a href="./index.html">Home</a>
       <a href="./calc.html">Token Calc</a>
       <a href="./radar.html">Agent Radar</a>
+      <a href="https://www.npmjs.com/package/agent-usage-radar" target="_blank" rel="noopener">npm</a>
       <a href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">GitHub</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./refund.html">Refunds</a>
     </div>
   </div>
 </footer>
@@ -510,13 +536,23 @@
 (function(){
   var html = document.documentElement;
   var langBtn = document.getElementById('langToggle');
-  function setLang(l){
+  function setLang(l, persist){
     html.setAttribute('data-lang', l);
     html.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
     langBtn.textContent = l === 'zh' ? 'English' : '中文';
+    if (persist) {
+      try { localStorage.setItem('kestrel_lang', l); } catch (e) {}
+    }
   }
+  try {
+    var q = new URLSearchParams(window.location.search).get('lang');
+    var saved = localStorage.getItem('kestrel_lang');
+    var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+    var init = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
+    setLang(init, false);
+  } catch (e) {}
   langBtn.addEventListener('click', function(){
-    setLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+    setLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh', true);
   });
 
   var usdBtn = document.getElementById('curUSD');

@@ -1,0 +1,41 @@
+# Kestrel DevTools
+
+> Independent software studio building zero-dependency local-first AI developer tools, browserless public-API data pipelines, and DRM-free bilingual technical monographs. Zero telemetry, zero PII.
+
+## Featured Release: Agent Usage Radar v1.0.0
+
+- [Agent Usage Radar Overview & Benchmark](https://kestreldevtools.site/radar.html): Zero-dependency Node.js 24 (`node:sqlite`) CLI, local loopback GUI (`127.0.0.1`), and built-in stdio MCP server auditing 28+ local AI coding agents, IDEs, gateways, and AIGC studios across Windows, macOS, Linux, and WSL2 (`74/74` automated tests green).
+- Quickstart (Free MIT CLI + 14-Day Free Pro Trial): `npx agent-usage-radar scan`, `npx agent-usage-radar ui`, `npx agent-usage-radar sync-prices`, `npx agent-usage-radar mcp`
+- [npm Package (`agent-usage-radar@1.0.0`)](https://www.npmjs.com/package/agent-usage-radar): Published CLI & MCP server package.
+- [GitHub Repository (`v1.0.0` Release)](https://github.com/augustfu-droid/agent-usage-radar): MIT open-source core, Windows/macOS launchers, Zero-PII strict inclusive-vs-disjoint cache math and lock-free WAL SQLite ledger.
+- [Agent Usage Radar Pro Buyout ($14.90 Early-Bird, 3 Devices)](https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk): One-time perpetual license via Creem (reg. $19).
+- [Schema 2 Daily-Synced Model Price Feed (JSON API)](https://kestreldevtools.site/api/model-prices.json): Effective-dated first-party LLM & AIGC pricing catalog (`schemaVersion: 2`).
+
+## Developer Software & Free Browser Tools
+
+- [Free AI Token Cost Calculator & Secret Leak Redactor](https://kestreldevtools.site/calc.html): 100% browser-local (`connect-src 'none'`) cost comparison across 26 Dec 2026 global & Chinese flagship models (GPT-6.2/6.1, Claude 5.5/Fable 5.2, Gemini 4/3.8, Grok 4.7, Qwen4, GLM-5.4/5.3, DeepSeek V4, Kimi K3.1, Doubao Seed 2.1, MiniMax-M3) plus regex secret leak redaction.
+- [TokenGuard Pro ($19 One-Time)](https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU): Zero-dependency CLI & stdio MCP server ([`tokenguard-mcp` on npm](https://www.npmjs.com/package/tokenguard-mcp)) + [VS Code / Cursor / Windsurf extension](https://github.com/augustfu-droid/vscode-tokenguard) with AST skeleton compression, CI budget gate, and SARIF 2.1.0 secret scanner.
+- [ChatVault MD Pro ($12 One-Time)](https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms): 100% local browser extension exporting ChatGPT, Claude & Gemini chats to Markdown, Obsidian YAML notes, and JSON backups.
+- [Kestrel AdGuard Shopify Landing-Page Auditor](https://kestreldevtools.site/adguard.html): Zero-store-auth daily Shopify landing-page 404, variant stock, and GMC price mismatch checker with Feishu alerts.
+
+## DRM-Free Technical Monographs & Study Packs
+
+- [Structure and Proof in Algorithms — Free 62p Sample & 56-Unit Syllabus](https://kestreldevtools.site/sample/): 2,315-page English-Chinese bilingual monograph (4 volumes, 846 solved exercises; unofficial independent study text). [Buy Complete Pack ($29)](https://www.creem.io/product/prod_2aSj4jUd8FreAwWjGWk1To).
+- [Code-Driven Financial Math & AI Risk ($14)](https://www.creem.io/product/prod_2qDXm2Nbzt1CsgjeHcWllO): 235-page HD PDF + runnable Python/NumPy verification scripts.
+- [Whispers of Algorithms v2.0 4-in-1 ($19)](https://www.creem.io/product/prod_3vWCMOLybKpPnA8tq0NhmN): 700+ pages across 3 PDFs + 45-minute PPTX covering LLM mathematics.
+- [Semiconductor Full-Stack Atlas v1.13 ($12)](https://www.creem.io/product/prod_35yiH6unmDrDY91mPxBdhO): 143-page technical atlas + 13 HD charts.
+- [Ink into Stars: ML 108 Lectures ($15)](https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl): 108-chapter offline Markdown study pack & solved derivations.
+
+## Public Data APIs & Automation Workflows
+
+- [Kestrel Apify Store — 11 Live Pay-Per-Event Actors](https://apify.com/kestrel_devtools): Browserless MCP-ready public JSON/RSS APIs ($0 start fee): 181-Board ATS Jobs, 6-Board Remote Jobs, Apple App Store Reviews, Apple Podcasts & RSS Host Emails, Substack Newsletters, PH/HN Tech Launches Radar, arXiv/Crossref/OpenAlex Papers, and `llms.txt` GEO Auditor.
+- [Kestrel AI Ops — 7 n8n Workflow Templates ($19)](https://www.creem.io/product/prod_1MMnWcqcvxKkNOWEXFdkyX): Ready-to-import n8n JSON digests backed by official public APIs.
+
+## Bilingual Entry & Policies
+
+- [Home (Auto EN/ZH)](https://kestreldevtools.site/)
+- [English Edition](https://kestreldevtools.site/en.html)
+- [中文版官网](https://kestreldevtools.site/zh.html)
+- [Privacy Policy](https://kestreldevtools.site/privacy.html)
+- [Terms of Service](https://kestreldevtools.site/terms.html)
+- [14-Day Refund Policy](https://kestreldevtools.site/refund.html)
