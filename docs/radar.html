@@ -303,23 +303,23 @@
       <div class="stat-grid">
         <div class="stat">
           <div class="label"><span class="zh">审计 Token 总量</span><span class="en">Tokens Audited</span></div>
-          <div class="big">14.74B+</div>
-          <div class="sub"><span class="zh">Host + <b>WSL:Ubuntu</b> 全量扫描，耗时 <b>8.2s</b></span><span class="en">Host + <b>WSL:Ubuntu</b> full scan in <b>8.2s</b></span></div>
+          <div class="big">14.68B+</div>
+          <div class="sub"><span class="zh">macOS + Windows + <b>WSL:Ubuntu</b> · <b>74/74</b> 回归全绿</span><span class="en">macOS + Windows + <b>WSL:Ubuntu</b> · <b>74/74</b> tests green</span></div>
         </div>
         <div class="stat">
-          <div class="label"><span class="zh">等效 API 价值</span><span class="en">Equivalent API Value</span></div>
-          <div class="big green" data-usd="$11,917+" data-rmb="¥85,209+">$11,917+</div>
-          <div class="sub"><span class="zh">按每日同步的官方价格折算</span><span class="en">Priced against the daily-synced official catalog</span></div>
+          <div class="label"><span class="zh">已核验费率小计</span><span class="en">Verified Priced Subtotal</span></div>
+          <div class="big green" data-usd="$6,592+" data-rmb="¥47,137+">$6,592+</div>
+          <div class="sub"><span class="zh">未拆分/无官方价的 Token 单独留白不虚估</span><span class="en">Unsplit / unverified-SKU tokens kept unpriced (zero fabrication)</span></div>
         </div>
         <div class="stat">
           <div class="label"><span class="zh">Prompt Cache 节省</span><span class="en">Prompt Cache Savings</span></div>
-          <div class="big gold" data-usd="$38,928+" data-rmb="¥278,336+">$38,928+</div>
-          <div class="sub"><span class="zh">缓存命中率 <b>90.9%</b></span><span class="en">Cache hit ratio <b>90.9%</b></span></div>
+          <div class="big gold" data-usd="$23,527+" data-rmb="¥168,218+">$23,527+</div>
+          <div class="sub"><span class="zh">缓存命中率 <b>91.7%</b>（精确扣除重复缓存）</span><span class="en">Cache hit ratio <b>91.7%</b> (deduped inclusive-vs-disjoint math)</span></div>
         </div>
         <div class="stat">
-          <div class="label"><span class="zh">AIGC &amp; Agent 积分</span><span class="en">AIGC &amp; Agent Credits</span></div>
-          <div class="big pink">101,454+</div>
-          <div class="sub"><span class="zh">即梦 <b>1,550 任务</b> + WorkBuddy <b>5,754 积分</b></span><span class="en">Dreamina <b>1,550 tasks</b> + WorkBuddy <b>5,754 credits</b></span></div>
+          <div class="label"><span class="zh">AIGC 日志积分</span><span class="en">Logged AIGC Credits</span></div>
+          <div class="big pink">95,700+</div>
+          <div class="sub"><span class="zh">即梦 Dreamina <b>1,550 任务</b>（独立计量，不混入 Token）</span><span class="en">Dreamina <b>1,550 tasks</b> (logged credits kept separate from tokens)</span></div>
         </div>
       </div>
 
@@ -447,7 +447,7 @@
             <li><span class="zh">零遥测、零 PII</span><span class="en">Zero telemetry, zero PII</span></li>
             <li><span class="zh">MIT 开源核心</span><span class="en">MIT open-source core</span></li>
           </ul>
-          <a class="btn block" href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn block" href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">GitHub (MIT)</a>
         </div>
 
         <!-- Pro -->
@@ -458,13 +458,17 @@
           <div class="price" data-usd="$14.90" data-rmb="¥69">¥69 <small>/ $14.90</small></div>
           <div class="reg"><span class="zh">原价 <s>¥99 / $19</s></span><span class="en">Reg <s>¥99 / $19</s></span></div>
           <ul>
-            <li><span class="zh">交互式离线 HTML Dashboard</span><span class="en">Interactive offline HTML Dashboard</span></li>
-            <li><span class="zh">持久化 SQLite 历史账本</span><span class="en">Persistent SQLite History Ledger</span></li>
-            <li><span class="zh">JSON / CSV FinOps 导出</span><span class="en">JSON / CSV FinOps export</span></li>
+            <li><span class="zh">交互式离线 HTML Dashboard + 本机图形界面（Windows `.cmd` / macOS `.command`）</span><span class="en">Interactive offline HTML Dashboard + Local GUI (Windows `.cmd` / macOS `.command`)</span></li>
+            <li><span class="zh">持久化 SQLite 历史账本（防日志轮转丢失）</span><span class="en">Persistent SQLite History Ledger (survives log rotation)</span></li>
+            <li><span class="zh">Zero-PII JSON 导出（全层严格对账）</span><span class="en">Zero-PII JSON export (strict cross-layer reconciliation)</span></li>
             <li><span class="zh">内置 MCP Server（<code>agent-radar mcp</code>）</span><span class="en">Built-in MCP Server (<code>agent-radar mcp</code>)</span></li>
-            <li><span class="zh">3 设备离线 Ed25519 授权</span><span class="en">3-device offline Ed25519 key</span></li>
-            <li><span class="zh">终身每日自动同步 Token &amp; AIGC 价格目录</span><span class="en">Lifetime daily auto-synced Token &amp; AIGC price catalog</span></li>
+            <li><span class="zh">3 设备离线 Ed25519 授权（商业买断码随 v1.0.1 开放）</span><span class="en">3-device offline Ed25519 key (commercial checkout opening in v1.0.1)</span></li>
+            <li><span class="zh">终身每日自动同步 Schema 2 Token 价格目录</span><span class="en">Lifetime auto-synced Schema 2 Token price catalog</span></li>
           </ul>
+          <a class="btn primary block" href="https://github.com/augustfu-droid/agent-usage-radar/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            <span class="zh">下载 v1.0.0（含 14 天全功能免费试用）</span><span class="en">Download v1.0.0 (14-Day Free Pro Trial)</span>
+          </a>
+          <div style="height:10px"></div>
           <a class="btn block" href="./calc.html">
             <span class="zh">先算算能省多少 →</span><span class="en">Estimate your savings →</span>
           </a>
@@ -493,7 +497,7 @@
       <a href="./index.html">Home</a>
       <a href="./calc.html">Token Calc</a>
       <a href="./radar.html">Agent Radar</a>
-      <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/augustfu-droid/agent-usage-radar" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>

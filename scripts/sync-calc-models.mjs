@@ -12,6 +12,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 const CATALOG_PATH = path.join(REPO_ROOT, 'scripts', 'curated-models.json');
+const RADAR_V2_PATH = path.join(REPO_ROOT, 'scripts', 'radar-prices-v2.json');
 const CALC_HTML_PATH = path.join(REPO_ROOT, 'docs', 'calc.html');
 const API_PRICES_PATH = path.join(REPO_ROOT, 'docs', 'api', 'model-prices.json');
 
@@ -60,82 +61,15 @@ function renderModelsArray(models) {
   ].join('\n');
 }
 
-function buildApiPricingJson(catalog) {
-  const models = {};
-  for (const m of catalog.baselineModels) {
-    const cacheReadPer1M = roundPrice(m.inputPer1M * 0.1);
-    const cacheWritePer1M = roundPrice(m.provider === 'Anthropic' ? m.inputPer1M * 1.25 : m.inputPer1M);
-    models[m.id] = {
-      id: m.id,
-      openrouterId: m.openrouterId || null,
-      region: m.region,
-      provider: m.provider,
-      label: m.label,
-      inputPer1M: m.inputPer1M,
-      cacheReadPer1M,
-      cacheWritePer1M,
-      outputPer1M: m.outputPer1M,
-      contextWindow: m.contextWindow,
-    };
+function buildApiPricingJson() {
+  // Preserve Agent Usage Radar's strict schemaVersion 2 contract (nativeCurrency,
+  // pricingStatus, exact SKU aliases, effective-dated rate schedules & non-fabricated credits).
+  const raw = fs.readFileSync(RADAR_V2_PATH, 'utf8').replace(/^\uFEFF/, '');
+  const parsed = JSON.parse(raw);
+  if (parsed.schemaVersion !== 2 || !Number.isInteger(parsed.revision)) {
+    throw new Error('scripts/radar-prices-v2.json must be schemaVersion 2 with integer revision');
   }
-
-  // Historical / agent-internal / gateway model baselines & aliases
-  const extraModels = {
-    'gemini-4-argon': { region: 'global', provider: 'Google', label: 'Gemini 4 Argon', inputPer1M: 2.0, cacheReadPer1M: 0.2, cacheWritePer1M: 2.0, outputPer1M: 10.0, contextWindow: 1048576 },
-    'gemini-3.6-flash': { region: 'global', provider: 'Google', label: 'Gemini 3.6 Flash', inputPer1M: 0.5, cacheReadPer1M: 0.05, cacheWritePer1M: 0.5, outputPer1M: 2.5, contextWindow: 1048576 },
-    'gemini-3.1-pro-preview': { region: 'global', provider: 'Google', label: 'Gemini 3.1 Pro Preview', inputPer1M: 1.25, cacheReadPer1M: 0.125, cacheWritePer1M: 1.25, outputPer1M: 5.0, contextWindow: 1048576 },
-    'gemini-3.1-flash-lite-preview': { region: 'global', provider: 'Google', label: 'Gemini 3.1 Flash Lite', inputPer1M: 0.1, cacheReadPer1M: 0.01, cacheWritePer1M: 0.1, outputPer1M: 0.4, contextWindow: 1048576 },
-    'gemini-3-flash-preview': { region: 'global', provider: 'Google', label: 'Gemini 3 Flash Preview', inputPer1M: 0.3, cacheReadPer1M: 0.03, cacheWritePer1M: 0.3, outputPer1M: 1.2, contextWindow: 1048576 },
-    'gpt-6-astra': { region: 'global', provider: 'OpenAI', label: 'GPT-6 Astra', inputPer1M: 8.0, cacheReadPer1M: 0.8, cacheWritePer1M: 8.0, outputPer1M: 40.0, contextWindow: 1050000 },
-    'gpt-5.4': { region: 'global', provider: 'OpenAI', label: 'GPT-5.4', inputPer1M: 2.5, cacheReadPer1M: 0.25, cacheWritePer1M: 2.5, outputPer1M: 10.0, contextWindow: 400000 },
-    'codex-auto-review': { region: 'global', provider: 'OpenAI', label: 'Codex Auto Review', inputPer1M: 1.5, cacheReadPer1M: 0.15, cacheWritePer1M: 1.5, outputPer1M: 6.0, contextWindow: 400000 },
-    'deepseek-chat': { region: 'cn', provider: 'DeepSeek', label: 'DeepSeek Chat', inputPer1M: 0.28, cacheReadPer1M: 0.028, cacheWritePer1M: 0.28, outputPer1M: 1.1, contextWindow: 128000 },
-    'deepseek-reasoner': { region: 'cn', provider: 'DeepSeek', label: 'DeepSeek Reasoner', inputPer1M: 0.55, cacheReadPer1M: 0.055, cacheWritePer1M: 0.55, outputPer1M: 2.19, contextWindow: 128000 },
-    'deepseek-v4-flash': { region: 'cn', provider: 'DeepSeek', label: 'DeepSeek V4 Flash', inputPer1M: 0.3, cacheReadPer1M: 0.03, cacheWritePer1M: 0.3, outputPer1M: 1.2, contextWindow: 1048576 },
-    'qwen3.7-max': { region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.7-Max', inputPer1M: 1.6, cacheReadPer1M: 0.16, cacheWritePer1M: 1.6, outputPer1M: 4.8, contextWindow: 1000000 },
-    'qwen3.7-plus': { region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.7-Plus', inputPer1M: 0.4, cacheReadPer1M: 0.04, cacheWritePer1M: 0.4, outputPer1M: 1.2, contextWindow: 1000000 },
-    'qwen3.6-plus': { region: 'cn', provider: '阿里 Qwen', label: 'Qwen3.6-Plus', inputPer1M: 0.35, cacheReadPer1M: 0.035, cacheWritePer1M: 0.35, outputPer1M: 1.05, contextWindow: 1000000 },
-    'glm-5.2': { region: 'cn', provider: '智谱 GLM', label: 'GLM-5.2', inputPer1M: 1.0, cacheReadPer1M: 0.1, cacheWritePer1M: 1.0, outputPer1M: 3.2, contextWindow: 200000 },
-    'glm-5.1': { region: 'cn', provider: '智谱 GLM', label: 'GLM-5.1', inputPer1M: 0.8, cacheReadPer1M: 0.08, cacheWritePer1M: 0.8, outputPer1M: 2.5, contextWindow: 200000 },
-    'glm-latest': { region: 'cn', provider: '智谱 GLM', label: 'GLM Latest', inputPer1M: 0.56, cacheReadPer1M: 0.056, cacheWritePer1M: 0.56, outputPer1M: 1.76, contextWindow: 1000000 },
-    'minimax-h3': { region: 'cn', provider: 'MiniMax', label: 'MiniMax-H3 / Hailuo', inputPer1M: 0.4, cacheReadPer1M: 0.04, cacheWritePer1M: 0.4, outputPer1M: 1.6, contextWindow: 512000 },
-    'ark-code-latest': { region: 'cn', provider: '字节豆包 / 火山方舟', label: 'Volcengine Ark Coding Plan', inputPer1M: 0.5, cacheReadPer1M: 0.05, cacheWritePer1M: 0.5, outputPer1M: 2.0, contextWindow: 256000 },
-    'doubao-seed-2.1-pro': { region: 'cn', provider: '字节豆包 / 火山方舟', label: 'Doubao Seed 2.1 Pro', inputPer1M: 0.88, cacheReadPer1M: 0.088, cacheWritePer1M: 0.88, outputPer1M: 4.41, contextWindow: 256000 },
-  };
-  for (const [k, v] of Object.entries(extraModels)) {
-    if (!models[k]) models[k] = { id: k, ...v };
-  }
-
-  return {
-    schemaVersion: 1,
-    updatedAt: catalog.lastSyncedDate,
-    source: 'https://kestreldevtools.site/api/model-prices.json',
-    usdToCny: 7.15,
-    llmModels: models,
-    aigcCredits: {
-      dreamina_jimeng: {
-        label: '即梦 Dreamina / Jimeng Credits',
-        creditUnitCny: 0.04,
-        creditUnitUsd: 0.0056,
-        subtypes: {
-          seedance_25_1080p: 640,
-          seedance_25_720p: 270,
-          seedance_20_pro_1080p: 165,
-          image_basic_v50_pro_2k: 8,
-        },
-      },
-      minimax_hailuo: {
-        label: 'MiniMax H3 / 海螺多模态算力',
-        creditUnitCny: 0.08,
-        creditUnitUsd: 0.0112,
-      },
-      workbuddy_credits: {
-        label: 'WorkBuddy / CodeBuddy Credits',
-        creditUnitCny: 0.1,
-        creditUnitUsd: 0.014,
-      },
-    },
-  };
+  return parsed;
 }
 
 function verifyCalcHtml(html) {

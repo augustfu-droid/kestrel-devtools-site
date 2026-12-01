@@ -169,7 +169,8 @@
       "label": "GPT-6.2 Astra",
       "inputPer1M": 8,
       "outputPer1M": 40,
-      "contextWindow": 1050000
+      "contextWindow": 1050000,
+      "cacheReadPer1M": 0.4
     },
     {
       "id": "gpt-6.2-sol",
@@ -179,7 +180,8 @@
       "label": "GPT-6.2 Sol",
       "inputPer1M": 2,
       "outputPer1M": 10,
-      "contextWindow": 1050000
+      "contextWindow": 1050000,
+      "cacheReadPer1M": 0.1
     },
     {
       "id": "gpt-6.1-terra",
@@ -219,7 +221,8 @@
       "label": "Claude Fable 5.2",
       "inputPer1M": 8,
       "outputPer1M": 40,
-      "contextWindow": 1000000
+      "contextWindow": 1000000,
+      "cacheReadPer1M": 0.2
     },
     {
       "id": "claude-opus-5-5",
@@ -229,7 +232,8 @@
       "label": "Claude Opus 5.5",
       "inputPer1M": 4,
       "outputPer1M": 20,
-      "contextWindow": 1000000
+      "contextWindow": 1000000,
+      "cacheReadPer1M": 0.2
     },
     {
       "id": "claude-sonnet-5-5",
@@ -239,7 +243,8 @@
       "label": "Claude Sonnet 5.5",
       "inputPer1M": 2,
       "outputPer1M": 10,
-      "contextWindow": 1000000
+      "contextWindow": 1000000,
+      "cacheReadPer1M": 0.1
     },
     {
       "id": "claude-haiku-5-5",
@@ -267,10 +272,12 @@
       "region": "global",
       "provider": "Google",
       "label": "Gemini 4 Carbon",
-      "inputPer1M": 4,
-      "outputPer1M": 20,
+      "inputPer1M": 2,
+      "outputPer1M": 10,
       "contextWindow": 1048576,
-      "lockDirectPrice": true
+      "lockDirectPrice": true,
+      "cacheReadPer1M": 0.1,
+      "priceNote": "standard 2/10 until 2026-12-01; re-check afterwards"
     },
     {
       "id": "gemini-4-hydrogen",

@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 2,
+  "revision": 3,
+  "updatedAt": "2026-11-30",
+  "source": "https://kestreldevtools.site/api/model-prices.json",
+  "usdToCny": 7.15,
+  "fx": {
+    "status": "assumption",
+    "asOf": "2026-11-30",
+    "note": "Display conversion assumption: 1 USD = 7.15 CNY; not a live FX quote or settlement rate."
+  },
+  "llmModels": {
+    "qwen4-max": {
+      "id": "qwen4-max",
+      "label": "Qwen4-Max",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "qwen4-plus": {
+      "id": "qwen4-plus",
+      "label": "Qwen4-Plus",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "qwen4-flash": {
+      "id": "qwen4-flash",
+      "label": "Qwen4-Flash",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "glm-5.4": {
+      "id": "glm-5.4",
+      "label": "GLM-5.4",
+      "provider": "智谱 GLM",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "glm-5.3": {
+      "id": "glm-5.3",
+      "label": "GLM-5.3",
+      "provider": "智谱 GLM",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "deepseek-v4-pro": {
+      "id": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes peak-hour USD API rates because per-request timing and public-holiday eligibility are not available; off-peak rates are half.",
+        "No separate cache-write rate verified."
+      ],
+      "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 1.32,
+      "cacheReadPer1M": 0.044,
+      "outputPer1M": 3.96
+    },
+    "deepseek-v4.1-flash": {
+      "id": "deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes peak-hour USD API rates; off-peak rates are half.",
+        "Official current Flash service maps to DeepSeek-V4.1-Flash-1017; historical retired-model invoices are not reconstructed.",
+        "No separate cache-write rate verified."
+      ],
+      "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.3,
+      "cacheReadPer1M": 0.006,
+      "outputPer1M": 1.2,
+      "aliases": [
+        "deepseek-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "id": "kimi-k3.1-pro",
+      "label": "Kimi K3.1 Pro",
+      "provider": "月之暗面 Kimi",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "doubao-seed-2.1-pro": {
+      "id": "doubao-seed-2.1-pro",
+      "label": "Doubao Seed 2.1 Pro",
+      "provider": "字节豆包",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "minimax-m3": {
+      "id": "minimax-m3",
+      "label": "MiniMax-M3",
+      "provider": "MiniMax",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard API service with at most 512000 input tokens per request; Priority and longer prompts cost more.",
+        "No separate cache-write rate verified."
+      ],
+      "priceSource": "https://platform.minimax.io/docs/pricing/overview",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.3,
+      "cacheReadPer1M": 0.06,
+      "outputPer1M": 1.2,
+      "aliases": [
+        "minimax/minimax-m3"
+      ]
+    },
+    "minimax-m3.1-flash": {
+      "id": "minimax-m3.1-flash",
+      "label": "MiniMax-M3.1-Flash",
+      "provider": "MiniMax",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard direct API service; no separate cache-write rate verified."
+      ],
+      "priceSource": "https://platform.minimax.io/docs/pricing/overview",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.15,
+      "cacheReadPer1M": 0.015,
+      "outputPer1M": 0.6,
+      "aliases": [
+        "minimax/minimax-m3.1-flash"
+      ]
+    },
+    "gpt-6.2-astra": {
+      "id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 8,
+      "cacheReadPer1M": 0.4,
+      "cacheWritePer1M": 10,
+      "outputPer1M": 40,
+      "aliases": [
+        "openai/gpt-6.2-astra"
+      ]
+    },
+    "gpt-6.2-sol": {
+      "id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.1,
+      "cacheWritePer1M": 2.5,
+      "outputPer1M": 10,
+      "aliases": [
+        "openai/gpt-6.2-sol"
+      ]
+    },
+    "gpt-6.1-terra": {
+      "id": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 1,
+      "cacheReadPer1M": 0.05,
+      "cacheWritePer1M": 1.25,
+      "outputPer1M": 5,
+      "aliases": [
+        "openai/gpt-6.1-terra"
+      ]
+    },
+    "gpt-6-luna": {
+      "id": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.1,
+      "cacheReadPer1M": 0.01,
+      "cacheWritePer1M": 0.125,
+      "outputPer1M": 0.5,
+      "aliases": [
+        "openai/gpt-6-luna"
+      ]
+    },
+    "gpt-5.5-pro": {
+      "id": "gpt-5.5-pro",
+      "label": "GPT-5.5 Pro",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "claude-fable-5-2": {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global direct API service; subscription prices, Fast, Batch and residency modifiers are excluded.",
+        "Cache writes assume 5-minute retention; a 1-hour write costs more."
+      ],
+      "priceSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 8,
+      "cacheReadPer1M": 0.2,
+      "cacheWritePer1M": 10,
+      "outputPer1M": 40,
+      "aliases": [
+        "claude-fable-5.2",
+        "anthropic/claude-fable-5.2",
+        "anthropic/claude-fable-5-2"
+      ]
+    },
+    "claude-opus-5-5": {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global direct API service; subscription prices, Fast, Batch and residency modifiers are excluded.",
+        "Cache writes assume 5-minute retention; a 1-hour write costs more.",
+        "Antigravity thinking variants use this public model as an API reference."
+      ],
+      "priceSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 4,
+      "cacheReadPer1M": 0.2,
+      "cacheWritePer1M": 5,
+      "outputPer1M": 20,
+      "aliases": [
+        "claude-opus-5.5",
+        "anthropic/claude-opus-5.5",
+        "anthropic/claude-opus-5-5",
+        "claude-opus-5-5-low",
+        "claude-opus-5-5-medium",
+        "claude-opus-5-5-high"
+      ]
+    },
+    "claude-sonnet-5-5": {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global direct API service; subscription prices, Fast, Batch and residency modifiers are excluded.",
+        "Cache writes assume 5-minute retention; a 1-hour write costs more.",
+        "Antigravity thinking variants use this public model as an API reference."
+      ],
+      "priceSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.1,
+      "cacheWritePer1M": 2.5,
+      "outputPer1M": 10,
+      "aliases": [
+        "claude-sonnet-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-sonnet-5-5",
+        "claude-sonnet-5-5-low",
+        "claude-sonnet-5-5-medium",
+        "claude-sonnet-5-5-high"
+      ]
+    },
+    "claude-haiku-5-5": {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global direct API service; subscription prices, Fast, Batch and residency modifiers are excluded.",
+        "Cache writes assume 5-minute retention; a 1-hour write costs more.",
+        "Assumes each request has at most 100000 input tokens; larger requests use higher rates."
+      ],
+      "priceSource": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.1,
+      "cacheReadPer1M": 0.01,
+      "cacheWritePer1M": 0.125,
+      "outputPer1M": 0.5,
+      "aliases": [
+        "claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5-5"
+      ]
+    },
+    "gemini-4-neon": {
+      "id": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Gemini API Standard paid text and thinking rates.",
+        "Antigravity thinking levels use the matching public model as an API reference.",
+        "Cache storage, product plans and per-tool call charges are outside the token estimate."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 3,
+      "outputPer1M": 15,
+      "cacheReadPer1M": 0.15,
+      "aliases": [
+        "gemini-4-neon-low",
+        "gemini-4-neon-medium",
+        "gemini-4-neon-high",
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    "gemini-4-carbon": {
+      "id": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard paid-tier USD API pricing through 2026-11-30; from 2026-12-01 input/output/cache-read become 4/20/0.20 per million.",
+        "Explicit caching is unsupported; no cache-write rate is assigned.",
+        "Antigravity thinking variants use this public model as an API reference."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.1,
+      "outputPer1M": 10,
+      "aliases": [
+        "google/gemini-4-carbon",
+        "gemini-4-carbon-low",
+        "gemini-4-carbon-medium",
+        "gemini-4-carbon-high"
+      ],
+      "effectiveThrough": "2026-11-30",
+      "nextRates": {
+        "effectiveFrom": "2026-12-01",
+        "inputPer1M": 4,
+        "outputPer1M": 20,
+        "cacheReadPer1M": 0.2
+      }
+    },
+    "gemini-4-hydrogen": {
+      "id": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Gemini API Standard paid text and thinking rates.",
+        "Antigravity thinking levels use the matching public model as an API reference.",
+        "Cache storage, product plans and per-tool call charges are outside the token estimate."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "cacheReadPer1M": 0.075,
+      "aliases": [
+        "gemini-4-hydrogen-low",
+        "gemini-4-hydrogen-medium",
+        "gemini-4-hydrogen-high",
+        "gemini-4-hydrogen-xhigh"
+      ]
+    },
+    "gemini-3.8-flash": {
+      "id": "gemini-3.8-flash",
+      "label": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Gemini API Standard paid text and thinking rates.",
+        "Antigravity thinking levels use the matching public model as an API reference.",
+        "Cache storage, product plans and per-tool call charges are outside the token estimate."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "cacheReadPer1M": 0.075,
+      "effectiveThrough": "2026-12-31",
+      "aliases": [
+        "gemini-3.8-flash-low",
+        "gemini-3.8-flash-medium",
+        "gemini-3.8-flash-high"
+      ],
+      "nextRates": {
+        "effectiveFrom": "2027-01-01",
+        "inputPer1M": 1.5,
+        "outputPer1M": 7.5,
+        "cacheReadPer1M": 0.15
+      }
+    },
+    "grok-4.7": {
+      "id": "grok-4.7",
+      "label": "Grok 4.7",
+      "provider": "xAI",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "gemini-4-argon": {
+      "id": "gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard paid-tier USD API pricing through 2026-11-30; from 2026-12-01 input/output/cache-read become 4/20/0.20 per million.",
+        "Explicit caching is unsupported; no cache-write rate is assigned.",
+        "Antigravity thinking variants use this public model as an API reference."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.1,
+      "outputPer1M": 10,
+      "aliases": [
+        "google/gemini-4-argon",
+        "gemini-4-argon-low",
+        "gemini-4-argon-medium",
+        "gemini-4-argon-high"
+      ],
+      "effectiveThrough": "2026-11-30",
+      "nextRates": {
+        "effectiveFrom": "2026-12-01",
+        "inputPer1M": 4,
+        "outputPer1M": 20,
+        "cacheReadPer1M": 0.2
+      }
+    },
+    "gemini-3.6-flash": {
+      "id": "gemini-3.6-flash",
+      "label": "Gemini 3.6 Flash",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "gemini-3.1-pro-preview": {
+      "id": "gemini-3.1-pro-preview",
+      "label": "Gemini 3.1 Pro Preview",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard paid tier and at most 200000 input tokens per request; larger requests use 4/18/0.40 input/output/cache-read rates.",
+        "Cache storage is billed per token-hour, not a one-time token-write rate; storage and tools are excluded."
+      ],
+      "priceSource": "https://aistudio.google.com/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.2,
+      "outputPer1M": 12,
+      "aliases": [
+        "google/gemini-3.1-pro-preview"
+      ]
+    },
+    "gemini-3.1-flash-lite-preview": {
+      "id": "gemini-3.1-flash-lite-preview",
+      "label": "Gemini 3.1 Flash Lite",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "gemini-3-flash-preview": {
+      "id": "gemini-3-flash-preview",
+      "label": "Gemini 3 Flash Preview",
+      "provider": "Google",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "gpt-6-astra": {
+      "id": "gpt-6-astra",
+      "label": "GPT-6 Astra",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 10,
+      "cacheReadPer1M": 1,
+      "cacheWritePer1M": 12.5,
+      "outputPer1M": 50,
+      "aliases": [
+        "openai/gpt-6-astra"
+      ]
+    },
+    "gpt-5.4": {
+      "id": "gpt-5.4",
+      "label": "GPT-5.4",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "An independent cache-write rate was not verified; any explicit cache-write tokens remain unpriced."
+      ],
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-5.4",
+      "verifiedAt": "2026-11-30",
+      "inputPer1M": 2.5,
+      "cacheReadPer1M": 0.25,
+      "outputPer1M": 15,
+      "aliases": [
+        "openai/gpt-5.4"
+      ]
+    },
+    "codex-auto-review": {
+      "id": "codex-auto-review",
+      "label": "Codex Auto Review",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "deepseek-chat": {
+      "id": "deepseek-chat",
+      "label": "DeepSeek Chat",
+      "provider": "DeepSeek",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "deepseek-reasoner": {
+      "id": "deepseek-reasoner",
+      "label": "DeepSeek Reasoner",
+      "provider": "DeepSeek",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "qwen3.7-max": {
+      "id": "qwen3.7-max",
+      "label": "Qwen3.7-Max",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "qwen3.7-plus": {
+      "id": "qwen3.7-plus",
+      "label": "Qwen3.7-Plus",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "qwen3.6-plus": {
+      "id": "qwen3.6-plus",
+      "label": "Qwen3.6-Plus",
+      "provider": "阿里 Qwen",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "glm-5.2": {
+      "id": "glm-5.2",
+      "label": "GLM-5.2",
+      "provider": "智谱 GLM",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "glm-5.1": {
+      "id": "glm-5.1",
+      "label": "GLM-5.1",
+      "provider": "智谱 GLM",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "glm-latest": {
+      "id": "glm-latest",
+      "label": "GLM Latest",
+      "provider": "智谱 GLM",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "ark-code-latest": {
+      "id": "ark-code-latest",
+      "label": "Volcengine Ark Coding Plan",
+      "provider": "字节豆包 / 火山方舟",
+      "region": "cn",
+      "nativeCurrency": null,
+      "billingUnit": "million_tokens",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+      ]
+    },
+    "gpt-6.1-sol": {
+      "id": "gpt-6.1-sol",
+      "label": "gpt-6.1-sol",
+      "provider": "OpenAI",
+      "region": "global",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "pricingStatus": "verified",
+      "priceSource": "https://developers.openai.com/api/docs/pricing",
+      "verifiedAt": "2026-11-30",
+      "assumptions": [
+        "Reference rates observed 2026-11-30 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global API service and short-context rates; subscription prices, Fast, Ultrafast, Batch, residency and long-context modifiers are excluded.",
+        "Cache writes assume 30-minute retention when the source does not report retention."
+      ],
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.1,
+      "cacheWritePer1M": 2.5,
+      "outputPer1M": 10,
+      "aliases": [
+        "openai/gpt-6.1-sol"
+      ]
+    },
+    "claude-opus-4-8": {
+      "id": "claude-opus-4-8",
+      "label": "Claude Opus 4.8",
+      "provider": "Anthropic",
+      "region": "global",
+      "pricingStatus": "verified",
+      "nativeCurrency": "USD",
+      "billingUnit": "million_tokens",
+      "inputPer1M": 5,
+      "outputPer1M": 25,
+      "cacheWritePer1M": 6.25,
+      "cacheReadPer1M": 0.5,
+      "priceSource": "https://platform.claude.com/docs/en/models/opus-4-8/overview",
+      "verifiedAt": "2026-11-30",
+      "assumptions": [
+        "Claude API listed standard rates.",
+        "Cache writes are valued at the 5-minute tier unless a direct log cost is available."
+      ]
+    }
+  },
+  "mediaModels": {
+    "minimax-h3": {
+      "id": "minimax-h3",
+      "label": "MiniMax-H3 / Hailuo",
+      "provider": "MiniMax",
+      "region": "cn",
+      "nativeCurrency": "USD",
+      "billingUnit": "video_second",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "Video billing needs output resolution, generated duration, input-video duration and billable image count. Token counts and credits cannot supply these quantities."
+      ],
+      "priceSource": "https://platform.minimax.io/docs/pricing/overview",
+      "verifiedAt": "2026-11-30"
+    }
+  },
+  "aigcCredits": {
+    "dreamina_jimeng": {
+      "id": "dreamina_jimeng",
+      "label": "即梦 Dreamina / Jimeng Credits",
+      "provider": "字节豆包 / 火山方舟",
+      "region": "unknown",
+      "nativeCurrency": null,
+      "billingUnit": "credit",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No verified currency exchange rate for these product-specific credits. Plans, grants and purchases may differ; credits remain unpriced."
+      ]
+    },
+    "minimax_hailuo": {
+      "id": "minimax_hailuo",
+      "label": "MiniMax H3 / 海螺多模态算力",
+      "provider": "MiniMax",
+      "region": "unknown",
+      "nativeCurrency": null,
+      "billingUnit": "credit",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No verified currency exchange rate for these product-specific credits. Plans, grants and purchases may differ; credits remain unpriced."
+      ]
+    },
+    "workbuddy_credits": {
+      "id": "workbuddy_credits",
+      "label": "WorkBuddy / CodeBuddy Credits",
+      "provider": "Tencent / Router",
+      "region": "unknown",
+      "nativeCurrency": null,
+      "billingUnit": "credit",
+      "pricingStatus": "unknown",
+      "assumptions": [
+        "No verified currency exchange rate for these product-specific credits. Plans, grants and purchases may differ; credits remain unpriced."
+      ]
+    }
+  }
+}

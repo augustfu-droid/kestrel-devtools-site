@@ -29,7 +29,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "Kestrel DevTools"
             git config user.email "augustfu-droid@users.noreply.github.com"
-            git add scripts/curated-models.json docs/calc.html docs/api/model-prices.json
+            git add scripts/curated-models.json scripts/radar-prices-v2.json docs/calc.html docs/api/model-prices.json
             git commit -m "chore(calc): auto-sync latest LLM & AIGC pricing feed [skip actions-bot]"
             git push origin main
           else
