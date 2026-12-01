@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "revision": 3,
-  "updatedAt": "2026-11-30",
+  "revision": 4,
+  "updatedAt": "2026-12-01",
   "source": "https://kestreldevtools.site/api/model-prices.json",
   "usdToCny": 7.15,
   "fx": {
     "status": "assumption",
-    "asOf": "2026-11-30",
+    "asOf": "2026-12-01",
     "note": "Display conversion assumption: 1 USD = 7.15 CNY; not a live FX quote or settlement rate."
   },
   "llmModels": {
@@ -63,11 +63,21 @@
       "label": "GLM-5.3",
       "provider": "智谱 GLM",
       "region": "cn",
-      "nativeCurrency": null,
+      "nativeCurrency": "USD",
       "billingUnit": "million_tokens",
-      "pricingStatus": "unknown",
+      "pricingStatus": "verified",
       "assumptions": [
-        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+        "Reference rates observed 2026-12-01 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard Z.AI USD pay-as-you-go API rates; GLM Coding Plan subscriptions and cache storage charges are excluded.",
+        "No separate cache-write rate verified."
+      ],
+      "priceSource": "https://docs.z.ai/guides/overview/pricing",
+      "verifiedAt": "2026-12-01",
+      "inputPer1M": 1.4,
+      "cacheReadPer1M": 0.26,
+      "outputPer1M": 4.4,
+      "aliases": [
+        "z-ai/glm-5.3"
       ]
     },
     "deepseek-v4-pro": {
@@ -120,11 +130,21 @@
       "label": "Kimi K3.1 Pro",
       "provider": "月之暗面 Kimi",
       "region": "cn",
-      "nativeCurrency": null,
+      "nativeCurrency": "USD",
       "billingUnit": "million_tokens",
-      "pricingStatus": "unknown",
+      "pricingStatus": "verified",
       "assumptions": [
-        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+        "Reference rates observed 2026-12-01 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard global Kimi API pay-as-you-go rates (5-minute cache write default TTL); Highspeed, Batch and membership plans are excluded."
+      ],
+      "priceSource": "https://platform.moonshot.ai/docs/pricing/chat",
+      "verifiedAt": "2026-12-01",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.2,
+      "cacheWritePer1M": 2,
+      "outputPer1M": 10,
+      "aliases": [
+        "moonshotai/kimi-k3.1-pro"
       ]
     },
     "doubao-seed-2.1-pro": {
@@ -514,11 +534,22 @@
       "label": "Grok 4.7",
       "provider": "xAI",
       "region": "global",
-      "nativeCurrency": null,
+      "nativeCurrency": "USD",
       "billingUnit": "million_tokens",
-      "pricingStatus": "unknown",
+      "pricingStatus": "verified",
       "assumptions": [
-        "No current first-party rate was verified for this exact SKU; excluded from monetary estimates."
+        "Reference rates observed 2026-12-01 revalue usage at this snapshot; they do not reconstruct historical invoices.",
+        "Assumes Standard US-east-1 API service up to 200K input tokens per request; prompts above 200K, regional endpoints and batch tiers differ.",
+        "No separate cache-write rate verified."
+      ],
+      "priceSource": "https://docs.x.ai/developers/models/grok-4.7",
+      "verifiedAt": "2026-12-01",
+      "inputPer1M": 2,
+      "cacheReadPer1M": 0.5,
+      "outputPer1M": 6,
+      "aliases": [
+        "grok-4.7-latest",
+        "x-ai/grok-4.7"
       ]
     },
     "gemini-4-argon": {
