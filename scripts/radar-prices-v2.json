@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "revision": 4,
-  "updatedAt": "2026-12-01",
+  "revision": 5,
+  "updatedAt": "2026-12-02",
   "source": "https://kestreldevtools.site/api/model-prices.json",
-  "usdToCny": 7.15,
+  "usdToCny": 6.6774,
   "fx": {
-    "status": "assumption",
-    "asOf": "2026-12-01",
-    "note": "Display conversion assumption: 1 USD = 7.15 CNY; not a live FX quote or settlement rate."
+    "status": "verified",
+    "asOf": "2026-12-02",
+    "note": "Reference USD/CNY rate (open.er-api.com, 2026-12-02 UTC); refreshed daily via sync-prices."
   },
   "llmModels": {
     "qwen4-max": {
