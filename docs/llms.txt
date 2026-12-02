@@ -2,12 +2,12 @@
 
 > Independent software studio building zero-dependency local-first AI developer tools, browserless public-API data pipelines, and DRM-free bilingual technical monographs. Zero telemetry, zero PII.
 
-## Featured Release: Agent Usage Radar v1.0.1
+## Featured Release: Agent Usage Radar v1.1.2
 
-- [Agent Usage Radar Overview & Benchmark](https://kestreldevtools.site/radar.html): Zero-dependency Node.js 24 (`node:sqlite`) CLI, local loopback GUI (`127.0.0.1`), and built-in stdio MCP server auditing 28+ local AI coding agents, IDEs, gateways, and AIGC studios across Windows, macOS, Linux, and WSL2 (`74/74` automated tests green).
+- [Agent Usage Radar Overview & Benchmark](https://kestreldevtools.site/radar.html): Zero-dependency Node.js 24 (`node:sqlite`) CLI, local loopback GUI (`127.0.0.1`), and built-in stdio MCP server auditing 28+ local AI coding agents, IDEs, gateways, and AIGC studios across Windows, macOS, Linux, and WSL2 (`78/78` automated tests green).
 - Quickstart (Free MIT CLI + 14-Day Free Pro Trial): `npx agent-usage-radar scan`, `npx agent-usage-radar ui`, `npx agent-usage-radar sync-prices`, `npx agent-usage-radar mcp`
-- [npm Package (`agent-usage-radar@1.0.1`)](https://www.npmjs.com/package/agent-usage-radar): Published CLI & MCP server package with built-in Ed25519 license verification.
-- [GitHub Repository (`v1.0.1` Release)](https://github.com/augustfu-droid/agent-usage-radar): MIT open-source core, Windows/macOS launchers, Zero-PII strict inclusive-vs-disjoint cache math and lock-free WAL SQLite ledger.
+- [npm Package (`agent-usage-radar@1.1.2`)](https://www.npmjs.com/package/agent-usage-radar): Published CLI & MCP server package with built-in Ed25519 license verification, date-range filtering, and live USD/CNY FX sync.
+- [GitHub Repository (`v1.1.2` Release)](https://github.com/augustfu-droid/agent-usage-radar): MIT open-source core, Windows/macOS launchers, Zero-PII strict inclusive-vs-disjoint cache math and lock-free WAL SQLite ledger.
 - [Agent Usage Radar Pro Buyout ($14.90 Early-Bird, 3 Devices)](https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk): One-time perpetual license via Creem (reg. $19).
 - [Schema 2 Daily-Synced Model Price Feed (JSON API)](https://kestreldevtools.site/api/model-prices.json): Effective-dated first-party LLM & AIGC pricing catalog (`schemaVersion: 2`).
 
