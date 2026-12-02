@@ -61,13 +61,62 @@ function renderModelsArray(models) {
   ].join('\n');
 }
 
-function buildApiPricingJson() {
+async function fetchLiveUsdToCny() {
+  const sources = [
+    {
+      name: 'open.er-api.com',
+      url: 'https://open.er-api.com/v6/latest/USD',
+      parse: (data) => {
+        const rate = Number(data?.rates?.CNY);
+        const dt = data?.time_last_update_unix
+          ? new Date(data.time_last_update_unix * 1000).toISOString().slice(0, 10)
+          : new Date().toISOString().slice(0, 10);
+        return { rate, date: dt };
+      },
+    },
+    {
+      name: 'frankfurter.app',
+      url: 'https://api.frankfurter.app/latest?from=USD&to=CNY',
+      parse: (data) => ({ rate: Number(data?.rates?.CNY), date: String(data?.date || '').slice(0, 10) }),
+    },
+  ];
+  for (const src of sources) {
+    try {
+      const res = await fetch(src.url, {
+        headers: { 'User-Agent': 'kestrel-devtools-fx-sync/1.0' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) continue;
+      const body = await res.json();
+      const { rate, date } = src.parse(body);
+      if (Number.isFinite(rate) && rate > 3 && rate < 15 && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return { rate: Number(rate.toFixed(4)), date, source: src.name };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function buildApiPricingJson(liveFx) {
   // Preserve Agent Usage Radar's strict schemaVersion 2 contract (nativeCurrency,
   // pricingStatus, exact SKU aliases, effective-dated rate schedules & non-fabricated credits).
   const raw = fs.readFileSync(RADAR_V2_PATH, 'utf8').replace(/^\uFEFF/, '');
   const parsed = JSON.parse(raw);
   if (parsed.schemaVersion !== 2 || !Number.isInteger(parsed.revision)) {
     throw new Error('scripts/radar-prices-v2.json must be schemaVersion 2 with integer revision');
+  }
+  if (liveFx && (parsed.usdToCny !== liveFx.rate || parsed.fx?.asOf !== liveFx.date || parsed.fx?.status !== 'verified')) {
+    parsed.usdToCny = liveFx.rate;
+    parsed.fx = {
+      status: 'verified',
+      asOf: liveFx.date,
+      note: `Reference USD/CNY rate (${liveFx.source}, ${liveFx.date} UTC); refreshed daily via sync-prices.`,
+    };
+    if (liveFx.date > String(parsed.updatedAt || '')) {
+      parsed.updatedAt = liveFx.date;
+    }
+    parsed.revision += 1;
+    console.log(`Updated USD/CNY FX rate to ${liveFx.rate} (${liveFx.date}, ${liveFx.source}), revision=${parsed.revision}.`);
   }
   return parsed;
 }
@@ -212,13 +261,16 @@ async function main() {
 
   verifyCalcHtml(nextHtml);
 
+  const liveFx = await fetchLiveUsdToCny();
   const nextCatalogStr = JSON.stringify(catalog, null, 2) + '\n';
-  const apiPricesStr = JSON.stringify(buildApiPricingJson(catalog), null, 2) + '\n';
+  const apiPricesObj = buildApiPricingJson(liveFx);
+  const apiPricesStr = JSON.stringify(apiPricesObj, null, 2) + '\n';
   if (!DRY_RUN) {
     fs.writeFileSync(CATALOG_PATH, nextCatalogStr, 'utf8');
     fs.writeFileSync(CALC_HTML_PATH, nextHtml, 'utf8');
     fs.mkdirSync(path.dirname(API_PRICES_PATH), { recursive: true });
     fs.writeFileSync(API_PRICES_PATH, apiPricesStr, 'utf8');
+    fs.writeFileSync(RADAR_V2_PATH, apiPricesStr, 'utf8');
   }
 
   console.log(
