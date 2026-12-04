@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-01",
-  "cutoffCreatedUnix": 1795046400,
+  "lastSyncedDate": "2026-12-04",
+  "cutoffCreatedUnix": 1796311489,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -46,6 +46,16 @@
   },
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
+    {
+      "id": "minimax-minimax-m4",
+      "openrouterId": "minimax/minimax-m4",
+      "region": "cn",
+      "provider": "MiniMax",
+      "label": "MiniMax M4",
+      "inputPer1M": 0.8,
+      "outputPer1M": 3.1,
+      "contextWindow": 1000000
+    },
     {
       "id": "qwen4-max",
       "openrouterId": "qwen/qwen4-max",
