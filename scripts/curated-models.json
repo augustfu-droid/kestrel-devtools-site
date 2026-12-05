@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-04",
-  "cutoffCreatedUnix": 1796311489,
+  "lastSyncedDate": "2026-12-05",
+  "cutoffCreatedUnix": 1796350868,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -46,6 +46,16 @@
   },
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
+    {
+      "id": "qwen-qwen4-35b-a3b",
+      "openrouterId": "qwen/qwen4-35b-a3b",
+      "region": "cn",
+      "provider": "阿里 Qwen",
+      "label": "Qwen4 35B A3B",
+      "inputPer1M": 0.06,
+      "outputPer1M": 0.36,
+      "contextWindow": 1048576
+    },
     {
       "id": "minimax-minimax-m4",
       "openrouterId": "minimax/minimax-m4",

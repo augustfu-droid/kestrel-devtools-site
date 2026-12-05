@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "revision": 6,
-  "updatedAt": "2026-12-04",
+  "revision": 7,
+  "updatedAt": "2026-12-05",
   "source": "https://kestreldevtools.site/api/model-prices.json",
-  "usdToCny": 6.6735,
+  "usdToCny": 6.6806,
   "fx": {
     "status": "verified",
-    "asOf": "2026-12-04",
-    "note": "Reference USD/CNY rate (open.er-api.com, 2026-12-04 UTC); refreshed daily via sync-prices."
+    "asOf": "2026-12-05",
+    "note": "Reference USD/CNY rate (open.er-api.com, 2026-12-05 UTC); refreshed daily via sync-prices."
   },
   "llmModels": {
     "qwen4-max": {
