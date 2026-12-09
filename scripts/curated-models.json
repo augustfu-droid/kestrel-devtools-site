@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-05",
+  "lastSyncedDate": "2026-12-09",
   "cutoffCreatedUnix": 1796350868,
   "watchedVendors": {
     "qwen": {
@@ -52,8 +52,8 @@
       "region": "cn",
       "provider": "阿里 Qwen",
       "label": "Qwen4 35B A3B",
-      "inputPer1M": 0.06,
-      "outputPer1M": 0.36,
+      "inputPer1M": 0.024,
+      "outputPer1M": 0.144,
       "contextWindow": 1048576
     },
     {
