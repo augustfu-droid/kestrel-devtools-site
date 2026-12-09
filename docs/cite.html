@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CiteTruth — Free AI Citation &amp; BibTeX Hallucination Verifier | Kestrel DevTools</title>
+  <meta name="description" content="Catch AI-hallucinated papers, fake DOIs, and wrong years before you submit. Verify BibTeX and reference lists directly in your browser against Crossref & OpenAlex — 100% free, zero signup." />
+  <link rel="canonical" href="https://kestreldevtools.site/cite.html" />
+  <style>
+    :root{--bg:#0b0f19;--card:#121a2b;--card2:#0f172a;--border:#24324d;--text:#e6edf7;--muted:#8ba0bf;--cyan:#38bdf8;--green:#22c55e;--amber:#f59e0b;--red:#ef4444}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(1000px 500px at 15% -10%,rgba(56,189,248,.12),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;min-height:100vh}
+    .wrap{max-width:1040px;margin:0 auto;padding:24px 20px 64px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:16px}
+    .nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .nav a,.btn-ghost{color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-size:13px}
+    .nav a:hover,.btn-ghost:hover{color:var(--text);border-color:var(--cyan)}
+    h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+    .sub{color:var(--muted);margin-bottom:20px;font-size:15px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+    textarea{width:100%;min-height:190px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;resize:vertical}
+    textarea:focus{outline:none;border-color:var(--cyan)}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+    .btn{padding:9px 16px;border-radius:9px;border:1px solid transparent;font-weight:600;cursor:pointer;font-size:13px}
+    .btn-primary{background:#0284c7;color:#fff}
+    .btn-primary:hover{background:#0369a1}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+    .btn-sec{background:var(--card2);color:var(--text);border-color:var(--border)}
+    .btn-sec:hover{border-color:var(--cyan)}
+    .progress{height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+    .progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0%;transition:width .25s ease}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0;display:none}
+    .kpi-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .kpi-val{font-size:26px;font-weight:700;margin-top:4px}
+    .res-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+    .res-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+    .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700}
+    .v-ok{background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.45)}
+    .v-warn{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+    .v-bad{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+    .v-net{background:#1e293b;color:#cbd5e1;border:1px solid var(--border)}
+    .muted{color:var(--muted);font-size:13px}
+    code{background:var(--card2);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+    pre{background:var(--card2);padding:10px;border-radius:8px;overflow-x:auto;font-size:12px;color:#cbd5e1;margin:8px 0 0}
+    a.ext{color:var(--cyan);text-decoration:none}
+    a.ext:hover{text-decoration:underline}
+    details summary{cursor:pointer;color:var(--cyan);font-size:13px;margin-top:8px}
+    html[data-lang="en"] .zh{display:none}
+    html[data-lang="zh"] .en{display:none}
+    footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="./index.html">CiteTruth · Kestrel DevTools</a>
+    <div class="nav">
+      <a href="./index.html"><span class="en">All Tools</span><span class="zh">全部工具</span></a>
+      <a href="./radar.html">Agent Usage Radar</a>
+      <a href="https://github.com/augustfu-droid/cite-truth" target="_blank" rel="noopener">GitHub CLI &amp; MCP</a>
+      <button id="langBtn" class="btn-ghost" type="button">中文 / EN</button>
+    </div>
+  </div>
+
+  <h1>
+    <span class="en">Catch AI-Hallucinated Citations &amp; Fake DOIs</span>
+    <span class="zh">防 AI 编造假文献 &amp; BibTeX 核验器</span>
+  </h1>
+  <div class="sub">
+    <span class="en">Paste BibTeX (<code>.bib</code>) or plain-text references below. Runs 100% in your browser against official <strong>Crossref</strong> &amp; <strong>OpenAlex</strong> APIs — zero signup, zero server storage.</span>
+    <span class="zh">粘贴 BibTeX（<code>.bib</code>）或普通参考文献列表，浏览器端直连官方 <strong>Crossref</strong> 与 <strong>OpenAlex</strong> 接口逐条核验——零注册、不上传任何服务器。</span>
+  </div>
+
+  <div class="card">
+    <textarea id="inputBox" placeholder="Paste @article{...} BibTeX entries or numbered references (one per line)..."></textarea>
+    <div class="controls">
+      <button id="verifyBtn" class="btn btn-primary" type="button"><span class="en">Verify Citations</span><span class="zh">开始核验文献</span></button>
+      <button id="demoBtn" class="btn btn-sec" type="button"><span class="en">Load 3-Paper Demo (Real / Wrong Year / Hallucination)</span><span class="zh">载入 3 篇演示（真文献 / 错年份 / AI 编造）</span></button>
+      <button id="downloadBibBtn" class="btn btn-sec" type="button" style="display:none"><span class="en">Download Fixed .bib</span><span class="zh">下载修复后 .bib</span></button>
+      <span id="statusText" class="muted"></span>
+    </div>
+    <div id="progressBar" class="progress"><div id="progressFill"></div></div>
+  </div>
+
+  <div id="kpiGrid" class="kpis">
+    <div class="kpi-box"><div class="muted"><span class="en">Checked</span><span class="zh">已核验</span></div><div id="kTotal" class="kpi-val">0</div></div>
+    <div class="kpi-box"><div class="muted"><span class="en">Verified</span><span class="zh">真实通过</span></div><div id="kOk" class="kpi-val" style="color:#4ade80">0</div></div>
+    <div class="kpi-box"><div class="muted"><span class="en">Mismatch (Fixable)</span><span class="zh">信息偏差（可修复）</span></div><div id="kWarn" class="kpi-val" style="color:#fbbf24">0</div></div>
+    <div class="kpi-box"><div class="muted"><span class="en">Suspected Hallucination</span><span class="zh">疑似 AI 编造</span></div><div id="kBad" class="kpi-val" style="color:#f87171">0</div></div>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="card" style="margin-top:24px">
+    <strong><span class="en">Need Batch CLI, CI Gate, or MCP Server for Claude Code / Codex / Cursor?</span><span class="zh">需要批量 CLI、CI 拦截或给 Claude Code / Codex 接入 MCP 自动查文献？</span></strong>
+    <pre>npx cite-truth check refs.bib --fix cleaned.bib --html cite-report.html
+npx cite-truth mcp</pre>
+  </div>
+
+  <footer>
+    <div>Kestrel DevTools · <a class="ext" href="./index.html">kestreldevtools.site</a> · <a class="ext" href="https://github.com/augustfu-droid/mcp-bloat" target="_blank" rel="noopener">mcp-bloat</a> · <a class="ext" href="./radar.html">Agent Usage Radar</a></div>
+    <div>100% Client-Side · Official Crossref &amp; OpenAlex APIs</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var langBtn = document.getElementById("langBtn");
+  if ((navigator.language || "").toLowerCase().startsWith("zh")) {
+    document.documentElement.setAttribute("data-lang", "zh");
+  }
+  langBtn.addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-lang") === "zh" ? "en" : "zh";
+    document.documentElement.setAttribute("data-lang", cur);
+  });
+
+  var DOI_RE = /\b(10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+)\b/;
+  var YEAR_RE = /\b(19\d{2}|20\d{2})\b/;
+  var lastFixedBib = [];
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function normText(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); }
+  function titleSim(a, b){
+    var na = normText(a), nb = normText(b);
+    if (!na || !nb) return 0;
+    if (na === nb) return 1;
+    var ta = new Set(na.split(" ").filter(function(w){ return w.length >= 2; }));
+    var tb = new Set(nb.split(" ").filter(function(w){ return w.length >= 2; }));
+    var inter = 0; ta.forEach(function(x){ if (tb.has(x)) inter++; });
+    var jaccard = (ta.size + tb.size - inter) > 0 ? inter / (ta.size + tb.size - inter) : 0;
+    return Number(jaccard.toFixed(4));
+  }
+  function surnames(arr){
+    var out = new Set();
+    (arr || []).forEach(function(raw){
+      var s = String(raw || "").trim();
+      if (!s) return;
+      var last = s.indexOf(",") >= 0 ? s.split(",")[0] : s.split(/\s+/).pop();
+      var n = (last || "").toLowerCase().replace(/[^a-z]/g,"");
+      if (n.length >= 2) out.add(n);
+    });
+    return out;
+  }
+  function parseEntries(text){
+    if (/@[A-Za-z]+\s*[{(]/.test(text)) {
+      var res = [], re = /@([A-Za-z]+)\s*\{\s*([^,]+),([\s\S]*?)\n\}/g, m;
+      while ((m = re.exec(text)) !== null) {
+        var body = m[3];
+        var getF = function(k){
+          var fm = body.match(new RegExp("\\b" + k + "\\s*=\\s*(?:\\{([\\s\\S]*?)\\}|\"([^\"]*)\"|(\\d{4}))", "i"));
+          return fm ? (fm[1] || fm[2] || fm[3] || "").replace(/[{}]/g,"").replace(/\s+/g," ").trim() : "";
+        };
+        var dm = (getF("doi") || getF("url")).match(DOI_RE);
+        var ym = getF("year").match(YEAR_RE);
+        res.push({
+          key: m[2].trim(),
+          entryType: m[1].toLowerCase(),
+          title: getF("title"),
+          authors: getF("author") ? getF("author").split(/\s+and\s+/i).map(function(x){ return x.trim(); }) : [],
+          year: ym ? Number(ym[1]) : null,
+          doi: dm ? dm[1].toLowerCase().replace(/[.,;)\]]+$/,"") : null,
+          raw: m[0]
+        });
+      }
+      if (res.length) return res;
+    }
+    return text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length >= 8; }).map(function(l, i){
+      var clean = l.replace(/^(?:\[\d+\]|\d+[.)]|[-*•])\s*/,"").trim();
+      var dm = clean.match(DOI_RE);
+      var ym = clean.match(/\((\d{4})\)/) || clean.match(YEAR_RE);
+      var q = clean.match(/["“]([^"”]{8,})["”]/);
+      var title = q ? q[1].trim() : clean.replace(/https?:\/\/\S+/g,"").replace(DOI_RE,"").replace(/\(\d{4}\)/g,"").replace(YEAR_RE,"").trim();
+      var pref = clean.split(/\(\d{4}\)|\.\s+/)[0] || "";
+      var authors = (pref && pref !== title && pref.length < 120) ? pref.replace(/\bet\s+al\.?/gi,"").split(/[,;&]|\band\b/i).map(function(x){ return x.trim(); }).filter(function(x){ return x.length >= 2; }) : [];
+      return { key: "ref" + (i + 1), entryType: "article", title: title, authors: authors, year: ym ? Number(ym[1]) : null, doi: dm ? dm[1].toLowerCase() : null, raw: l };
+    });
+  }
+  function formatBib(e, m){
+    var lines = ["@" + (e.entryType || "article") + "{" + (e.key || "ref") + ","];
+    if (m.title) lines.push("  title = {" + m.title + "},");
+    if (m.authors && m.authors.length) lines.push("  author = {" + m.authors.join(" and ") + "},");
+    if (m.year) lines.push("  year = {" + m.year + "},");
+    if (m.venue) lines.push("  journal = {" + m.venue + "},");
+    if (m.doi) lines.push("  doi = {" + m.doi + "},");
+    if (m.url) lines.push("  url = {" + m.url + "},");
+    lines.push("}");
+    return lines.join("\n");
+  }
+  function mapCrossref(item){
+    var title = Array.isArray(item.title) ? item.title[0] : (item.title || "");
+    var dp = (item.published && item.published["date-parts"] && item.published["date-parts"][0]) || (item.issued && item.issued["date-parts"] && item.issued["date-parts"][0]);
+    var doi = item.DOI ? String(item.DOI).toLowerCase() : null;
+    return {
+      source: "Crossref",
+      title: String(title).replace(/\s+/g," ").trim(),
+      authors: (item.author || []).map(function(a){ return [a.given, a.family].filter(Boolean).join(" ") || a.name || ""; }).filter(Boolean),
+      year: dp && dp[0] ? Number(dp[0]) : null,
+      doi: doi,
+      venue: Array.isArray(item["container-title"]) ? (item["container-title"][0] || "") : "",
+      citations: typeof item["is-referenced-by-count"] === "number" ? item["is-referenced-by-count"] : null,
+      url: doi ? ("https://doi.org/" + doi) : (item.URL || "")
+    };
+  }
+  function mapOpenAlex(w){
+    var doi = w.doi ? String(w.doi).replace(/^https?:\/\/doi\.org\//i,"").toLowerCase() : null;
+    return {
+      source: "OpenAlex",
+      title: String(w.title || w.display_name || "").replace(/\s+/g," ").trim(),
+      authors: (w.authorships || []).map(function(a){ return (a.author && a.author.display_name) || ""; }).filter(Boolean),
+      year: w.publication_year || null,
+      doi: doi,
+      venue: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || "",
+      citations: typeof w.cited_by_count === "number" ? w.cited_by_count : null,
+      url: doi ? ("https://doi.org/" + doi) : (w.id || "")
+    };
+  }
+  async function verifyOne(e){
+    var cands = [], doiQueried = false, doiFound = false, netErr = 0, tried = 0;
+    if (e.doi) {
+      doiQueried = true; tried++;
+      try {
+        var r = await fetch("https://api.crossref.org/works/" + encodeURIComponent(e.doi));
+        if (r.ok) { var j = await r.json(); if (j && j.message) { doiFound = true; cands.push(mapCrossref(j.message)); } }
+        else if (r.status !== 404) netErr++;
+      } catch(_) { netErr++; }
+    }
+    var q = [e.title, e.authors[0] || "", e.year || ""].filter(Boolean).join(" ").trim();
+    if (!doiFound && q.length >= 4) {
+      tried++;
+      try {
+        var r1 = await fetch("https://api.crossref.org/works?query.bibliographic=" + encodeURIComponent(q) + "&rows=3");
+        if (r1.ok) { var j1 = await r1.json(); ((j1.message && j1.message.items) || []).forEach(function(it){ cands.push(mapCrossref(it)); }); }
+        else netErr++;
+      } catch(_) { netErr++; }
+      tried++;
+      try {
+        var r2 = await fetch("https://api.openalex.org/works?search=" + encodeURIComponent(e.title || q) + "&per-page=3");
+        if (r2.ok) { var j2 = await r2.json(); (j2.results || []).forEach(function(w){ cands.push(mapOpenAlex(w)); }); }
+        else netErr++;
+      } catch(_) { netErr++; }
+    }
+    if (!cands.length && tried > 0 && netErr >= tried) {
+      return { verdict: "UNVERIFIED_NETWORK", reasons: ["Upstream API unreachable."], diffs: [], match: null, bib: null };
+    }
+    var best = null, bestScore = -1;
+    cands.forEach(function(c){
+      var s = titleSim(e.title, c.title);
+      var doiExact = e.doi && c.doi && e.doi === c.doi;
+      var sc = doiExact ? Math.max(s, 0.96) : s;
+      if (s >= 0.85 && typeof c.citations === "number" && c.citations > 0) { sc += Math.min(0.03, Math.log10(c.citations + 1) * 0.005); }
+      if (sc > bestScore) { bestScore = sc; best = { c: c, sim: s, doiExact: doiExact }; }
+    });
+    if (!best) {
+      return { verdict: "SUSPECTED_HALLUCINATION", reasons: [doiQueried && !doiFound ? ("DOI " + e.doi + " returned 404.") : "No matching record in Crossref or OpenAlex."], diffs: [], match: null, bib: null };
+    }
+    var m = best.c, diffs = [], reasons = [];
+    if (doiQueried && !doiFound) { diffs.push({ f:"doi", a:e.doi, b:m.doi || "none" }); reasons.push("Provided DOI returned 404."); }
+    if (e.year && m.year && Math.abs(e.year - m.year) >= 2) { diffs.push({ f:"year", a:e.year, b:m.year }); reasons.push("Year mismatch (" + e.year + " vs " + m.year + ")."); }
+    var sa = surnames(e.authors), sb = surnames(m.authors);
+    if (sa.size > 0 && sb.size > 0) {
+      var hit = 0; sa.forEach(function(x){ if (sb.has(x)) hit++; });
+      if (hit === 0) { diffs.push({ f:"authors", a:e.authors.slice(0,2).join(", "), b:m.authors.slice(0,2).join(", ") }); reasons.push("Cited authors do not match official record."); }
+    }
+    var bib = formatBib(e, m);
+    if ((best.doiExact || best.sim >= 0.85) && diffs.length === 0) {
+      return { verdict: "VERIFIED", reasons: ["Confirmed via " + m.source + " (" + Math.round(best.sim*100) + "% title match)."], diffs: [], match: m, bib: bib };
+    }
+    if (best.doiExact || best.sim >= 0.72) {
+      return { verdict: "MISMATCH", reasons: reasons.length ? reasons : ["Metadata discrepancy detected."], diffs: diffs, match: m, bib: bib };
+    }
+    return { verdict: "SUSPECTED_HALLUCINATION", reasons: [doiQueried && !doiFound ? ("DOI " + e.doi + " returned 404. ") : "", "Best match across Crossref & OpenAlex only scored " + Math.round(best.sim*100) + "%."].filter(Boolean), diffs: diffs, match: null, bib: null };
+  }
+
+  document.getElementById("demoBtn").addEventListener("click", function(){
+    document.getElementById("inputBox").value =
+      "@inproceedings{vaswani2017,\n  title = {Attention Is All You Need},\n  author = {Ashish Vaswani and Noam Shazeer},\n  year = {2017},\n  doi = {10.48550/arXiv.1706.03762}\n}\n\n" +
+      "@inproceedings{vaswani_wrong_year,\n  title = {Attention Is All You Need},\n  author = {Ashish Vaswani and Noam Shazeer},\n  year = {2022}\n}\n\n" +
+      "@article{hallucinated2025,\n  title = {Quantum Blockchain Telepathy in Recursive Toaster Networks},\n  author = {Z. Fakeauthor},\n  year = {2025},\n  doi = {10.9999/fake.hallucination.2025}\n}";
+  });
+
+  document.getElementById("downloadBibBtn").addEventListener("click", function(){
+    if (!lastFixedBib.length) return;
+    var blob = new Blob([lastFixedBib.join("\n\n") + "\n"], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cite-truth-cleaned.bib";
+    a.click();
+  });
+
+  document.getElementById("verifyBtn").addEventListener("click", async function(){
+    var raw = document.getElementById("inputBox").value.trim();
+    var entries = parseEntries(raw).slice(0, 30);
+    if (!entries.length) { document.getElementById("statusText").textContent = "Please paste at least 1 citation or click Load Demo."; return; }
+    var btn = document.getElementById("verifyBtn");
+    btn.disabled = true;
+    lastFixedBib = [];
+    document.getElementById("downloadBibBtn").style.display = "none";
+    document.getElementById("results").innerHTML = "";
+    document.getElementById("kpiGrid").style.display = "grid";
+    document.getElementById("progressBar").style.display = "block";
+    var ok = 0, warn = 0, bad = 0;
+
+    for (var i = 0; i < entries.length; i++) {
+      document.getElementById("statusText").textContent = "Checking " + (i + 1) + " / " + entries.length + "...";
+      document.getElementById("progressFill").style.width = Math.round(((i + 1) / entries.length) * 100) + "%";
+      var res = await verifyOne(entries[i]);
+      if (res.verdict === "VERIFIED") ok++;
+      else if (res.verdict === "MISMATCH") warn++;
+      else if (res.verdict === "SUSPECTED_HALLUCINATION") bad++;
+      if (res.bib) lastFixedBib.push(res.bib);
+
+      document.getElementById("kTotal").textContent = String(i + 1);
+      document.getElementById("kOk").textContent = String(ok);
+      document.getElementById("kWarn").textContent = String(warn);
+      document.getElementById("kBad").textContent = String(bad);
+
+      var cls = res.verdict === "VERIFIED" ? "v-ok" : res.verdict === "MISMATCH" ? "v-warn" : res.verdict === "SUSPECTED_HALLUCINATION" ? "v-bad" : "v-net";
+      var div = document.createElement("div");
+      div.className = "res-card";
+      div.innerHTML =
+        '<div class="res-top"><span class="pill ' + cls + '">' + esc(res.verdict) + '</span> <strong>' + esc(entries[i].title || entries[i].raw) + '</strong></div>' +
+        '<div class="muted">' + esc(res.reasons.join(" ")) + '</div>' +
+        (res.match ? '<div style="margin-top:6px;font-size:13px">Official (' + esc(res.match.source) + '): <strong>' + esc(res.match.title) + '</strong> (' + esc(res.match.year || "?") + ')' + (res.match.citations != null ? (' · ' + res.match.citations + ' citations') : '') + (res.match.url ? (' · <a class="ext" href="' + esc(res.match.url) + '" target="_blank" rel="noopener">Open DOI/Source</a>') : '') + '</div>' : '') +
+        (res.diffs.length ? '<ul style="margin:6px 0 0 18px;font-size:13px">' + res.diffs.map(function(d){ return '<li><strong>' + esc(d.f) + '</strong>: cited <code>' + esc(d.a) + '</code> &rarr; official <code>' + esc(d.b) + '</code></li>'; }).join("") + '</ul>' : '') +
+        (res.bib ? '<details><summary>Auto-Corrected BibTeX</summary><pre>' + esc(res.bib) + '</pre></details>' : '');
+      document.getElementById("results").appendChild(div);
+    }
+
+    document.getElementById("statusText").textContent = "Done (" + entries.length + " checked).";
+    if (lastFixedBib.length) document.getElementById("downloadBibBtn").style.display = "inline-block";
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
