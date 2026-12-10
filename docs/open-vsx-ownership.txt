@@ -1,0 +1,6 @@
+Open VSX Registry Namespace Ownership Verification
+Namespace: kestrel-devtools
+GitHub Maintainer: augustfu-droid
+Domain: https://kestreldevtools.site/
+Claim Issue: https://github.com/EclipseFdn/open-vsx.org/issues/17038
+Date: 2026-12-10
