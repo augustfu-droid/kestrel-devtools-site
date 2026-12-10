@@ -18,7 +18,7 @@
 - [MCP Bloat — Local MCP Context Window & Security Auditor](https://github.com/augustfu-droid/mcp-bloat): Zero-dependency CLI & stdio MCP server (`npx mcp-bloat`) measuring tool-schema token overhead, 20-turn USD burn, and static secret/security risks across Claude Code, Cursor, Codex, Windsurf & Antigravity.
 - [Free AI Token Cost Calculator & Secret Leak Redactor](https://kestreldevtools.site/calc.html): 100% browser-local (`connect-src 'none'`) cost comparison across 26 Dec 2026 global & Chinese flagship models (GPT-6.2/6.1, Claude 5.5/Fable 5.2, Gemini 4/3.8, Grok 4.7, Qwen4, GLM-5.4/5.3, DeepSeek V4, Kimi K3.1, Doubao Seed 2.1, MiniMax-M3) plus regex secret leak redaction.
 - [TokenGuard Pro ($19 One-Time)](https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU): Zero-dependency CLI & stdio MCP server ([`tokenguard-mcp` on npm](https://www.npmjs.com/package/tokenguard-mcp)) + [VS Code / Cursor / Windsurf extension](https://github.com/augustfu-droid/vscode-tokenguard) with AST skeleton compression, CI budget gate, and SARIF 2.1.0 secret scanner.
-- [ChatVault MD Pro ($12 One-Time)](https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms): 100% local browser extension exporting ChatGPT, Claude & Gemini chats to Markdown, Obsidian YAML notes, and JSON backups.
+- [ChatVault MD Pro ($6.90 One-Time)](https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms): 100% local browser extension exporting ChatGPT, Claude & Gemini chats to Markdown, Obsidian YAML notes, and JSON backups.
 - [Kestrel AdGuard Shopify Landing-Page Auditor](https://kestreldevtools.site/adguard.html): Zero-store-auth daily Shopify landing-page 404, variant stock, and GMC price mismatch checker with Feishu alerts.
 
 ## DRM-Free Technical Monographs & Study Packs
