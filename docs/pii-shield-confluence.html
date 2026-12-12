@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel PII &amp; Secret Shield for Confluence — Documentation &amp; Support</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+    a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .badge { display: inline-block; background: #12263f; color: #38bdf8; border: 1px solid #1e3a5f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; margin-right: 8px; }
+    .card { background: #121a2b; border: 1px solid #22304a; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    h1, h2, h3 { color: #fff; }
+    p, li { color: #cbd5e1; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+  </style>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge">Runs on Atlassian</span>
+      <span class="badge">Paid via Atlassian</span>
+      <span class="badge">Zero External Egress</span>
+    </div>
+
+    <h1>Kestrel PII &amp; Secret Shield for Confluence</h1>
+    <p class="en">Enterprise-grade GDPR, HIPAA, PCI-DSS, and SOC 2 Data Loss Prevention (DLP) built 100% on Atlassian Forge for Confluence Cloud. Automatically detect, mask, or redact PII and leaked API credentials inside Confluence pages and footer comments — with zero external servers and a tamper-evident SHA-256 compliance audit vault.</p>
+    <p class="zh">100% 基于 Atlassian Forge 原生构建的企业级 Confluence Cloud PII 与密钥防泄漏（DLP）合规插件。自动识别并脱敏 Confluence 知识库页面与页脚评论中的信用卡号、SSN、IBAN、邮箱、API 密钥与自定义敏感编号，全程零外部服务器传输，内置防篡改 SHA-256 合规审计链与 SOC 2/GDPR CSV 导出。</p>
+
+    <div class="card">
+      <h2><span class="en">Key Capabilities</span><span class="zh">核心能力</span></h2>
+      <ul class="en">
+        <li><strong>High-Precision Deterministic Detection:</strong> Luhn-verified credit cards, Mod-97 verified IBANs, US SSNs, emails, phone numbers, AWS/GitHub/OpenAI/Anthropic/Stripe/Slack/Google keys, PEM private keys, JWTs, and database URIs.</li>
+        <li><strong>Zero-Echo Privacy Invariant:</strong> Raw sensitive values and raw page titles are never written to logs, audit records, or Confluence alert comments — only masked previews, numeric <code>contentId</code>s, and 12-char SHA-256 fingerprints.</li>
+        <li><strong>Safe Versioned ADF Redaction:</strong> Redacts Confluence Cloud REST API v2 <code>atlas_doc_format</code> (ADF) pages in-place while preserving formatting, tables, macros, and code blocks, cleanly incrementing page version history.</li>
+        <li><strong>Real-Time Event Automation:</strong> Native Forge triggers on Confluence page creation, updates, and comments with loop-safe <code>ignoreSelf: true</code> and license-aware <code>appIsLicensed: true</code> filtering.</li>
+        <li><strong>Custom ReDoS-Guarded Regex Rules &amp; Tamper-Evident Audit Export:</strong> Configure organization-specific identifiers (e.g. <code>CUST-\d{8}</code>) in Confluence Global Settings and export RFC 4180 SOC 2 / GDPR CSV reports.</li>
+      </ul>
+      <ul class="zh">
+        <li><strong>高精度确定性引擎：</strong>内置 Luhn 信用卡校验、Mod-97 IBAN 校验、SSN、邮箱、电话及 AWS/GitHub/OpenAI/Anthropic/Stripe/Slack/Google/PEM/JWT/数据库连接串识别。</li>
+        <li><strong>零回显（Zero-Echo）铁律：</strong>审计日志、告警评论与界面绝不回显原始密钥、隐私明文或敏感页面标题，仅记录安全脱敏预览、页面 <code>contentId</code> 与 12 位 SHA-256 指纹。</li>
+        <li><strong>版本安全的无损 ADF 脱敏：</strong>基于 Confluence REST API v2 <code>atlas_doc_format</code> 原地脱敏页面正文与标题，完整保留代码块、表格与富文本格式并安全递增版本号。</li>
+        <li><strong>事件触发自动巡检与脱敏：</strong>监听页面新建、编辑与评论事件，内置防死循环 <code>ignoreSelf: true</code> 与授权感知过滤。</li>
+        <li><strong>自定义防 ReDoS 正则 &amp; 防篡改合规导出：</strong>支持管理员在 Confluence 全局设置配置企业内部编号正则，并一键导出 SHA-256 哈希链校验的 SOC 2 / GDPR CSV 审计报表。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Security, Data Residency &amp; Atlassian Suite</span><span class="zh">安全架构、数据驻留与套件联动</span></h2>
+      <p class="en"><strong>Runs on Atlassian:</strong> All compute and storage (Forge KVS) run exclusively within Atlassian Cloud infrastructure with zero outbound network permissions (<code>external.fetch</code> is not declared). Inherited Atlassian data residency applies automatically.</p>
+      <p class="zh"><strong>100% Runs on Atlassian：</strong>所有计算与存储（Forge KVS）均在 Atlassian 官方云端完成，未声明任何外部网络出口权限，原生继承企业数据驻留合规保障。</p>
+      <p>
+        <a href="./pii-shield.html"><span class="en">Companion App: Kestrel PII &amp; Secret Shield for Jira</span><span class="zh">配套应用：Kestrel PII &amp; Secret Shield for Jira</span></a> &middot;
+        <a href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> &middot;
+        <a href="./terms.html"><span class="en">Terms of Use / EULA</span><span class="zh">服务条款 / EULA</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/codegeist-kestrel-guard/issues"><span class="en">Support &amp; Issue Tracker</span><span class="zh">官方支持与工单</span></a>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+    })();
+  </script>
+</body>
+</html>
