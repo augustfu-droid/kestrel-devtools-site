@@ -57,14 +57,14 @@
         <li><strong>High-Precision Deterministic Detection:</strong> Luhn-verified credit cards, Mod-97 verified IBANs, US SSNs, emails, phone numbers, AWS/GitHub/OpenAI/Anthropic/Stripe/Slack/Google keys, PEM private keys, JWTs, and database URIs.</li>
         <li><strong>Zero-Echo Privacy Invariant:</strong> Raw sensitive values and raw page titles are never written to logs, audit records, or Confluence alert comments — only masked previews, numeric <code>contentId</code>s, and 12-char SHA-256 fingerprints.</li>
         <li><strong>Safe Versioned ADF Redaction:</strong> Redacts Confluence Cloud REST API v2 <code>atlas_doc_format</code> (ADF) pages in-place while preserving formatting, tables, macros, and code blocks, cleanly incrementing page version history.</li>
-        <li><strong>Real-Time Event Automation:</strong> Native Forge triggers on Confluence page creation, updates, and comments with loop-safe <code>ignoreSelf: true</code> and license-aware <code>appIsLicensed: true</code> filtering.</li>
+        <li><strong>Real-Time Event Automation:</strong> Native Forge triggers on Confluence page creation, updates, and comments with loop-safe <code>selfGenerated</code> guard and license-aware <code>appIsLicensed: true</code> filtering.</li>
         <li><strong>Custom ReDoS-Guarded Regex Rules &amp; Tamper-Evident Audit Export:</strong> Configure organization-specific identifiers (e.g. <code>CUST-\d{8}</code>) in Confluence Global Settings and export RFC 4180 SOC 2 / GDPR CSV reports.</li>
       </ul>
       <ul class="zh">
         <li><strong>高精度确定性引擎：</strong>内置 Luhn 信用卡校验、Mod-97 IBAN 校验、SSN、邮箱、电话及 AWS/GitHub/OpenAI/Anthropic/Stripe/Slack/Google/PEM/JWT/数据库连接串识别。</li>
         <li><strong>零回显（Zero-Echo）铁律：</strong>审计日志、告警评论与界面绝不回显原始密钥、隐私明文或敏感页面标题，仅记录安全脱敏预览、页面 <code>contentId</code> 与 12 位 SHA-256 指纹。</li>
         <li><strong>版本安全的无损 ADF 脱敏：</strong>基于 Confluence REST API v2 <code>atlas_doc_format</code> 原地脱敏页面正文与标题，完整保留代码块、表格与富文本格式并安全递增版本号。</li>
-        <li><strong>事件触发自动巡检与脱敏：</strong>监听页面新建、编辑与评论事件，内置防死循环 <code>ignoreSelf: true</code> 与授权感知过滤。</li>
+        <li><strong>事件触发自动巡检与脱敏：</strong>监听页面新建、编辑与评论事件，内置防死循环 <code>selfGenerated</code> 保护与授权感知过滤。</li>
         <li><strong>自定义防 ReDoS 正则 &amp; 防篡改合规导出：</strong>支持管理员在 Confluence 全局设置配置企业内部编号正则，并一键导出 SHA-256 哈希链校验的 SOC 2 / GDPR CSV 审计报表。</li>
       </ul>
     </div>
