@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-09",
-  "cutoffCreatedUnix": 1796350868,
+  "lastSyncedDate": "2026-12-12",
+  "cutoffCreatedUnix": 1796996550,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -180,6 +180,16 @@
       "outputPer1M": 0.6,
       "contextWindow": 1048576,
       "lockDirectPrice": true
+    },
+    {
+      "id": "openai-gpt-6.3-astra",
+      "openrouterId": "openai/gpt-6.3-astra",
+      "region": "global",
+      "provider": "OpenAI",
+      "label": "GPT-6.3 Astra",
+      "inputPer1M": 8,
+      "outputPer1M": 40,
+      "contextWindow": 1050000
     },
     {
       "id": "gpt-6.2-astra",
