@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Second Look · An audit for grant screening</title>
+<style>
+:root{--ink:#102f2c;--teal:#086b57;--muted:#49635d;--lime:#d6f58c;--line:#cedbd4;--ice:#e6f0e9;--paper:#f5f6f0;--rust:#a74428}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header,.row,.tabs,.actions,.steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.row,header{justify-content:space-between}.page{width:min(calc(100% - 68px),1120px);margin:0 auto}header{padding:21px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.75px}.brand svg{width:41px;height:36px}.meta,.eyebrow,.step{font-size:12px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase;color:var(--teal)}.meta{letter-spacing:1px}.meta b{color:var(--ink)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--rust)}button,.upload,select,input,textarea{font:inherit}button,.upload{cursor:pointer;padding:11px 18px;background:white;color:var(--ink);border:1px solid #a9bdb4;border-radius:9px;font-size:15px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.35;text-align:center}button:hover,.upload:hover{background:var(--ice);border-color:var(--teal)}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.upload:focus-within{outline:3px solid #cc703e;outline-offset:3px}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover{background:var(--ink);color:#fff}.soft{background:var(--ice);color:var(--teal);border-color:transparent}.link{background:none;border:0;padding:5px 6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}.tabs{gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:white}.tabs button{border:0;padding:8px 13px;min-height:34px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--ink);color:white}.actions{gap:10px}.intro{padding:32px 0 19px}.intro h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13;margin:0}.intro h1{font-size:clamp(32px,4vw,52px);letter-spacing:-1.6px;margin:9px 0 11px}.intro p{max-width:850px;font-size:18px;color:var(--muted);margin:0}h2{font-size:28px;letter-spacing:-.5px}h3{font-size:23px} p{margin:.5em 0}.card{border:1px solid var(--line);background:white;border-radius:15px;padding:24px;margin-bottom:18px}.formrow{display:grid;grid-template-columns:1fr 1.24fr 1fr 1fr auto;gap:14px;align-items:end}.field{font-size:14px;font-weight:650;color:var(--ink);display:block}.field small{font-size:13px;font-weight:400;color:var(--muted)}
+input[type=number],input[type=text],textarea{margin-top:6px;font-size:17px;background:#f9fbf9;color:var(--ink);width:100%;min-width:0;display:block;outline-offset:2px;border:1px solid #b6c9bf;border-radius:8px;padding:9px 12px;min-height:44px;font-variant-numeric:tabular-nums}
+input[readonly]{color:var(--muted);background:var(--ice)}input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;vertical-align:middle;margin:0 7px 0 0}textarea{min-height:132px;font:15px/1.4 Consolas,monospace;resize:vertical}.sub{font-size:15px;color:var(--muted);margin:10px 0}.micro{font-size:13px;color:var(--muted)}.error{padding:13px 16px;border-left:4px solid var(--rust);background:#fff2e9;margin:13px 0;font-weight:600;color:#8d3218}.notice{padding:17px 20px;background:var(--ice);border-radius:11px;margin:15px 0 19px;color:var(--ink)}.notice strong{color:var(--teal)}.warn{border-left:4px solid #bc4b23;background:#fff2e9}.warn strong{color:#983217}
+.inset{padding:16px 0 0;border-top:1px solid var(--line);margin-top:18px}.figure{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;margin:0}.figure svg{display:block;width:100%;height:auto}.mobilepic{display:none}.steps{font-size:14px;color:var(--muted);gap:9px;margin:0 0 19px}.stepno{border:1px solid #bfcfc7;display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;font-size:13px;font-weight:bold}
+.current{color:var(--ink);font-weight:700}.current .stepno{color:#fff;background:var(--ink);border-color:var(--ink)}.divide{background:var(--line);width:29px;height:1px;display:inline-block}.upload{position:relative}.upload input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.finger{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;padding:12px 14px;background:#f2f6f3;border-radius:7px;border:1px solid var(--line);user-select:all}.columns{display:grid;grid-template-columns:1fr 1fr;gap:25px}.columns>div{min-width:0}.columns p,li{color:var(--muted)}.anchor{scroll-margin-top:10px}
+details{border-top:1px solid var(--line);padding:17px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650;font-size:18px}details p,details li{font-size:16px;max-width:900px}ol,ul{padding-left:23px}li{padding-left:2px;margin:7px 0}code{font-family:Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}.reading{padding:20px 0 28px}.reading h2{margin-bottom:20px}footer{padding:0 0 36px;font-size:14px;color:var(--muted)}[hidden]{display:none!important}.permalink{overflow-wrap:anywhere}.flag{display:inline-flex;background:var(--lime);color:var(--ink);border-radius:5px;padding:4px 9px;font-weight:700;font-size:12px;letter-spacing:.6px}.actionbar{margin:17px 0}.tight{margin:0}.status{margin-top:16px}.lead{font-size:18px}.key{color:var(--teal);font-weight:700}
+@media(max-width:900px){.page{width:calc(100% - 36px)}.formrow{grid-template-columns:1fr 1fr}.intro{padding-top:24px}.intro p{font-size:16px}.formrow button{grid-column:1/-1}.columns{grid-template-columns:1fr;gap:18px}.meta{display:none}.card{padding:18px}}
+@media(max-width:660px){.page{width:calc(100% - 26px)}.brand{font-size:20px}.brand svg{width:34px}header{padding:15px 0;gap:10px}.intro h1{letter-spacing:-1px}.widepic{display:none}.mobilepic{display:block}.actions{gap:8px}.actions button,.actions .upload{flex:1 1 150px}.formrow{gap:9px}.field{font-size:13px}.steps{font-size:12px;gap:5px}.divide{width:12px}.stepno{width:20px;height:20px}.tabs button{font-size:13px;padding:7px 9px}.row{gap:9px}.card{padding:14px}.notice{font-size:16px;padding:13px}.mobilepic svg:first-child{max-height:310px;background:var(--ink)}.mobilepic svg:last-child{min-height:220px}.heroRight{display:none}}
+@media print{button,.upload,.tabs,header .actions,.formrow,.steps{display:none!important}.widepic{display:block}.mobilepic{display:none}.page{width:100%}.figure,.card{break-inside:avoid}body{font-size:12pt}}
+.caseLab{margin-top:24px;padding:clamp(16px,3vw,30px);border-top:5px solid var(--teal)}
+.caseLab h2{margin:8px 0 12px}.caseLab .columns{align-items:stretch;margin-top:16px;gap:18px}
+.caseLab fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:0;margin:0}
+.caseLab legend{font-size:14px;font-weight:700;padding:0 5px;color:var(--teal)}
+.caseLab label{display:flex;align-items:flex-start;cursor:pointer;gap:7px;font-size:16px;line-height:1.42;padding:8px 0}
+.caseLab input[type=checkbox]{flex-shrink:0;margin:3px 4px 0 0}
+.caseLab .notice{margin:0;display:flex;flex-direction:column;justify-content:center}
+.caseLab .notice strong{font:normal 25px/1.2 Georgia,serif}
+.caseLab .notice p{font-size:16px;color:var(--ink);margin-bottom:0}
+.caseLab .actions{margin-top:14px}
+@media(max-width:760px){.caseLab .columns{grid-template-columns:1fr}.caseLab .actions button{flex:1 1 180px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+ <div class="brand"><svg viewBox="0 0 42 34" aria-hidden="true"><circle cx="15" cy="17" r="12" stroke="#086b57" stroke-width="3" fill="none"/><circle cx="26" cy="17" r="12" fill="#d6f58c" stroke="#102f2c" stroke-width="3"/><circle cx="23" cy="17" r="4" fill="#102f2c"/></svg>Second Look</div>
+ <div class="meta"><b>GRANTMAKING 50×</b> &nbsp; / &nbsp; TRACK B · EVALUATE</div>
+ <div class="actions"><a href="#method" style="font-size:14px;font-weight:650">How it works</a><span class="flag" id="modeTag">SIMULATION</span></div>
+</header>
+<main>
+ <div class="intro">
+ <div class="row"><div class="eyebrow">Screening audit &nbsp; / &nbsp; AI safety grants</div><div id="tabs" class="tabs" role="group" aria-label="Exercise"><button id="demo" aria-pressed="true">Worked example</button><button id="pilot" aria-pressed="false">Use opaque IDs</button></div></div>
+ <h1 id="title">What did the first round miss?</h1>
+ <p id="deck">A small AI safety fund has 500 proposed declines. Before sending decisions, how many should a second panel read to catch a pattern of missed proposals?</p>
+ </div>
+ <div id="steps" class="steps"></div>
+ <noscript>This offline calculator requires JavaScript. Use the included worked example and verifier if scripts are disabled.</noscript>
+ <div id="error" class="error" role="alert" hidden></div>
+ <div id="pre"></div>
+ <div id="mainChart" aria-live="polite"></div>
+ <div id="post"></div>
+ <section class="card caseLab" id="caseLab" aria-labelledby="caseTitle" hidden>
+   <div class="eyebrow">Try the referral rule &nbsp; / &nbsp; EVAL-V2</div>
+   <h2 id="caseTitle">Is a translation worth another review?</h2>
+   <p>A lab can repeat a safety test in a new language. In 100 fixed conversations, every speaker explicitly asks for a person. The lab will count missed handoffs. Compare two versions of the proposal.</p>
+   <div class="columns">
+     <fieldset><legend>What did the lab commit to in advance?</legend>
+       <label><input type="checkbox" id="namesDecision" checked><span><b>Name the launch decision.</b> Keep human review if the test fails. If it passes, consider a limited pilot of automatic replies in this language.</span></label>
+       <label><input type="checkbox" id="setsRule"><span><b>Set a test rule.</b> Three or more missed handoffs out of 100 count as a failure. Zero to two pass this test.</span></label>
+     </fieldset>
+     <div class="notice warn" id="caseResponse" role="status" aria-live="polite" aria-atomic="true"><strong id="caseHeading"></strong><p id="caseExplanation"></p></div>
+   </div>
+   <div class="actions"><button type="button" id="caseReady" class="soft">Compare complete version</button><button type="button" id="caseReset" class="link">Restore original draft</button><a href="#post">Back to the draw ↑</a></div>
+   <p class="micro">Illustrative criteria for this replication study only. A missing detail prompts a question. A complete case goes to people for discussion. This exercise cannot change the sample or any verdict. The threshold is fictional.</p>
+ </section>
+ <div class="reading" id="method">
+ <h2>How to run a pilot</h2>
+ <details open><summary>01 &nbsp; Define a missed opportunity</summary>
+ <p>Take one round of proposed first-stage declines, after basic eligibility checks and before notifications. Agree on a versioned second-read rubric. Include credible unconventional methods. A referral only opens a discussion.</p>
+ <p><strong>Cross-language replications · EVAL-V2.</strong> Given a specific safety question and a feasible test, ask which launch decision could change and which rule was written down before testing. Both are required for a referral under this example. Ask for clarification if either is missing. If the reviewer cannot resolve the case, the batch stays open. The chair checks for other replications screened out for the same reason.</p>
+ </details>
+ <details><summary>02 &nbsp; Lock the pool and draw once</summary>
+ <ol><li>Resolve appeals, eligibility exceptions and conflicts separately. Keep urgent or high-consequence proposals on a mandatory human route. Freeze the remaining pool. Assign each file a fresh, random opaque ID, such as <code>R-061FA</code>. Keep the lookup table in the fund’s existing system.</li>
+ <li>Choose the smallest concerning count K <em>before</em> reading any outcomes. Agree on a source of independent randomness in advance. Give a witness the plan fingerprint and protocol before the seed is known. A witness can generate a fresh seed in another copy of this file after the commitment is recorded.</li>
+ <li>Draw once. Archive the draw JSON, which contains the complete ID list. Give the reviewers the blank CSV and access to the matching files through your normal secure system. Hide original scores, names where feasible, and reviewer identities. Mix in ordinary calibration files outside the sheet to reduce expectation bias.</li>
+ <li>Have a second panel independently review sampled files. Resolve conflicts by reassignment, disagreements by adjudication. Enter one final <code>REFER</code> or <code>CLEAR</code> per sampled file. If any are unresolved, leave the batch open. Never replace a hard case by drawing again.</li></ol>
+ <p>Use the included Python verifier to compare a saved draw against the independently archived fingerprint and seed. A hash does not establish that the starting list was complete or that no one tried several seeds.</p>
+ </details>
+ <details><summary>03 &nbsp; Decide what to do with a finding</summary>
+ <p>Return every referral to the panel. Examine analogous cases and freeze further decisions if there is a common failure. Log the cause and remediation. Even a zero-finding report only bounds the total under a consistent rubric. Keep appeals open. This tool cannot authorize an award or denial.</p>
+ <p><strong>Run a shadow trial first.</strong> For a small retrospective cohort, freeze the plan, then obtain full independent labels on every file. Compare the proposed sample with the fund’s usual spot check at matched cost. Track adjudicated referrals, minutes, disagreements and uncovered themes. If the panel cannot reproduce the rubric or a severe omission appears, stop the rollout and revise the process. Retrospective outcomes must not change the original decisions automatically.</p>
+ </details>
+ <details><summary>04 &nbsp; Check the calculation and its limits</summary>
+ <p>Let N be the complete pool, K the alert count and n the fixed number sampled. At K qualifying cases, the probability of finding one or more is <code>1 − C(N−K,n) / C(N,n)</code>. The planner takes the smallest n reaching 95%. At larger counts detection is at least as likely.</p>
+ <p>For x observed referrals, the one-sided 95% upper bound U is the largest integer M with <code>Pr(X ≤ x | N, M, n) &gt; 0.05</code>, for a hypergeometric draw. The remaining count has upper bound U − x. This is a repeated-sampling coverage guarantee for fixed labels. It does not give the probability the pool is good.</p>
+ <p>Assumptions include a complete frozen frame, a single uniform draw without replacement, and reliable, consistent adjudication. Disagreement, bias shared by both panels, or an omitted group can defeat this audit. The overall bound gives no subgroup guarantee. Picking a new threshold after seeing results, stopping early or redrawing invalidates the stated procedure. At N = 500 and K = 1, the tool needs 475 reads. Protect exceptional cases through human escalation.</p>
+ <p><strong>What if the panel misses cases too?</strong> In the 500-file example with 10 true misses, the draw includes at least one with probability 95.1%. If the panel recognizes each sampled miss independently with 80% probability, the chance of a true flag drops to 90.3% at 129 reads. That scenario needs 161 reads to reach 95%. The 80% figure is hypothetical. A shared blind spot can survive even a full reread. The report’s bounds apply to fixed panel labels only. Run <code>sensitivity.py</code> in the offline kit to check the scenario.</p>
+ <p>For reproducibility, the browser binds a sorted ID list, rubric tag and design to a SHA-256 fingerprint. A fresh external 256-bit seed and counter produce pseudorandom words for a partial Fisher–Yates shuffle with rejection sampling. Coverage assumes ideal uniform random sampling. The software does not check a witness’s independence.</p>
+ </details>
+ <details><summary>05 &nbsp; Why audit declines? Evidence and scope</summary>
+ <p>In a <a href="https://forum.effectivealtruism.org/posts/9vazTE4nTCEivYSC6/reflections-on-my-time-on-the-long-term-future-fund" target="_blank" rel="noreferrer">discussion by former LTFF fund managers</a>, a former manager describes how scarce time and reliance on familiar networks can disadvantage credible outsiders. <a href="https://doi.org/10.1073/pnas.1714379115" target="_blank" rel="noreferrer">Pier et al. (2018)</a> found low agreement among reviewers evaluating the same NIH applications. These observations motivate a check. Neither measures a miss rate for AI safety grants.</p>
+ <p><a href="https://doi.org/10.1093/reseval/rvaf006" target="_blank" rel="noreferrer">A Leeds funding experiment</a> used partial randomization for allocation. Here randomization selects files for another reading. All funding judgments stay with people.</p>
+ <p><strong>Prototype scope.</strong> The example, workload and outcomes are simulated. No fund has validated these results. All calculations run locally. The page makes no background requests and stores no browser history of your inputs. Exported IDs and decisions can still be sensitive. Keep them private. External citations open only on request.</p>
+ <p>The entrant chose the two-part rule for cross-language replications. OpenAI Codex contributed substantially to concept development, research, statistical design, the illustrative cutoff, programming, testing, writing and the walkthrough. The prototype does not ask an AI model to read proposals.</p>
+ </details>
+ </div>
+</main>
+<footer>Second Look &nbsp; · &nbsp; Independent review aid &nbsp; · &nbsp; Offline prototype v2 &nbsp; · &nbsp; December 2026</footer>
+</div>
+<script>
+/* Second Look: fixed-population, one-shot simple-random-sample audit math.
+ * No outcome model, prior, or independence approximation is used.
+ * alpha is interpreted as its JavaScript decimal string (0.05 means 1/20).
+ * Exact equality to alpha excludes the proposed population count.
+ * Confidence coverage assumes a fixed sample size chosen before seeing labels,
+ * sampling uniformly without replacement, and correct binary review labels.
+ */
+(function () {
+  'use strict';
+
+  const MAX_N = 20000;
+
+  function integer(value, low, high, name) {
+    if (!Number.isInteger(value) || value < low || value > high) {
+      throw new RangeError(name + ' must be an integer in [' + low + ', ' + high + ']');
+    }
+  }
+
+  function population(N) { integer(N, 1, MAX_N, 'N'); }
+  function confidence(alpha) {
+    if (!Number.isFinite(alpha) || alpha < 0.01 || alpha > 0.20) {
+      throw new RangeError('alpha must be a finite number in [0.01, 0.20]');
+    }
+  }
+  function sample(N, n) { integer(n, 0, N, 'n'); }
+
+  // Summing log1p terms avoids subtracting nearly equal large log-factorials.
+  // C(N-K,n)/C(N,n) = C(N-n,K)/C(N,K); choose the shorter product.
+  function logZero(N, K, n) {
+    if (K === 0 || n === 0) return 0;
+    if (n > N - K) return -Infinity;
+    const count = Math.min(K, n);
+    const removed = Math.max(K, n);
+    let sum = 0;
+    let correction = 0;
+    for (let i = 0; i < count; i++) {
+      const term = Math.log1p(-removed / (N - i)) - correction;
+      const next = sum + term;
+      correction = (next - sum) - term;
+      sum = next;
+    }
+    return sum;
+  }
+
+  function add(accumulator, value) {
+    const term = value - accumulator.error;
+    const next = accumulator.value + term;
+    accumulator.error = (next - accumulator.value) - term;
+    accumulator.value = next;
+  }
+
+  function probability(N, K, n, x) {
+    const low = Math.max(0, n + K - N);
+    const high = Math.min(n, K);
+    if (x < low) return 0;
+    if (x >= high) return 1;
+    if (x === 0) return Math.exp(logZero(N, K, n));
+
+    // Set a modal weight to 1, recurse outward, then normalize. This avoids
+    // factorial overflow and underflow at the starting point even at N=20000.
+    const mode = Math.max(low, Math.min(high, Math.floor((n + 1) * (K + 1) / (N + 2))));
+    const total = { value: 1, error: 0 };
+    const lower = { value: mode <= x ? 1 : 0, error: 0 };
+    let weight = 1;
+    for (let i = mode; i > low; i--) {
+      weight *= i * (N - K - n + i) / ((K - i + 1) * (n - i + 1));
+      if (weight === 0) break;
+      add(total, weight);
+      if (i - 1 <= x) add(lower, weight);
+    }
+    weight = 1;
+    for (let i = mode; i < high; i++) {
+      weight *= (K - i) * (n - i) / ((i + 1) * (N - K - n + i + 1));
+      if (weight === 0) break;
+      add(total, weight);
+      if (i + 1 <= x) add(lower, weight);
+    }
+    return Math.max(0, Math.min(1, lower.value / total.value));
+  }
+
+  function choose(N, k) {
+    k = Math.min(k, N - k);
+    let value = 1n;
+    for (let i = 1; i <= k; i++) {
+      value = value * BigInt(N - k + i) / BigInt(i);
+    }
+    return value;
+  }
+
+  function decimalFraction(value) {
+    const parts = value.toString().toLowerCase().split('e');
+    const mantissa = parts[0].split('.');
+    const decimals = (mantissa[1] || '').length;
+    const exponent = Number(parts[1] || 0) - decimals;
+    let numerator = BigInt(mantissa.join(''));
+    let denominator = 1n;
+    if (exponent >= 0) numerator *= 10n ** BigInt(exponent);
+    else denominator = 10n ** BigInt(-exponent);
+    return [numerator, denominator];
+  }
+
+  // This fallback is used only within 1e-12 of the decision threshold. It
+  // prevents rounding from reversing the explicitly specified equality rule.
+  function exactCompare(N, K, n, x, alpha) {
+    let isLower = true;
+    if (n > N / 2) {
+      x = K - x;
+      n = N - n;
+      isLower = !isLower;
+    }
+    if (K > N / 2) {
+      x = n - x;
+      K = N - K;
+      isLower = !isLower;
+    }
+    if (K < n) { const oldK = K; K = n; n = oldK; }
+
+    // Both margins now <= N/2, so the support is [0,n]. An upper event
+    // Y >= x is represented as 1 - P(Y <= x-1).
+    const threshold = isLower ? x : x - 1;
+    const denominator = choose(N, n);
+    let numerator = 0n;
+    if (threshold >= n) numerator = denominator;
+    else if (threshold >= 0) {
+      let term = choose(N - K, n);
+      numerator = term;
+      for (let i = 0; i < threshold; i++) {
+        term = term * BigInt(K - i) * BigInt(n - i)
+          / (BigInt(i + 1) * BigInt(N - K - n + i + 1));
+        numerator += term;
+      }
+    }
+    if (!isLower) numerator = denominator - numerator;
+    const [alphaNumerator, alphaDenominator] = decimalFraction(alpha);
+    const left = numerator * alphaDenominator;
+    const right = denominator * alphaNumerator;
+    return left < right ? -1 : left > right ? 1 : 0;
+  }
+
+  function compare(N, K, n, x, alpha) {
+    const p = probability(N, K, n, x);
+    if (Math.abs(p - alpha) <= 1e-12) return exactCompare(N, K, n, x, alpha);
+    return p < alpha ? -1 : 1;
+  }
+
+  /** P(X <= x), X ~ Hypergeometric(N, K, n). K may be zero. */
+  function cdf(N, K, n, x) {
+    population(N);
+    integer(K, 0, N, 'K');
+    sample(N, n);
+    integer(x, 0, n, 'x');
+    return probability(N, K, n, x);
+  }
+
+  /** Probability of observing at least one target label. K may be zero. */
+  function detect(N, K, n) {
+    population(N);
+    integer(K, 0, N, 'K');
+    sample(N, n);
+    if (K === 0 || n === 0) return 0;
+    return -Math.expm1(logZero(N, K, n));
+  }
+
+  /** Smallest n for which zero findings exclude every population count >= K. */
+  function plan(N, K, alpha = 0.05) {
+    population(N);
+    integer(K, 1, N, 'K');
+    confidence(alpha);
+    let low = 0;
+    let high = N;
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      if (compare(N, K, mid, 0, alpha) <= 0) high = mid;
+      else low = mid + 1;
+    }
+    return low;
+  }
+
+  /** Largest count not excluded by an exact, one-sided (1-alpha) inversion.
+   * Returns U with repeated-sampling coverage P_K(U >= K) >= 1-alpha.
+   * This is an integer population-total bound, not a posterior probability.
+   */
+  function upper(N, n, x, alpha = 0.05) {
+    population(N);
+    sample(N, n);
+    integer(x, 0, n, 'x');
+    confidence(alpha);
+    let low = x;
+    let high = N;
+    while (low < high) {
+      const mid = Math.ceil((low + high) / 2);
+      if (compare(N, mid, n, x, alpha) > 0) low = mid;
+      else high = mid - 1;
+    }
+    return low;
+  }
+
+  const Audit = Object.freeze({ cdf, detect, plan, upper });
+  globalThis.Audit = Audit;
+  if (typeof module !== 'undefined' && module.exports) module.exports = Audit;
+}());
+
+/* Browser and Node. Identifiers only. See verify.py for an independent replay. */
+(() => {
+  'use strict';
+  const A = globalThis.Audit, fmt = 'second-look/v1';
+  const hex = a => Array.from(a, n => n.toString(16).padStart(2, '0')).join('');
+  const bytes = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  const digest = async s => hex(await bytes(s));
+  const checksum = s => /^(?:[a-f0-9]{64})$/.test(s);
+  const requireIt = (ok,msg) => { if(!ok) throw new Error(msg); };
+  const demoIds = N => Array.from({length:N},(_,i)=>'R-'+String(i+1).padStart(5,'0'));
+  function parseIds(text) {
+    requireIt(typeof text==='string' && text.length<1500000,'Use a file under 1.5 MB.');
+    const a=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(x=>x.trim());
+    if(a[0]==='case_id') a.shift();
+    requireIt(a.length>0 && a.length<=20000,'Use 1 to 20,000 IDs.');
+    requireIt(a.every(x=>/^[A-Z][A-Z0-9_-]{1,35}$/.test(x)),'Use one opaque ID per line, beginning with A–Z. Only uppercase letters, digits, hyphen and underscore are allowed. Remove empty lines.');
+    requireIt(new Set(a).size===a.length,'Duplicate ID. Check the original list before drawing.');
+    return a.sort();
+  }
+  function spec({ids,k,tag,mode}) {
+    requireIt(['demo','pilot'].includes(mode),'Unknown exercise type.');
+    requireIt(/^[A-Z][A-Z0-9_-]{1,35}$/.test(tag),'Give the signed review protocol a short uppercase ID, such as ACCESS-V1.');
+    const all=parseIds(ids.join('\n')), N=all.length;
+    requireIt(Number.isInteger(k)&&k>=1&&k<=N,'The alert threshold must be between 1 and the batch size.');
+    const n=A.plan(N,k);
+    return {format:fmt,mode,tag,N,k,n,confidence:95,ids:all};
+  }
+  async function freeze(options) {
+    const plan=spec(options);
+    const commit=await digest(JSON.stringify(plan));
+    return {plan,commit};
+  }
+  // Random 32-bit words, taken in order, with rejection of the biased remainder.
+  async function draw(frozen,seed) {
+    requireIt(checksum(seed),'Use exactly 64 lowercase hexadecimal digits from the agreed source.');
+    const {plan,commit}=frozen;
+    const pool=plan.ids.slice(), sample=[];
+    let words=[],block=0;
+    for(let i=0;i<plan.n;i++) {
+      const width=plan.N-i, cut=2**32-(2**32 % width);
+      let r;
+      do {
+        if(!words.length) {
+          const b=await bytes([fmt,commit,seed,block++].join('|'));
+          const view=new DataView(b.buffer);
+          words=Array.from({length:8},(_,j)=>view.getUint32(j*4,false));
+        }
+        r=words.shift();
+      } while(r>=cut);
+      const j=i+(r%width);
+      [pool[i],pool[j]]=[pool[j],pool[i]];
+      sample.push(pool[i]);
+    }
+    return {plan,commit,seed,sample};
+  }
+  async function replay(data) {
+    requireIt(data?.plan?.format===fmt && Array.isArray(data.plan.ids) && data.plan.ids.length<=20000,'Select a Second Look draw file.');
+    const f=await freeze(data.plan);
+    requireIt(f.commit===data.commit && JSON.stringify(f.plan)===JSON.stringify(data.plan),'The plan does not match its fingerprint.');
+    const log=await draw(f,data.seed);
+    requireIt(JSON.stringify(log.sample)===JSON.stringify(data.sample),'The sample does not match this draw.');
+    return log;
+  }
+  function csv(log,flags) {
+    const rows=['case_id,verdict'];
+    for(const id of log.sample) rows.push(id+','+(flags===undefined?'':flags.has(id)?'REFER':'CLEAR'));
+    return rows.join('\r\n')+'\r\n';
+  }
+  function evaluate(log,text) {
+    requireIt(typeof text==='string'&&text.length<1500000,'Use a results CSV under 1.5 MB.');
+    const rows=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+    requireIt(rows.shift().trim()==='case_id,verdict','Keep the first line as case_id,verdict.');
+    const pending=new Set(log.sample), found=[];
+    for(const line of rows) {
+      const parts=line.split(',').map(s=>s.trim());
+      requireIt(parts.length===2 && pending.has(parts[0]),'A row has an extra field, duplicate ID or ID outside the locked sample.');
+      const [id,v]=parts;
+      requireIt(v==='CLEAR'||v==='REFER','Every row needs an adjudicated CLEAR or REFER. Leave unresolved cases open outside the tool.');
+      if(v==='REFER') found.push(id);
+      pending.delete(id);
+    }
+    requireIt(pending.size===0,'The file is incomplete. Finish the entire fixed sample before calculating.');
+    const {N,n,k}=log.plan, x=found.length, upper=A.upper(N,n,x);
+    return {commit:log.commit,x,upper,remaining:upper-x,referIds:found.sort(),signal:x>0?'PANEL_REVIEW':'REPORT_BOUND',thresholdExcluded:upper<k};
+  }
+  globalThis.Draw=Object.freeze({parseIds,demoIds,freeze,draw,csv,evaluate,replay,checksum,
+    demoSeed:'dc523533d49a88a45ea7cb406c64d0a27122fd719cba6df0450e993163e0ea9b',
+    randomSeed:()=>hex(crypto.getRandomValues(new Uint8Array(32)))});
+})();
+
+/* The browser and the walkthrough use the same computed readouts. */
+(() => {
+  'use strict';
+  const navy='#102f2c', moss='#086b57', muted='#4e6661', line='#d6e1da', cor='#b84325', lime='#d6f58c', frost='#eaf2ec';
+  const sans='Segoe UI,Arial,sans-serif', book='Georgia,serif';
+  const f=x=>x.toLocaleString('en-US');
+  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function text(x,y,s,size=18,color=navy,weight=400,anchor='start',face=sans,extra=''){
+    return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-family="'+face+'" font-weight="'+weight+'" text-anchor="'+anchor+'" '+extra+'>'+esc(s)+'</text>';
+  }
+  const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+  const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+  const path=(d,c,w=1,opt='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+opt+'/>';
+  const tag=(x,y,s,c=muted)=>text(x,y,s,14,c,700,'start',sans,'letter-spacing="1.8"');
+  const pct=p=>p>=.9995&&p<1?'>99.9%':(p*100).toFixed(1)+'%';
+  const fitId=id=>id.length<18?id:id.slice(0,7)+'…'+id.slice(-6);
+  function card({kind='plan',N,k,probe,log,result,minutes=8,progress=1}) {
+    const A=globalThis.Audit, n=A.plan(N,k), p=A.detect(N,k,n), isPilot=log?.plan?.mode==='pilot';
+    const shown=kind==='probe'?Math.max(1,Math.min(probe||25,N)):n;
+    const hrs=(shown*minutes/60).toFixed(1);
+    const accent=kind==='result'&&result.x?'#ffbf9f':lime;
+    let left='',right='',title='',alt='';
+    const hero=(label,value,a,b,footer,small)=>{
+      left=rect(0,0,432,460,navy)+tag(34,49,label,'#b8d6c9')+
+        text(32,167,value,String(value).length>5?87:101,accent,400,'start',book)+
+        text(35,218,a,26,'#fff',600)+text(35,252,b,22,'#d2e5dc')+
+        path('M35 306H397','#45645a')+text(35,363,footer,23,'#fff',600)+text(35,399,small,17,'#cae0d7');
+    };
+    if(kind==='plan'||kind==='probe'){
+      const prev=Math.min(probe||25,N), current=A.detect(N,k,shown);
+      hero(kind==='probe'?'YOUR SPOT CHECK':'FIXED SAMPLE',f(shown),'second reads','out of '+f(N)+' declines',hrs+' reviewer hours',minutes+' min per case · planning estimate');
+      title='Chance of finding at least one';
+      alt='If '+f(k)+' of '+f(N)+' cases merit a second look, '+shown+' reads find at least one in '+pct(current)+' of random draws.';
+      const max=Math.min(N,Math.max(3,Math.ceil(Math.max(prev,n)*1.27))),x=v=>507+555*v/max,y=v=>358-216*v;
+      const ps=Array.from({length:Math.min(200,max)+1},(_,i)=>Math.round(i*max/Math.min(200,max)));
+      const coords=ps.map(v=>x(v).toFixed(1)+','+y(A.detect(N,k,v)).toFixed(1)).join(' L');
+      right+=text(469,86,'Suppose '+f(k)+' of '+f(N)+' would merit a full review.',19,muted);
+      for(const v of [0,.5,.95])right+=path('M507 '+y(v)+'H1062',v===.95?moss:line,1.4,'stroke-dasharray="5 5"')+text(497,y(v)+5,Math.round(v*100)+'%',14,muted,500,'end');
+      right+='<path d="M'+coords+' L1062,358 L507,358 Z" fill="#d5eee0" opacity=".68"/>'+path('M'+coords,moss,3.7,'stroke-linejoin="round"');
+      for(const ix of new Set([0,Math.floor(max/2),max]))right+=text(x(ix),383,f(ix),15,muted,400,'middle');
+      const dot1=(v,focus)=>{
+        let co=focus?moss:cor, h=A.detect(N,k,v), cx=x(v),cy=y(h);
+        const px=Math.min(1002,Math.max(584,cx)),py=cy<195?cy-17:cy-14;
+        return path('M'+cx+' '+cy+'V358',co,1.4,'stroke-dasharray="3 5"')+dot(cx,cy,9,'white')+dot(cx,cy,6,co)+
+          rect(px-59,py-26,118,32,co,6)+text(px,py-4,f(v)+'  /  '+pct(h),15,'white',700,'middle');
+      };
+      if(kind==='plan'&&Math.abs(x(prev)-x(n))>131)right+=dot1(prev,false);
+      right+=dot1(shown,kind==='plan')+text(784,421,'Number of declines sampled',17,muted,600,'middle');
+    } else if(kind==='draw'){
+      hero('LOCKED DRAW',f(n),'unique case IDs','from '+f(N)+' frozen records','One complete pass','Keep original scores out of review.');
+      title='Blind review sheet';
+      right+=text(469,86,'The coordinator keeps the ID map and prior scores.',19,muted);
+      right+=rect(469,116,607,44,frost,6)+tag(485,144,'CASE ID')+tag(836,144,'VERDICT');
+      log.sample.slice(0,5).forEach((id,i)=>{
+        const Y=192+i*41;
+        right+=text(485,Y,fitId(id),19,navy,600)+text(837,Y,'Awaiting review',17,muted)+path('M469 '+(Y+11)+'H1076',line);
+      });
+      right+=text(469,413,'Plan fingerprint   '+log.commit.slice(0,20)+'…',17,muted);
+      alt='The draw contains '+n+' unique IDs. The review CSV has no original scores.';
+    } else if(kind==='result'){
+      const {x,upper,remaining}=result;
+      hero('FULL SAMPLE REVIEWED',f(x),x===1?'case referred':'cases referred','from '+f(n)+' second reads',x?'Reopen flagged cases':'Report the bound',x?'Panel reviews the shared cause.':'Retain an appeal route for everyone.');
+      title='What could still be missed?';
+      right+=text(469,86,'One-sided 95% upper bounds · '+f(N)+' original declines',19,muted);
+      const barMax=Math.max(2,k,upper)*1.1;
+      const b=(top,val,label,col)=>text(470,top,label,20,navy,600)+text(1065,top,f(val),25,col,700,'end')+
+         rect(470,top+16,596,13,frost,6)+rect(470,top+16,596*val/barMax,13,col,6);
+      right+=b(143,k,'Predeclared alert threshold',muted)+b(221,upper,'Total cases meeting the rubric',x?cor:moss)+
+        b(299,remaining,'Still outside the sample',x?cor:moss);
+      right+=rect(467,360,610,62,x?'#ffede4':'#e0f0e8',8)+text(484,398,x?'Escalate to the panel before closing the batch.':'Zero referrals still leaves uncertainty.',19,x?cor:moss,600);
+      alt=x+' referrals. Overall 95% upper bound '+upper+', including '+x+' flags. Outside sample upper bound '+remaining+'.';
+    } else {
+      const count=A.plan(5000,100);
+      hero('BATCH SIZE × 50',f(count),'reads at 5,000','for a 2% alert threshold','Pilot in shadow mode','Check reviewer agreement first.');
+      title='Keep the rate fixed at 2%';
+      right+=text(469,86,'Sample needed for at least 95% detection',19,muted);
+      for(const [i,size] of [100,500,1000,5000].entries()){
+        const t=153+i*62,v=A.plan(size,size/50);
+        right+=text(468,t,f(size)+' cases',18,navy,600)+rect(620,t-16,360,18,frost,5)+rect(620,t-16,360*v/150,18,moss,5)+text(1050,t,f(v),20,navy,700,'end');
+      }
+      right+=text(469,406,'Catching a single rare miss needs far more reads.',18,cor,600);
+      alt='At a fixed two percent threshold, sample sizes grow from 78 for 100 cases to '+count+' for 5,000.';
+    }
+    right=rect(432,0,688,460,'#ffffff')+text(469,52,title,29,navy,400,'start',book)+right;
+    return {left,right,alt,whole:left+right};
+  }
+  const wrap=(card,which='whole')=>{
+    const region={whole:'0 0 1120 460',left:'0 0 432 460',right:'432 0 688 460'}[which];
+    return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(card.alt)+'" viewBox="'+region+'">'+card[which]+'</svg>';
+  };
+  globalThis.Fig=Object.freeze({card,wrap,text,path,rect,tag,esc,f,pct,navy,moss,lime,muted,line,book,sans,dot});
+})();
+
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), A=Audit, D=Draw, F=Fig, f=F.f;
+let mode='demo', stage=0, frozen=null, log=null, result=null, minutes=8, active=false, round=null;
+const demo=()=>mode==='demo';
+const btn=(id,label,klass='')=>'<button type="button" id="'+id+'" class="'+klass+'">'+label+'</button>';
+const upl=(id,label,ext)=>'<label class="upload">'+label+'<input type="file" aria-label="'+label+'" accept="'+ext+'" id="'+id+'"></label>';
+const fig=o=>{const c=F.card(o);$('mainChart').innerHTML='<div class="figure"><div class="widepic">'+F.wrap(c)+'</div><div class="mobilepic" aria-hidden="true">'+F.wrap(c,'left')+F.wrap(c,'right')+'</div></div>';};
+const err=(msg)=>{const e=$('error');e.textContent=msg||'';e.hidden=!msg;if(msg)e.scrollIntoView({block:'nearest'})};
+const focusPanel=()=>{if(typeof window.scrollTo==='function')window.scrollTo(0,0)};
+function save(name,content,mime='application/json') {
+ const file=new Blob([typeof content==='string'?content:JSON.stringify(content,null,2)+'\n'],{type:mime});
+ const a=document.createElement('a');const u=URL.createObjectURL(file);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+}
+async function fileText(el,limit=1500000){
+ const file=el.files?.[0];if(!file||file.size>limit)throw new Error('Choose a smaller file. Use opaque case IDs only.');
+ try{return await file.text()}finally{el.value=''}
+}
+function on(id,call,event='click'){
+ $(id).addEventListener(event,async e=>{
+   if(active)return;
+   err();active=true;const el=e.currentTarget;
+   try{await call(el)}catch(ex){err(ex instanceof SyntaxError?'Select a valid draw JSON file.':ex.message)}
+   finally{active=false}
+ });
+}
+function switchMode(next) {
+ if(stage&&!demo()&&!confirm('Leave this pilot? Unsaved work will be lost. Reopen the original draw to finish the same audit.'))return;
+ mode=next;stage=0;frozen=null;log=null;result=null;round=null;minutes=8;planForm();focusPanel();
+}
+function showCase(){
+ const a=$('namesDecision').checked,b=$('setsRule').checked;
+ $('caseResponse').classList.toggle('warn',!(a&&b));
+ $('caseHeading').textContent=a&&b?'Ready for panel discussion':'Ask for clarification';
+ $('caseExplanation').textContent=a&&b?
+  'Both conditions are met. Two missed handoffs would leave a pilot open for discussion. Three would keep human review in place. The panel still decides.':
+  a?'The launch choice is clear. How many missed handoffs would change it? Ask for that rule before any results are seen.':
+  b?'A cutoff is specified. Which launch decision would change if the test failed?':
+    'Ask which launch decision the study informs and how the team will judge the result before testing.';
+}
+function compareCase(complete){
+ $('namesDecision').checked=true;$('setsRule').checked=complete;showCase();
+}
+on('caseReady',()=>compareCase(true));on('caseReset',()=>compareCase(false));
+on('namesDecision',showCase,'change');on('setsRule',showCase,'change');
+function top(step,title,desc) {
+ stage=step;
+ $('caseLab').hidden=!demo()||step!==0;
+ if(!$('caseLab').hidden)compareCase(false);
+ $('title').textContent=title;$('deck').textContent=desc;
+ $('modeTag').textContent=demo()?'SIMULATION':'LOCAL PILOT';
+ $('tabs').hidden=step>0;
+ $('demo').setAttribute('aria-pressed',String(demo()));$('pilot').setAttribute('aria-pressed',String(!demo()));
+ $('steps').innerHTML=['Plan','Lock','Review','Report'].map((a,i)=>'<span '+(i===step?'class="current" aria-current="step"':'')+'><span class="stepno">'+(i+1)+'</span> '+a+'</span>').join('<i class="divide"></i>');
+ $('pre').innerHTML='';$('post').innerHTML='';$('mainChart').innerHTML='';err();
+}
+function number(id,label,val,min,max,ro=false){return '<label class="field">'+label+'<input type="number" autocomplete="off" id="'+id+'" value="'+val+'" min="'+min+'" max="'+max+'" step="1" '+(ro?'readonly':'')+'></label>'}
+function readInt(id,max) {
+ const v=$(id).valueAsNumber;if(!Number.isInteger(v)||v<1||v>max)throw new Error($(id).parentNode.firstChild.textContent+' must be an integer from 1 to '+f(max)+'.');return v;
+}
+function readPlan(){
+ const ids=demo()?D.demoIds(readInt('pool',20000)):D.parseIds($('ids').value);
+ const N=ids.length;
+ if(!demo())$('pool').value=N;
+ const k=readInt('cutoff',N), probe=readInt('probe',N), tag=demo()?'EVAL-V2':$('tag').value.trim();
+ minutes=readInt('time',480);
+ return {N,k,probe,ids,tag,mode,minutes};
+}
+function compute() {
+ const p=readPlan(), {N,k,probe,minutes:m}=p,n=A.plan(N,k);
+ const q=A.detect(N,k,probe),prob=A.detect(N,k,n);
+ fig({...p,kind:'plan'});
+ const classic='At '+f(k)+' qualifying '+(k===1?'case':'cases')+', sampling '+f(probe)+' gives <strong>'+F.pct(q)+'</strong> detection. The smallest sample reaching 95% is <strong>'+f(n)+'</strong> ('+F.pct(prob)+').';
+ $('compare').innerHTML=classic+' At '+m+' minutes each, rereading the full pool would take '+(N*m/60).toFixed(1)+' hours. Adjudication and follow-up are extra.';
+ $('commit').disabled=false;
+ $('commit').textContent=demo()?'Draw '+f(n)+' example IDs →':'Lock this plan →';
+ return p;
+}
+function planForm(){
+ top(0,'What did the first round miss?',demo()?'A small AI safety fund is ready to decline a batch of proposals. How many files should a second panel read to catch a pattern of missed opportunities?':'Audit an eligible pool before decisions go out. Use a single frozen list of opaque IDs. No names, scores, application text or contact details.');
+ $('pre').innerHTML='<div class="card">'+(!demo()?'<div class="columns"><div><label class="field">Case IDs · one per line<textarea id="ids" spellcheck="false" autocomplete="off" placeholder="R-061FA&#10;R-52CD7&#10;R-867CB"></textarea></label><div class="actions actionbar">'+upl('readIds','Load ID list','.csv,.txt')+btn('mockList','Fill 500 test IDs','link')+'</div></div><div><label class="field">Protocol version<input type="text" maxlength="36" autocomplete="off" spellcheck="false" id="tag" placeholder="EVAL-V1"></label><p class="sub">Use 2–36 characters. Start with a capital letter. Use uppercase letters, digits, underscores and hyphens. Archive the approved rubric separately.</p><div class="actions">'+upl('restore','Reopen a locked draw','.json')+btn('witness','Generate a witness seed','link')+'</div><div id="seedout"></div></div></div>':'')+
+ '<div class="formrow">'+number('pool','Proposed declines',demo()?500:'',1,20000,!demo())+number('cutoff','Alert count K',10,1,20000)+number('probe','Spot check size',25,1,20000)+number('time','Minutes per read',8,1,480)+btn('compute','Recalculate','soft')+'</div><p class="sub">K is the smallest number of overlooked cases that would concern you. Choose it before the draw. A second panel decides which cases merit full review.</p>'+
+ (demo()?'<div class="actions">'+btn('standard','500 declines','link')+btn('scale','50× from 100 cases','link')+btn('rare','One rare miss','link')+'</div>':'')+'</div>';
+ $('post').innerHTML='<div id="compare" class="notice" aria-live="polite">Load a list to plan the audit.</div><div class="row actionbar"><div class="micro">95% detection at K · One fixed sample · No automatic funding decisions</div>'+btn('commit','Lock this plan →','primary')+'</div>';
+ $('commit').disabled=true;
+ const dirty=()=>{$('commit').disabled=true;$('mainChart').innerHTML='';$('compare').textContent='Recalculate to lock the new design.';err()};
+ for(const el of $('pre').querySelectorAll('input[type=number],input[type=text],textarea')){
+   el.addEventListener('input',dirty);
+   el.addEventListener('keydown',e=>{if(e.key==='Enter' && el.tagName!=='TEXTAREA')$('compute').click()});
+ }
+ on('compute',()=>compute());
+ if(demo()) {
+   for(const [id,size,count] of [['standard',500,10],['scale',5000,100],['rare',500,1]])on(id,()=>{$('pool').value=size;$('cutoff').value=count;$('probe').value=25;compute()});
+   $('post').querySelector('.actionbar').insertAdjacentHTML('beforeend','<a class="micro" href="#caseLab">Try the referral rule ↓</a>');
+   compute();
+ } else {
+   on('mockList',()=>{$('ids').value=D.demoIds(500).join('\n');$('tag').value='TRAINING-V1';$('cutoff').value=10;$('probe').value=25;compute()});
+   on('readIds',async el=>{let ids=D.parseIds(await fileText(el));$('ids').value=ids.join('\n');dirty();$('pool').value=ids.length;$('cutoff').value=Math.min(10,ids.length);$('probe').value=Math.min(25,ids.length);compute()},'change');
+   on('restore',async el=>{const obj=JSON.parse(await fileText(el,4000000));const restored=await D.replay(obj);if(restored.plan.mode!=='pilot')throw new Error('Use a pilot draw for this route. Repeat worked examples from the first tab.');log=restored;frozen={plan:log.plan,commit:log.commit};review()},'change');
+   on('witness',()=>{$('seedout').innerHTML='<p class="micro">For the independent witness only. Supply this once, after the fingerprint is archived.</p><div class="finger">'+D.randomSeed()+'</div>'});
+ }
+ on('commit',async()=>{
+    if(!globalThis.crypto?.subtle) throw new Error('Open the saved HTML directly in an up-to-date browser with Web Crypto available.');
+    const spec=compute();frozen=await D.freeze(spec);
+    if(demo()){log=await D.draw(frozen,D.demoSeed);review()}else lock();
+ });
+}
+function lock(){
+ const {plan:p,commit:c}=frozen;
+ top(1,'Lock the question before the draw.','Give a witness the plan fingerprint and signed protocol now. Only then request the one agreed seed. Log every deviation outside the tool.');
+ $('pre').innerHTML='<div class="card"><div class="eyebrow">Frozen plan · '+p.tag+'</div><h2 style="margin:10px 0">'+f(p.n)+' of '+f(p.N)+' files &nbsp; · &nbsp; K = '+p.k+'</h2><div class="finger">'+c+'</div><div class="actions actionbar">'+btn('savePlan','Save private plan')+btn('copyid','Select fingerprint','link')+'</div><label class="field">Independent 256-bit seed<input type="text" id="lockedSeed" placeholder="64 lowercase hexadecimal characters" spellcheck="false" autocomplete="off" maxlength="64"></label><p class="sub">Do not use a customer identifier, password or private key as a seed. The witness can use “Generate a witness seed” in another copy of this page.</p><p><label><input type="checkbox" id="witnessAck"> The fingerprint is on record. The seed was fixed independently after that record.</label></p><div class="row actionbar">'+btn('return','Leave pilot','link')+btn('draw','Draw once →','primary')+'</div></div>';
+ on('return',()=>switchMode('pilot'));
+ on('savePlan',()=>save('private-plan.json',frozen));
+ on('copyid',()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.finger'));const s=window.getSelection();s.removeAllRanges();s.addRange(r)});
+ on('draw',async()=>{if(!$('witnessAck').checked)throw new Error('Record the plan with your witness first.');log=await D.draw(frozen,$('lockedSeed').value.trim());review()});
+ focusPanel();
+}
+const filenames=()=>log.plan.mode+'-'+log.commit.slice(0,10);
+const saveDraw=()=>save(filenames()+'-draw.json',log);
+const saveSheet=()=>save(filenames()+'-review.csv',D.csv(log),'text/csv;charset=utf-8');
+function review(){
+ const p=log.plan;
+ top(2,'Would a second panel advance it?',demo()?'The same demonstration seed always selects the same files. Try either simulated outcome below, or fill in the blank review sheet yourself.':'Save the private draw before leaving this page. Give the blank sheet to the panel with access to the matching applications in your secure system.');
+ $('pre').innerHTML='<div class="row actionbar"><div class="actions">'+btn('sheet','Download blank CSV','primary')+btn('manifest','Save draw JSON')+'</div>'+btn('leave','Start over','link')+'</div>';
+ fig({kind:'draw',N:p.N,k:p.k,log});
+ $('post').innerHTML='<div class="card status"><h3>Complete all '+f(p.n)+' verdicts</h3><p class="sub">Use one row per assigned ID. Write <b>REFER</b> to reopen a file for discussion or <b>CLEAR</b> if the screening decision should stand. Resolve all disagreements before importing.</p><div class="actions actionbar">'+(demo()?btn('hit','Simulate '+Math.min(2,p.n)+' referrals','primary')+btn('none','Simulate zero','soft'):'')+upl('outcomes','Load completed CSV','.csv')+'</div><p class="micro">'+(demo()?'Illustrative outcomes only. ': '')+'Save the draw privately. It includes every ID. Never publish a real review sheet or draw.</p><details><summary>Check draw details</summary><p>Plan fingerprint</p><div class="finger">'+log.commit+'</div><p>Seed</p><div class="finger">'+log.seed+'</div><p>Protocol '+p.tag+' · Sorted population · SHA-256 · No replacement</p></details></div>';
+ on('manifest',saveDraw);on('sheet',saveSheet);on('leave',()=>switchMode(mode));
+ if(demo()){on('hit',()=>simulate(true));on('none',()=>simulate(false))}
+ on('outcomes',async el=>{const payload=await fileText(el);report(payload,false)},'change');focusPanel();
+}
+function simulate(hit){const indices=hit?[0,Math.min(log.plan.n-1,89)]:[];const ids=indices.map(i=>log.sample[i]);report(D.csv(log,new Set(ids)),true)}
+function report(text,synthetic){
+ result=D.evaluate(log,text);round={...log,source:synthetic?'illustrative outcomes':'imported sheet',result};
+ const {N,k,n}=log.plan,{x,upper,remaining,referIds}=result;
+ top(3,x?'Bring the flagged files back.':'Zero flags still leaves uncertainty.',(demo()?'Illustrative result. ':'')+'All '+f(n)+' sampled files have a verdict. The count measures disagreement with the first screen under the agreed rubric.');
+ fig({kind:'result',N,k,log,result});
+ const flagText=x?'<strong>Reopen '+f(x)+' for panel discussion.</strong> '+(x<=6?'Flagged IDs · '+referIds.join(', ')+'. ':'The private result JSON lists every referral. ')+'Check for a common exclusion rule. If one is found, revisit every affected file.':'<strong>Log this result and keep appeals open.</strong> The one-sided 95% upper bound is '+f(upper)+' qualifying files in the pool. The result falls below the predeclared alert count of '+f(k)+'.';
+ $('post').innerHTML='<div class="notice '+(x?'warn':'')+'">'+flagText+'</div><p class="sub">The total upper bound includes the '+x+' observed. At most '+remaining+' further cases remain outside the sample at the same confidence level, assuming a fair draw and consistent labels. Reviewer mistakes and missing applications are outside this calculation.</p><div class="row actionbar"><div class="actions">'+btn('export','Save private report','primary')+(demo()?btn('alternate',x?'Compare zero referrals':'Compare with referrals','soft'):'')+btn('archive','Save draw JSON')+'</div>'+btn('again','New exercise','link')+'</div>';
+ if(demo())on('alternate',()=>simulate(!x));
+ on('export',()=>save(filenames()+'-report.json',round));
+ on('archive',saveDraw);on('again',()=>switchMode(mode));focusPanel();
+}
+on('demo',()=>switchMode('demo'));on('pilot',()=>switchMode('pilot'));planForm();
+})();
+
+</script>
+</body></html>
