@@ -163,7 +163,7 @@
 
   /* Pricing */
   .pricing{background:linear-gradient(180deg,transparent,rgba(56,189,248,.03),transparent)}
-  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:900px;margin:0 auto}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;max-width:900px;margin:0 auto}
   .tier{
     background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;
     display:flex;flex-direction:column;position:relative;
@@ -476,9 +476,9 @@
         <div class="tier featured">
           <div class="badge"><span class="zh">早鸟买断</span><span class="en">EARLY-BIRD</span></div>
           <h3><span class="zh">Pro 永久买断</span><span class="en">Pro Perpetual Buyout</span></h3>
-          <div class="tagline"><span class="zh">一次性付费 · 永久使用 · 3 设备离线授权</span><span class="en">One-time · Perpetual · 3-device offline license</span></div>
-          <div class="price" data-usd="$14.90" data-rmb="¥69">¥69 <small>/ $14.90</small></div>
-          <div class="reg"><span class="zh">原价 <s>¥99 / $19</s></span><span class="en">Reg <s>¥99 / $19</s></span></div>
+          <div class="tagline"><span class="zh">一次购买可用于 3 台设备</span><span class="en">One purchase covers 3 devices</span></div>
+          <div class="price">US$14.90</div>
+          <div class="reg"><span class="zh">一次付清。请在 Creem 确认最终币种、税费和总额。</span><span class="en">One payment. Check the currency, tax and total on Creem before paying.</span></div>
           <ul>
             <li><span class="zh">交互式离线 HTML Dashboard + 本机图形界面（Windows `.cmd` / macOS `.command`）</span><span class="en">Interactive offline HTML Dashboard + Local GUI (Windows `.cmd` / macOS `.command`)</span></li>
             <li><span class="zh">持久化 SQLite 历史账本（防日志轮转丢失）</span><span class="en">Persistent SQLite History Ledger (survives log rotation)</span></li>
@@ -488,11 +488,13 @@
             <li><span class="zh">终身每日自动同步 Schema 2 Token 价格目录</span><span class="en">Lifetime auto-synced Schema 2 Token price catalog</span></li>
           </ul>
           <a class="btn primary block" href="https://www.creem.io/product/prod_4WGfr9iaXR585zlZrOtHfk" target="_blank" rel="nofollow noopener">
-            <span class="zh">立即买断 Pro · 早鸟 $14.90（支持支付宝 / 信用卡 / Apple Pay）</span><span class="en">Buy Pro Perpetual ($14.90 · Card / Apple Pay / Alipay)</span>
+            <span class="zh">在 Creem 核对总价并购买 Pro</span><span class="en">Review total and buy Pro on Creem</span>
           </a>
           <div style="text-align:center;font-size:12px;color:var(--fg3);margin-top:8px;">
-            <span class="zh">Creem 全球合规收单 · 支持支付宝 Alipay、Visa/Mastercard、Apple Pay · 付款后即时发码</span>
-            <span class="en">Global MoR checkout via Creem · Visa / Mastercard / Apple Pay / Alipay · Instant license key</span>
+            <span class="zh">已买过？请先检查授权状态，避免重复付款。</span>
+            <span class="en">Already purchased? Check your license before paying again.</span>
+            <br><code style="overflow-wrap:anywhere">npx agent-usage-radar status</code>
+            <br><a href="https://github.com/augustfu-droid/agent-usage-radar#community-mit-vs-pro-perpetual-buyout" target="_blank" rel="noopener" style="text-decoration:underline"><span class="zh">查看激活步骤</span><span class="en">Activation instructions</span></a>
           </div>
           <div style="height:10px"></div>
           <a class="btn block" href="https://github.com/augustfu-droid/agent-usage-radar/releases/latest" target="_blank" rel="noopener">
@@ -508,6 +510,10 @@
       <div class="trial-note">
         <span class="zh"><b>14 天全功能免费试用</b> 首次运行自动开启 · 无需信用卡 · 到期后自动降级为 Community CLI，数据不丢失。</span>
         <span class="en"><b>14-day full-feature free trial</b> auto-enabled on first run · no credit card · auto-downgrades to Community CLI after expiry, data preserved.</span>
+        <div style="margin-top:8px">
+          <span class="zh"><a href="https://github.com/augustfu-droid/agent-usage-radar#install-the-mcp-plugin-in-claude-code-or-codex">安装 Claude Code 或 Codex 插件</a>。已购买但无法启用？请先<a href="./index.html#support">联系售后</a>，避免重复付款。</span>
+          <span class="en"><a href="https://github.com/augustfu-droid/agent-usage-radar#install-the-mcp-plugin-in-claude-code-or-codex">Install for Claude Code or Codex</a>. Already paid but locked out? <a href="./index.html#support">Get help with your purchase</a> before paying again.</span>
+        </div>
       </div>
     </div>
   </section>
