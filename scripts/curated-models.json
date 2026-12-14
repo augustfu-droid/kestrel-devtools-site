@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-12",
-  "cutoffCreatedUnix": 1796996550,
+  "lastSyncedDate": "2026-12-14",
+  "cutoffCreatedUnix": 1797250980,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -46,6 +46,16 @@
   },
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
+    {
+      "id": "deepseek-deepseek-v4.1-flash-1214",
+      "openrouterId": "deepseek/deepseek-v4.1-flash-1214",
+      "region": "cn",
+      "provider": "DeepSeek",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "contextWindow": 1048576
+    },
     {
       "id": "qwen-qwen4-35b-a3b",
       "openrouterId": "qwen/qwen4-35b-a3b",
