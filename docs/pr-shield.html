@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel PR Shield — Zero-Echo AI Code, MCP &amp; Secret Security Gate for GitHub</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
+    a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .badge { display: inline-block; background: #12263f; color: #38bdf8; border: 1px solid #1e3a5f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; margin-right: 8px; margin-bottom: 6px; }
+    .card { background: #121a2b; border: 1px solid #22304a; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    h1, h2, h3 { color: #fff; margin-top: 0; }
+    p, li { color: #cbd5e1; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    pre { background: #080c14; border: 1px solid #22304a; border-radius: 8px; padding: 14px; overflow-x: auto; color: #e2e8f0; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .tier { background: #0d1424; border: 1px solid #22304a; border-radius: 10px; padding: 16px; }
+    .price { font-size: 26px; font-weight: 800; color: #38bdf8; margin: 6px 0; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #080c14; color: #f1f5f9; border: 1px solid #2a3b59; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; margin: 6px 0 12px; }
+    .btn { background: #38bdf8; color: #04111d; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; margin-left: 8px; }
+    .finding { background: #080c14; border-left: 3px solid #f87171; padding: 10px 12px; border-radius: 6px; margin-top: 10px; font-size: 13px; }
+    .finding.warn { border-left-color: #fbbf24; }
+  </style>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge">Zero-Echo Privacy</span>
+      <span class="badge">0 Runtime Dependencies</span>
+      <span class="badge">GitHub Action + Paid GitHub App</span>
+      <span class="badge">Cloudflare Edge</span>
+    </div>
+
+    <h1>Kestrel PR Shield</h1>
+    <p class="en">Zero-Echo GitHub Pull Request security gate that blocks leaked API credentials, regulated PII, hidden Unicode AI prompt-injection characters, unsafe MCP configs, and GitHub Actions workflow injection before they merge.</p>
+    <p class="zh">零回显（Zero-Echo）GitHub Pull Request 安全合规门禁。在代码合并前精准拦截泄露的 API 密钥、受监管 PII、隐藏 Unicode AI 提示词注入字符、不安全的 MCP 配置以及 GitHub Actions 工作流注入风险。</p>
+
+    <div class="card">
+      <h2><span class="en">Live Zero-Echo Diff &amp; Snippet Tester</span><span class="zh">在线零回显安全扫描体验</span></h2>
+      <p class="en">Powered directly by our live Cloudflare Edge scanner (<code>POST /api/scan-diff</code>). Raw secrets are never logged or echoed back.</p>
+      <p class="zh">直连 Cloudflare 边缘扫描器（<code>POST /api/scan-diff</code>），绝不存储或回显任何原始密钥与隐私明文。</p>
+      <label for="scan-file"><span class="en">Target File Path (enables path-aware MCP / Workflows / AI Rules checks)</span><span class="zh">模拟文件路径（自动启用 MCP / Workflows / AI 规则路径检查）</span></label>
+      <input id="scan-file" type="text" value=".github/workflows/deploy.yml" />
+      <label for="scan-text"><span class="en">Paste Unified Diff or Code Snippet</span><span class="zh">粘贴 Diff 或代码片段</span></label>
+      <textarea id="scan-text" rows="6" placeholder="Paste synthetic code or unified diff..."></textarea>
+      <div>
+        <button type="button" class="btn" id="btn-scan"><span class="en">Run Zero-Echo Scan</span><span class="zh">运行零回显扫描</span></button>
+        <button type="button" class="btn btn-ghost" id="btn-sample"><span class="en">Load Safe Synthetic Sample</span><span class="zh">载入安全合成样例</span></button>
+      </div>
+      <div id="scan-result" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="card" id="setup">
+      <h2><span class="en">3-Line GitHub Action Quickstart (Free &amp; MIT Open Source)</span><span class="zh">3 行接入 GitHub Action（免费开源 MIT）</span></h2>
+<pre>name: Kestrel PR Shield
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: augustfu-droid/kestrel-pr-shield@v1.0.0
+        with:
+          fail-on: critical</pre>
+      <p><a href="https://github.com/augustfu-droid/kestrel-pr-shield" target="_blank" rel="noopener">GitHub Repository (augustfu-droid/kestrel-pr-shield) &rarr;</a></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Managed GitHub App Pricing (USD)</span><span class="zh">托管 GitHub App 订阅定价（美金）</span></h2>
+      <div class="grid">
+        <div class="tier">
+          <h3>Free</h3>
+          <div class="price">$0<span style="font-size:13px;color:#94a3b8">/mo</span></div>
+          <p class="en">Unlimited public repos + 50 private PR scans/month. Secrets &amp; PII DLP with Zero-Echo annotations.</p>
+          <p class="zh">公开仓无限次 + 私有仓每月 50 次 PR 扫描，支持密钥与 PII 零回显告警。</p>
+        </div>
+        <div class="tier">
+          <h3>Pro</h3>
+          <div class="price">$19<span style="font-size:13px;color:#94a3b8">/mo</span></div>
+          <p class="en">Unlimited private repos + AI Unicode Prompt-Injection, MCP &amp; GitHub Actions Supply-Chain rules + merge-blocking Check Runs.</p>
+          <p class="zh">私有仓不限次 + AI 隐藏字符/MCP/GitHub Actions 供应链规则 + 阻断合并 Check Run。</p>
+        </div>
+        <div class="tier">
+          <h3>Team / Org</h3>
+          <div class="price">$49<span style="font-size:13px;color:#94a3b8">/mo</span></div>
+          <p class="en">Organization-wide coverage across unlimited repos + SHA-256 SOC 2 compliance audit digest on every PR.</p>
+          <p class="zh">全组织不限仓库一键覆盖 + 每次 PR 生成防篡改 SHA-256 SOC 2 合规审计摘要。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Privacy, Terms &amp; Support</span><span class="zh">隐私政策、条款与支持</span></h2>
+      <p>
+        <a href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> &middot;
+        <a href="./terms.html"><span class="en">Terms of Use / EULA</span><span class="zh">服务条款 / EULA</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/kestrel-pr-shield/issues"><span class="en">Support &amp; Issue Tracker</span><span class="zh">官方支持与工单</span></a>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+
+      var fileEl = document.getElementById('scan-file');
+      var textEl = document.getElementById('scan-text');
+      var outEl = document.getElementById('scan-result');
+      var scanBtn = document.getElementById('btn-scan');
+      var sampleBtn = document.getElementById('btn-sample');
+
+      sampleBtn.addEventListener('click', function () {
+        fileEl.value = '.github/workflows/deploy.yml';
+        textEl.value = 'permissions: write-all\nenv:\n  DEMO_KEY: ' + 'AKIA' + 'IOSFODNN7EXAMPLE\nrun: echo "${{ github.event.pull_request.title }}"';
+      });
+
+      scanBtn.addEventListener('click', async function () {
+        scanBtn.disabled = true;
+        outEl.textContent = 'Scanning via Cloudflare Edge...';
+        try {
+          var res = await fetch('https://kestrel-pr-shield.kestrel-devtools.workers.dev/api/scan-diff', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: fileEl.value || 'snippet.txt', text: textEl.value || '' })
+          });
+          var data = await res.json();
+          if (!data.ok) {
+            outEl.textContent = 'Error: ' + (data.error || res.status);
+            return;
+          }
+          var html = '<p><strong>Score:</strong> ' + data.score + '/100 (<code>' + data.status + '</code>) &middot; <strong>Findings:</strong> ' + data.findingCount + ' &middot; <strong>SHA-256 Digest:</strong> <code>' + data.auditDigest + '</code></p>';
+          (data.findings || []).forEach(function (f) {
+            var cls = (f.severity === 'CRITICAL' || f.severity === 'HIGH') ? 'finding' : 'finding warn';
+            html += '<div class="' + cls + '"><strong>[' + f.severity + '] ' + f.ruleId + '</strong> (line ' + f.line + ') &mdash; masked: <code>' + f.maskedPreview + '</code> | fp: <code>' + f.fingerprint + '</code><br/>' + f.remediation + '</div>';
+          });
+          outEl.innerHTML = html;
+        } catch (err) {
+          outEl.textContent = 'Network error: ' + err.message;
+        } finally {
+          scanBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
