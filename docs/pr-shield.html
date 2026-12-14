@@ -24,9 +24,12 @@
     .tier { background: #0d1424; border: 1px solid #22304a; border-radius: 10px; padding: 16px; }
     .price { font-size: 26px; font-weight: 800; color: #38bdf8; margin: 6px 0; }
     input, textarea { width: 100%; box-sizing: border-box; background: #080c14; color: #f1f5f9; border: 1px solid #2a3b59; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; margin: 6px 0 12px; }
-    .btn { background: #38bdf8; color: #04111d; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn { display: inline-block; text-decoration: none; background: #38bdf8; color: #04111d; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn:hover { opacity: 0.92; }
     .btn:disabled { opacity: 0.6; cursor: wait; }
     .btn-ghost { background: #1e293b; color: #e2e8f0; margin-left: 8px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
+    .cta-row .btn-ghost { margin-left: 0; }
     .finding { background: #080c14; border-left: 3px solid #f87171; padding: 10px 12px; border-radius: 6px; margin-top: 10px; font-size: 13px; }
     .finding.warn { border-left-color: #fbbf24; }
   </style>
@@ -61,6 +64,10 @@
     <h1>Kestrel PR Shield</h1>
     <p class="en">Zero-Echo GitHub Pull Request security gate that blocks leaked API credentials, regulated PII, hidden Unicode AI prompt-injection characters, unsafe MCP configs, and GitHub Actions workflow injection before they merge.</p>
     <p class="zh">零回显（Zero-Echo）GitHub Pull Request 安全合规门禁。在代码合并前精准拦截泄露的 API 密钥、受监管 PII、隐藏 Unicode AI 提示词注入字符、不安全的 MCP 配置以及 GitHub Actions 工作流注入风险。</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/marketplace/actions/kestrel-pr-shield-ai-code-mcp-secret-scanner" target="_blank" rel="noopener"><span class="en">Install from GitHub Marketplace &rarr;</span><span class="zh">前往 GitHub Marketplace 一键安装 &rarr;</span></a>
+      <a class="btn btn-ghost" href="https://github.com/augustfu-droid/kestrel-pr-shield" target="_blank" rel="noopener"><span class="en">GitHub Repository (MIT)</span><span class="zh">GitHub 开源仓库 (MIT)</span></a>
+    </div>
 
     <div class="card">
       <h2><span class="en">Live Zero-Echo Diff &amp; Snippet Tester</span><span class="zh">在线零回显安全扫描体验</span></h2>
@@ -91,7 +98,10 @@ jobs:
       - uses: augustfu-droid/kestrel-pr-shield@v1.0.0
         with:
           fail-on: critical</pre>
-      <p><a href="https://github.com/augustfu-droid/kestrel-pr-shield" target="_blank" rel="noopener">GitHub Repository (augustfu-droid/kestrel-pr-shield) &rarr;</a></p>
+      <p>
+        <a href="https://github.com/marketplace/actions/kestrel-pr-shield-ai-code-mcp-secret-scanner" target="_blank" rel="noopener"><span class="en">Install from GitHub Marketplace &rarr;</span><span class="zh">前往 GitHub Marketplace 一键安装 &rarr;</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/kestrel-pr-shield" target="_blank" rel="noopener">GitHub Repository (augustfu-droid/kestrel-pr-shield) &rarr;</a>
+      </p>
     </div>
 
     <div class="card">
