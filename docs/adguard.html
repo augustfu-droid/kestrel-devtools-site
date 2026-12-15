@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kestrel AdGuard — Shopify 跨境广告落地页防空烧巡检（飞书每日告警）</title>
-  <meta name="description" content="免店铺后台授权，每日自动巡检 Shopify 独立站广告落地页 404 断链、指定变体缺货、GMC 预期价与页面实价/JSON-LD 偏差、多币种错位，飞书群自动推送止损清单。" />
+  <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
+  <title>Kestrel AdGuard — Self-Serve Open-Source Shopify Landing-Page Auditor ($0 MIT)</title>
+  <meta name="description" content="Self-serve open-source ($0 MIT) Shopify landing-page auditor checking 404 dead links, variant out-of-stock status, GMC price vs JSON-LD mismatches, and currency drift via your own GitHub Actions workflow — zero store admin credentials required." />
   <style>
     :root {
       --bg: #0b0f19;
@@ -20,7 +21,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
       background: radial-gradient(circle at top, #172542 0%, var(--bg) 52%);
       color: var(--text);
       line-height: 1.68;
@@ -32,16 +33,28 @@
     }
     .brand { font-size: 19px; font-weight: 800; color: var(--text); text-decoration: none; }
     .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
     nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
     nav a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .lang-btn.active { background: var(--accent); color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
     .hero { padding: 42px 0 28px; }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4);
-      color: #fca5a5; font-size: 13px; font-weight: 700;
+      background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.4);
+      color: #86efac; font-size: 13px; font-weight: 700;
     }
-    h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.2; margin: 14px 0 12px; }
-    .sub { color: var(--muted); font-size: 16.5px; max-width: 780px; margin: 0 0 24px; }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.2; margin: 14px 0 12px; }
+    .sub { color: var(--muted); font-size: 16px; max-width: 800px; margin: 0 0 24px; }
     .shot {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); margin: 24px 0 36px;
@@ -54,7 +67,7 @@
     }
     .card h3 { margin: 0 0 8px; font-size: 17px; }
     .card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin: 24px 0; }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 24px 0; }
     .plan {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
     }
@@ -63,6 +76,11 @@
     .price span { font-size: 14px; color: var(--muted); font-weight: 500; }
     ul { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
     li { margin-bottom: 7px; }
+    pre {
+      background: #080c15; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; overflow-x: auto; font-size: 13px; color: #e2e8f0;
+    }
+    code { background: rgba(148,163,184,0.12); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
     .cta-box {
       background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.1));
       border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 24px; margin-top: 32px;
@@ -79,92 +97,161 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
   </style>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = localStorage.getItem('kestrel_lang');
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        var mode = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <nav>
       <a class="brand" href="./">Kestrel <span>AdGuard</span></a>
-      <div>
-        <a href="./">← 返回 Kestrel DevTools 官网</a>
+      <div class="nav-right">
+        <a href="./"><span class="en">&larr; Back to Kestrel DevTools</span><span class="zh">&larr; 返回 Kestrel DevTools 官网</span></a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
       </div>
     </nav>
 
     <section class="hero">
-      <span class="badge">免店铺后台授权 · 飞书每天 09:00 自动止损推送 · 免费先测 20 条链接</span>
-      <h1>跨境独立站 Shopify 广告落地页巡检：截停空烧预算与 GMC 差价拒审</h1>
+      <span class="badge">
+        <span class="en">$0 MIT Self-Serve Tool · Zero Store Credentials · Self-Hosted GitHub Actions</span>
+        <span class="zh">$0 MIT 开源自助工具 · 免店铺后台授权 · 支持自托管 GitHub Actions</span>
+      </span>
+      <h1>
+        <span class="en">Kestrel AdGuard: Self-Serve Shopify Ad Landing-Page Auditor</span>
+        <span class="zh">Kestrel AdGuard：自托管 Shopify 广告落地页巡检工具（$0 MIT）</span>
+      </h1>
       <p class="sub">
-        专为多店铺跨境代投团队与 Google / Meta / TikTok 投手打造。不用装插件、不要店铺和广告账号密码，只读公开落地页与公开商品数据，每天早 9 点把 <strong>404 断链、指定变体缺货、预期价 vs 页面实价/JSON-LD 偏差、币种错位</strong> 直接推到你们的飞书群。
+        <span class="en">An open-source, self-serve landing-page checker for Shopify performance marketers. Read-only inspection of public product URLs and JSON-LD markup to catch <strong>404 dead links, sold-out <code>?variant=</code> SKUs, GMC price vs. page/JSON-LD mismatches, and Shopify Markets currency drift</strong> in your own CI or Slack/Discord webhook.</span>
+        <span class="zh">面向跨境投放与工程团队的开源自助落地页巡检工具。无需店铺后台密码或广告账户授权，仅在您自己的 CLI 或 GitHub Actions 中只读核验公开商品页与 JSON-LD，自动排查 <strong>404 断链、指定 <code>?variant=</code> 变体缺货、GMC 预期价与实价/JSON-LD 偏差、以及多币种错位</strong>，输出 CSV / Markdown / Slack 或 Discord Webhook 报告。</span>
       </p>
     </section>
 
     <div class="shot">
-      <img src="./media/adguard-feishu-preview.png" alt="Kestrel AdGuard 飞书自动巡检告警样报图" />
-      <div class="cap">真实公开 Shopify 店铺实测生成的飞书告警卡片样图（精确到 SKU / 变体尺码级别，运营 3 分钟定位止损）</div>
+      <img src="./media/adguard-feishu-preview.png" alt="Kestrel AdGuard Shopify landing-page audit report preview" />
+      <div class="cap">
+        <span class="en">Sample structured alert card generated from public Shopify storefront checks (pinpointing SKU variant stock and price mismatches)</span>
+        <span class="zh">公开 Shopify 店铺实测生成的结构化告警卡片示例（精确到 SKU / 变体尺码级别与价格偏差）</span>
+      </div>
     </div>
 
-    <h2>为什么 Google 自带断链脚本不够用？</h2>
+    <h2>
+      <span class="en">What the Self-Serve Auditor Checks</span>
+      <span class="zh">自助巡检覆盖的核心异常</span>
+    </h2>
     <div class="grid">
       <div class="card">
-        <h3>1. 精确到 <code>?variant=</code> / SKU 变体缺货</h3>
-        <p>整个商品链接还是 200 OK、其他尺码还有货，但广告主推的那个尺码/颜色已经 Sold Out。Google 断链脚本完全查不到，我们精准抓出 P0 急修。</p>
+        <h3><span class="en">1. Variant-Level Stock (<code>?variant=</code> / SKU)</span><span class="zh">1. 精确到 <code>?variant=</code> / SKU 变体缺货</span></h3>
+        <p><span class="en">Catches scenarios where a product URL returns HTTP 200 while the promoted size or color variant is already sold out.</span><span class="zh">商品主链接仍返回 200 OK、其他尺码有货，但广告主推变体已售罄时精准标出 P0 急修。</span></p>
       </div>
       <div class="card">
-        <h3>2. GMC 价格偏差 &amp; JSON-LD 冲突</h3>
-        <p>黑五/活动改价、折扣插件改前端价后，常出现投放表价格、Shopify 实价与 HTML JSON-LD 爬虫价打架。提前拦截 GMC Price Mismatch 拒审封户风险。</p>
+        <h3><span class="en">2. GMC Price &amp; JSON-LD Conflicts</span><span class="zh">2. GMC 预期价与 JSON-LD 冲突</span></h3>
+        <p><span class="en">Cross-checks your expected feed price against rendered storefront price and embedded JSON-LD structured data to prevent Google Merchant Center disapprovals.</span><span class="zh">对比投放预期价、页面实价与 HTML JSON-LD 爬虫价，提前拦截价格不一致导致的 GMC 拒审风险。</span></p>
       </div>
       <div class="card">
-        <h3>3. 多币种错位 &amp; 断码率预警</h3>
-        <p>识别页面实际币种与预期市场币种不一致（Shopify Markets），并对全商品超过 40% 尺码缺货的爆品提前发 P2 断码预警。</p>
+        <h3><span class="en">3. Currency Drift &amp; Size-Break Rate</span><span class="zh">3. 多币种错位与断码率预警</span></h3>
+        <p><span class="en">Flags unexpected market currencies and products where over 40% of variants are out of stock.</span><span class="zh">识别页面实际币种与预期市场币种不一致，并对超过 40% 尺码缺货的商品发出断码提醒。</span></p>
       </div>
       <div class="card">
-        <h3>4. 零侵入 · 免后台密码</h3>
-        <p>完全不需要店铺管理员权限、不需要绑定 GMC / Meta 广告账户，只需一张公开 URL + 预期价格的 Excel/CSV 清单和一个飞书群机器人 Webhook。</p>
+        <h3><span class="en">4. Zero Store Admin Access</span><span class="zh">4. 零侵入 · 免后台密码</span></h3>
+        <p><span class="en">Runs entirely from your own CSV list (<code>url, expected_price, expected_currency</code>) without Shopify Admin tokens or ad-account OAuth.</span><span class="zh">无需 Shopify 管理员权限或广告账号 OAuth，仅需公开 URL 与预期价格 CSV 清单即可在本地或自托管 CI 运行。</span></p>
       </div>
     </div>
 
-    <h2>透明试点方案（无隐性费用）</h2>
+    <h2>
+      <span class="en">Self-Serve Deployment (MIT License)</span>
+      <span class="zh">自助使用方案（MIT 开源免费）</span>
+    </h2>
     <div class="pricing">
-      <div class="plan">
-        <h3>免费样报体检（先验货）</h3>
-        <div class="price">¥0 <span>前 20 条在投链接 · 10 分钟交付</span></div>
+      <div class="plan featured">
+        <h3><span class="en">Open-Source Self-Serve Auditor</span><span class="zh">开源自助巡检版</span></h3>
+        <div class="price">$0 <span><span class="en">MIT License · Run in your own CLI or GitHub Actions</span><span class="zh">MIT 协议 · 本地 CLI 或自有 GitHub Actions 运行</span></span></div>
         <ul>
-          <li>发来 20 条在投 Shopify 链接 + 预期售价（Excel/CSV）</li>
-          <li>10 分钟内交付完整异常 Markdown/CSV 清单 + 飞书样图</li>
-          <li>零后台授权、零推销，真抓出空烧或差价再决定是否包月</li>
+          <li><span class="en">Self-hosted schedule in your own GitHub Actions repo (e.g. daily cron or manual <code>workflow_dispatch</code>)</span><span class="zh">在您自己的 GitHub 仓库按需或定时（如每日 cron）运行</span></li>
+          <li><span class="en">Outputs P0/P1/P2 Markdown summary, filterable CSV report, and optional Slack / Discord webhook JSON</span><span class="zh">输出 P0/P1/P2 Markdown 摘要、可筛选 CSV 异常表及可选 Slack / Discord Webhook JSON</span></li>
+          <li><span class="en">Community bug reports and feature requests via GitHub Issues (self-serve; no manual SLA)</span><span class="zh">通过 GitHub Issues 提交 Bug 反馈与功能建议（纯自助工具，无人工托管 SLA）</span></li>
         </ul>
       </div>
 
-      <div class="plan featured">
-        <h3>代投 / 运营团队首月试点版</h3>
-        <div class="price">¥299 <span>/ 30 天 · 最多 100 条链接（可跨多店）</span></div>
+      <div class="plan">
+        <h3><span class="en">Pair with Kestrel AI Ops n8n Pack</span><span class="zh">搭配 Kestrel AI Ops n8n 工作流套件</span></h3>
+        <div class="price">$19 <span><span class="en">one-time · 7 production n8n JSON templates</span><span class="zh">一次买断 · 7 套即导即用 n8n JSON 模板</span></span></div>
         <ul>
-          <li>每天北京时间 <strong>09:00</strong> 自动巡检全部在投链接</li>
-          <li>按 <strong>P0 急修 / P1 预警 / P2 断码</strong> 自动推送飞书交互卡片</li>
-          <li>同步附带可筛选 CSV 异常表，方便投放运营勾选修复</li>
-          <li>每月免费更新链接清单 4 次；试用满 7 天不满意全额退款</li>
+          <li><span class="en">Route public-API digests and monitoring alerts directly to Slack, Discord, or email webhooks</span><span class="zh">将公开数据源摘要与监控告警自动路由至 Slack、Discord 或邮件 Webhook</span></li>
+          <li><span class="en">Zero hardcoded credentials and zero headless browser overhead</span><span class="zh">零硬编码密钥、零无头浏览器资源开销</span></li>
         </ul>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_1MMnWcqcvxKkNOWEXFdkyX" target="_blank" rel="nofollow noopener">
+          <span class="en">View n8n 7-Pack ($19)</span>
+          <span class="zh">查看 7 套 n8n 模板 ($19)</span>
+        </a>
       </div>
     </div>
 
     <div class="cta-box">
-      <h3 style="margin:0 0 8px;">如何申请免费测 20 条在投链接？</h3>
+      <h3 style="margin:0 0 8px;">
+        <span class="en">Quickstart Input CSV &amp; GitHub Actions Schedule</span>
+        <span class="zh">快速上手：输入 CSV 格式与自托管 GitHub Actions 示例</span>
+      </h3>
       <p style="margin:0 0 12px;color:#cbd5e1;font-size:14.5px;">
-        直接从闲鱼 / 小红书 / 知乎原帖私信联系，或通过 GitHub 联系入口提交您的公开测试链接清单（仅需 <code>url, expected_price, expected_currency</code> 三列，无需任何隐私凭证），10 分钟内回传实测样报。
+        <span class="en">Prepare a public URL list with three columns (<code>url,expected_price,expected_currency</code>) in your own repository and trigger on schedule or push:</span>
+        <span class="zh">在您自己的仓库中准备仅含三列（<code>url,expected_price,expected_currency</code>）的公开链接清单，即可通过 GitHub Actions 定时或手动触发巡检：</span>
       </p>
-      <a class="btn btn-primary" href="https://github.com/augustfu-droid/tokenguard-mcp/issues/new?title=Kestrel+AdGuard+20-URL+Free+Audit" target="_blank" rel="noopener">提交免费 20 条链接体检需求</a>
-      <a class="btn btn-ghost" href="./refund.html">退款保障政策</a>
-      <a class="btn btn-ghost" href="./privacy.html">零隐私采集声明</a>
+<pre>name: Shopify Landing-Page Self-Audit
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Check public URLs in urls.csv against live JSON-LD &amp; variant stock"</pre>
+      <a class="btn btn-primary" href="https://github.com/augustfu-droid/kestrel-devtools-site/issues" target="_blank" rel="noopener">
+        <span class="en">Open GitHub Issues (Bug / Feature)</span>
+        <span class="zh">前往 GitHub Issues 反馈建议</span>
+      </a>
+      <a class="btn btn-ghost" href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
+      <a class="btn btn-ghost" href="./terms.html"><span class="en">Terms of Service</span><span class="zh">服务条款</span></a>
     </div>
 
     <footer>
-      <div><strong>Kestrel DevTools</strong> · 独立开发者工具与跨境电商自动化</div>
+      <div><strong>Kestrel DevTools</strong> · <span class="en">Open-Source Developer &amp; Ecommerce Utilities</span><span class="zh">开源开发者与独立站工具</span></div>
       <div>
-        <a href="./">官网首页</a> ·
-        <a href="./privacy.html">隐私政策</a> ·
-        <a href="./terms.html">服务条款</a> ·
-        <a href="./refund.html">退款政策</a>
+        <a href="./"><span class="en">Home</span><span class="zh">官网首页</span></a> ·
+        <a href="./privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a> ·
+        <a href="./terms.html"><span class="en">Terms</span><span class="zh">服务条款</span></a> ·
+        <a href="./refund.html"><span class="en">Refunds</span><span class="zh">退款政策</span></a>
       </div>
     </footer>
   </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function applyLang(mode) {
+        if (mode !== 'zh' && mode !== 'en') mode = browserZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === mode); });
+      }
+      applyLang(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang')); });
+      });
+    })();
+  </script>
 </body>
 </html>
