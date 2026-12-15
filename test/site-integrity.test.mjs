@@ -1,0 +1,208 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SITE_ROOT = path.resolve(__dirname, '..');
+const DOCS_DIR = path.join(SITE_ROOT, 'docs');
+
+const EXPECTED_CREEM_IDS = [
+  'prod_4WGfr9iaXR585zlZrOtHfk', // Agent Usage Radar Pro ($14.90)
+  'prod_T2ytVQvgiLAWMMxLKnTXU', // TokenGuard Pro ($19)
+  'prod_6FAs5ee2liyqtEKnREORms', // ChatVault MD Pro ($6.90)
+  'prod_2aSj4jUd8FreAwWjGWk1To', // Structure and Proof in Algorithms ($29)
+  'prod_2qDXm2Nbzt1CsgjeHcWllO', // Code-Driven Financial Math ($14)
+  'prod_3vWCMOLybKpPnA8tq0NhmN', // Whispers of Algorithms v2.0 ($19)
+  'prod_35yiH6unmDrDY91mPxBdhO', // Semiconductor Full-Stack Atlas ($12)
+  'prod_7VTp3BZRCs2bQMqByuQXUl', // Ink into Stars ML 108 ($15)
+  'prod_1MMnWcqcvxKkNOWEXFdkyX', // Kestrel AI Ops n8n Bundle ($19)
+];
+const ALLOWED_CREEM_SET = new Set(EXPECTED_CREEM_IDS);
+
+function walkFiles(dir, exts, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, exts, out);
+    } else if (exts.has(path.extname(entry.name).toLowerCase())) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function readUtf8NoBom(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const hasBom = buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
+  assert.equal(hasBom, false, `UTF-8 BOM detected in ${path.relative(SITE_ROOT, filePath)}`);
+  return buf.toString('utf8');
+}
+
+test('All HTML, JSON, XML, TXT, and MJS files are BOM-free UTF-8 and JSON files parse cleanly', () => {
+  const files = walkFiles(SITE_ROOT, new Set(['.html', '.json', '.xml', '.txt', '.mjs', '.yml', '.md']));
+  assert.ok(files.length >= 15, 'Expected site source files');
+  for (const f of files) {
+    const text = readUtf8NoBom(f);
+    if (f.endsWith('.json')) {
+      assert.doesNotThrow(() => JSON.parse(text), `Invalid JSON in ${path.relative(SITE_ROOT, f)}`);
+    }
+  }
+});
+
+test('Schema 2 model pricing JSONs and curated-models.json satisfy structural contracts', () => {
+  const apiPrices = JSON.parse(readUtf8NoBom(path.join(DOCS_DIR, 'api', 'model-prices.json')));
+  const radarV2 = JSON.parse(readUtf8NoBom(path.join(SITE_ROOT, 'scripts', 'radar-prices-v2.json')));
+  const curated = JSON.parse(readUtf8NoBom(path.join(SITE_ROOT, 'scripts', 'curated-models.json')));
+
+  for (const [name, obj] of [
+    ['docs/api/model-prices.json', apiPrices],
+    ['scripts/radar-prices-v2.json', radarV2],
+  ]) {
+    assert.equal(obj.schemaVersion, 2, `${name} must have schemaVersion === 2`);
+    assert.ok(Number.isInteger(obj.revision) && obj.revision >= 1, `${name} must have integer revision`);
+    assert.ok(Number.isFinite(obj.usdToCny) && obj.usdToCny > 3 && obj.usdToCny < 15, `${name} valid usdToCny`);
+    assert.ok(obj.llmModels && typeof obj.llmModels === 'object', `${name} must include llmModels`);
+  }
+  assert.equal(apiPrices.usdToCny, radarV2.usdToCny, 'api/model-prices.json and radar-prices-v2.json FX must match');
+  assert.equal(apiPrices.revision, radarV2.revision, 'api/model-prices.json and radar-prices-v2.json revision must match');
+  assert.ok(Array.isArray(curated.baselineModels) && curated.baselineModels.length >= 29, 'curated-models.json baselineModels populated');
+});
+
+test('calc.html enforces connect-src none CSP, preserves sync markers, parses inline JS, and syncs live FX', () => {
+  const calcHtml = readUtf8NoBom(path.join(DOCS_DIR, 'calc.html'));
+  const apiPrices = JSON.parse(readUtf8NoBom(path.join(DOCS_DIR, 'api', 'model-prices.json')));
+
+  assert.ok(calcHtml.includes("connect-src 'none'"), 'calc.html must keep connect-src none CSP');
+  for (const marker of [
+    '/* === AUTO_SYNC_MODELS_START === */',
+    '/* === AUTO_SYNC_MODELS_END === */',
+    '<!-- AUTO_SYNC_DATE_START -->',
+    '<!-- AUTO_SYNC_DATE_END -->',
+  ]) {
+    assert.ok(calcHtml.includes(marker), `calc.html missing marker: ${marker}`);
+  }
+
+  const scripts = [...calcHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length >= 2, 'calc.html must contain inline script blocks');
+  for (const s of scripts) {
+    assert.doesNotThrow(() => new Function(s[1]), 'calc.html inline script must parse cleanly');
+  }
+
+  const fxMatch = calcHtml.match(/var\s+USD_TO_CNY\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*;/);
+  assert.ok(fxMatch, 'calc.html must define var USD_TO_CNY');
+  assert.equal(Number(fxMatch[1]), apiPrices.usdToCny, 'calc.html USD_TO_CNY must match api/model-prices.json usdToCny');
+  assert.equal(calcHtml.includes('7.15'), false, 'calc.html must not contain stale hardcoded 7.15 FX rate');
+  assert.ok(calcHtml.includes(`≈${apiPrices.usdToCny.toFixed(2)}`), 'calc.html RMB toggle should display live rounded FX rate');
+});
+
+test('Landing pages and llms.txt align on Agent Usage Radar v1.2.1, 38+ tools, 88/88 tests, and USD pricing', () => {
+  const files = [
+    'index.html',
+    'radar.html',
+    'en.html',
+    'zh.html',
+    'en/index.html',
+    'zh/index.html',
+    'llms.txt',
+  ];
+
+  for (const rel of files) {
+    const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(text.includes('v1.2.1') || text.includes('@1.2.1'), `${rel} must reference v1.2.1`);
+    assert.equal(text.includes('v1.2.0') || text.includes('@1.2.0'), false, `${rel} must not contain stale v1.2.0`);
+    assert.ok(text.includes('$14.90'), `${rel} must reference $14.90`);
+  }
+
+  for (const rel of ['index.html', 'radar.html', 'llms.txt']) {
+    const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(text.includes('38+'), `${rel} must advertise 38+ tools`);
+    assert.equal(text.includes('28+'), false, `${rel} must not contain stale 28+`);
+    assert.equal(text.includes('82/82'), false, `${rel} must not contain stale 82/82`);
+  }
+
+  for (const rel of ['radar.html', 'llms.txt']) {
+    const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(text.includes('88/88'), `${rel} must advertise 88/88 tests`);
+  }
+
+  const indexHtml = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
+  assert.ok(indexHtml.includes('US$14.90'), 'index.html must include US$14.90');
+  assert.ok(indexHtml.includes('$6.90'), 'index.html must include $6.90');
+  assert.ok(indexHtml.includes('$19'), 'index.html must include $19');
+  for (const id of EXPECTED_CREEM_IDS) {
+    assert.ok(indexHtml.includes(id), `index.html missing Creem product ID ${id}`);
+  }
+
+  const radarHtml = readUtf8NoBom(path.join(DOCS_DIR, 'radar.html'));
+  assert.ok(radarHtml.includes('id="curRMB"'), 'radar.html must preserve benchmark currency toggle id="curRMB"');
+  assert.ok(radarHtml.includes('data-rmb="'), 'radar.html must preserve benchmark data-rmb attributes');
+  assert.ok(radarHtml.includes('$0 <small>MIT Core</small>'), 'radar.html Community tier must show $0 MIT Core');
+  assert.equal(radarHtml.includes('¥0'), false, 'radar.html must not show ¥0 pricing');
+});
+
+test('All Creem product links across HTML pages use known IDs and rel="nofollow noopener"', () => {
+  const htmlFiles = walkFiles(DOCS_DIR, new Set(['.html']));
+  for (const f of htmlFiles) {
+    const relPath = path.relative(DOCS_DIR, f);
+    const html = readUtf8NoBom(f);
+    const anchorMatches = [...html.matchAll(/<a\b[^>]*href="https:\/\/www\.creem\.io\/product\/([^"]+)"[^>]*>/gi)];
+    for (const m of anchorMatches) {
+      const tag = m[0];
+      const prodId = m[1];
+      assert.ok(ALLOWED_CREEM_SET.has(prodId), `Unknown/invented Creem product ID ${prodId} in ${relPath}`);
+      const relAttr = tag.match(/\brel="([^"]*)"/i);
+      assert.ok(relAttr, `Missing rel attribute on Creem link in ${relPath}: ${tag}`);
+      const relTokens = new Set(relAttr[1].toLowerCase().split(/\s+/));
+      assert.ok(relTokens.has('nofollow') && relTokens.has('noopener'), `Creem link must have rel="nofollow noopener" in ${relPath}: ${tag}`);
+    }
+  }
+});
+
+test('Storefront pages have zero commercial RMB pricing and zero frozen domestic channels', () => {
+  const checkedPages = ['index.html', 'radar.html', 'pr-shield.html', 'adguard.html'];
+  const frozenChannels = ['闲鱼', '小红书', '知乎', '电鸭', '微信号', '飞书'];
+
+  for (const rel of checkedPages) {
+    const html = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    for (const ch of frozenChannels) {
+      assert.equal(html.includes(ch), false, `${rel} must not contain frozen domestic channel "${ch}"`);
+    }
+    assert.equal(/¥\s*(?:299|69|99)\b/.test(html), false, `${rel} must not contain RMB pricing tiers`);
+    const priceBlocks = [...html.matchAll(/<div class="price"[^>]*>([\s\S]*?)<\/div>/gi)];
+    for (const pb of priceBlocks) {
+      assert.equal(/¥\s*\d+/.test(pb[1]), false, `${rel} .price block must not contain RMB pricing: ${pb[1]}`);
+    }
+  }
+
+  const adguardHtml = readUtf8NoBom(path.join(DOCS_DIR, 'adguard.html'));
+  assert.ok(adguardHtml.includes('$0'), 'adguard.html must frame tool as $0 MIT self-serve');
+  assert.ok(adguardHtml.includes('MIT'), 'adguard.html must mention MIT license');
+  assert.equal(/¥\s*0/.test(adguardHtml), false, 'adguard.html must not contain ¥0');
+});
+
+test('No PII or live secret tokens or local username paths appear in site files', () => {
+  const files = walkFiles(SITE_ROOT, new Set(['.html', '.json', '.xml', '.txt', '.mjs', '.yml', '.md']));
+  const secretAndPathPatterns = [
+    /\bcreem_live_[A-Za-z0-9_-]{10,}\b/,
+    /\bapify_api_[A-Za-z0-9]{10,}\b/,
+    /\bghp_[A-Za-z0-9]{20,}\b/,
+    /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
+    /\bnpm_[A-Za-z0-9]{20,}\b/,
+    /\bsk_live_[A-Za-z0-9]{16,}\b/,
+    /[A-Za-z]:\\Users\\[^\s"'`<>]+/,
+    /\/Users\/[^\s"'`<>]+/,
+    /\/home\/[^\s"'`<>]+/,
+  ];
+
+  for (const f of files) {
+    const rel = path.relative(SITE_ROOT, f);
+    const text = readUtf8NoBom(f);
+    for (const re of secretAndPathPatterns) {
+      assert.equal(re.test(text), false, `Potential secret or local path matched ${re} in ${rel}`);
+    }
+  }
+});

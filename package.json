@@ -1,0 +1,10 @@
+{
+  "name": "kestrel-devtools-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kestrel DevTools static storefront, offline Token Calculator, and daily-synced Schema 2 model pricing API",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

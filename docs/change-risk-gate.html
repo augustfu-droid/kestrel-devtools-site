@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel Change Risk &amp; Approval Gate for Jira &amp; JSM — Documentation &amp; Support</title>
+  <meta name="description" content="Zero-egress Runs on Atlassian Forge app for Jira &amp; JSM: deterministic Change Risk Matrix, Approval SLA engine, native Workflow Validator, and SHA-256 SOC 2 / ISO 27001 audit export." />
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+    a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .badge { display: inline-block; background: #12263f; color: #38bdf8; border: 1px solid #1e3a5f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; margin-right: 8px; margin-bottom: 6px; }
+    .card { background: #121a2b; border: 1px solid #22304a; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    h1, h2, h3 { color: #fff; }
+    p, li { color: #cbd5e1; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #22304a; padding: 10px 12px; text-align: left; font-size: 14px; }
+    th { background: #0f172a; color: #fff; }
+  </style>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge">Runs on Atlassian</span>
+      <span class="badge">Paid via Atlassian</span>
+      <span class="badge">Zero External Egress</span>
+      <span class="badge">SOC 2 &amp; ISO 27001 Ready</span>
+    </div>
+
+    <h1>Kestrel Change Risk &amp; Approval Gate for Jira &amp; JSM</h1>
+    <p class="en">Pure Atlassian Forge change-governance app for Jira Software and Jira Service Management (JSM). Combine deterministic Change Risk Scoring, Parallel/Sequential Approvals with Approval SLAs, Project-Admin self-service configuration, native Workflow Validator enforcement, and SHA-256 tamper-evident SOC 2 / ISO 27001 audit exports — with zero external servers.</p>
+    <p class="zh">100% 基于 Atlassian Forge 原生构建的 Jira &amp; JSM 变更风险与审批门禁插件。将确定性变更风险矩阵、并行/串行审批与审批 SLA 倒计时、项目管理员自助配置（无需全局管理员权限）、原生工作流流转校验器（<code>jira:workflowValidator</code>）以及 SHA-256 防篡改 SOC 2 / ISO 27001 审计导出融为一体，全程零外部服务器数据出境。</p>
+
+    <div class="card">
+      <h2><span class="en">Key Capabilities</span><span class="zh">核心能力</span></h2>
+      <ul class="en">
+        <li><strong>Deterministic Risk Matrix:</strong> Computes <code>Impact (1–5) × Likelihood (1–5) × Environment Multiplier</code> (<code>dev 1.0x</code>, <code>staging 1.25x</code>, <code>prod 1.5x</code>, <code>regulated-prod 2.0x</code>) into LOW / MEDIUM / HIGH / CRITICAL risk bands with automatic re-approval invalidation upon risk escalation.</li>
+        <li><strong>Native Workflow Validator Gate:</strong> Deterministically blocks Jira/JSM transitions until required approvals are signed, high-risk scores receive a documented CAB Override, and Approval SLA rules are satisfied.</li>
+        <li><strong>Project-Admin Self-Service (No Global Admin Lock-In):</strong> Configure thresholds, environment multipliers, sequential/parallel modes, and SLA hours directly in Jira Project Settings.</li>
+        <li><strong>Graceful Inactive-User Handling &amp; Duplicate-Signer Guard:</strong> Automatically skips deactivated users without terminating workflows and prevents double-signing within the same revision.</li>
+        <li><strong>CAB Risk Register &amp; Tamper-Evident Audit Export:</strong> Real-time project CAB dashboard with SHA-256 hash-chain integrity verification and RFC 4180 formula-safe CSV + JSON compliance exports.</li>
+      </ul>
+      <ul class="zh">
+        <li><strong>确定性变更风险矩阵：</strong>按 <code>影响度 (1–5) × 发生概率 (1–5) × 环境权重</code>（开发 <code>1.0x</code> / 预发 <code>1.25x</code> / 生产 <code>1.5x</code> / 受监管生产 <code>2.0x</code>）自动定级，风险升级时自动递增版本并作废旧审批。</li>
+        <li><strong>原生工作流门禁拦截：</strong>通过 <code>jira:workflowValidator</code> 在工单流转时强校验审批人数、CAB 特批状态与审批 SLA 合规性，未达标直接拦截上线。</li>
+        <li><strong>项目管理员自助配置：</strong>直接在项目设置页配置风险阈值、环境权重、串行/并行模式与 SLA 时长，彻底告别“必须找全局 Jira 管理员”的运维瓶颈。</li>
+        <li><strong>离职/停用用户优雅容错与防重复签核：</strong>自动跳过已停用审批人避免流程卡死，同时严格阻止同一版本内重复签核。</li>
+        <li><strong>CAB 风险台账与防篡改合规导出：</strong>提供项目级 CAB 风险总览、SLA 违约监控、SHA-256 哈希链完整性校验以及防公式注入的 SOC 2 CSV / ISO 27001 JSON 一键导出。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Transparent Paid via Atlassian Pricing</span><span class="zh">透明定价（Paid via Atlassian）</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">User Tier</span><span class="zh">用户档位</span></th>
+            <th><span class="en">Monthly</span><span class="zh">月付单价</span></th>
+            <th><span class="en">100-User Benchmark</span><span class="zh">百人团队参考</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1–10 users</td>
+            <td><strong>Free ($0)</strong></td>
+            <td>$0 / mo</td>
+          </tr>
+          <tr>
+            <td>11–100 users</td>
+            <td><strong>$1.49 / user / mo</strong></td>
+            <td>$149 / mo</td>
+          </tr>
+          <tr>
+            <td>101–250 users</td>
+            <td><strong>$1.15 / user / mo</strong></td>
+            <td>Volume tier</td>
+          </tr>
+          <tr>
+            <td>251–1,000 users</td>
+            <td><strong>$0.80 / user / mo</strong></td>
+            <td>Enterprise tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Security, Data Residency &amp; Support</span><span class="zh">安全架构、数据驻留与支持</span></h2>
+      <p class="en"><strong>100% Runs on Atlassian:</strong> All compute (Forge <code>nodejs22.x</code>) and storage (Forge KVS <code>storage:app</code>) run exclusively inside Atlassian Cloud with zero outbound network permissions (no <code>external.fetch</code>, no remote backend tokens). Your Atlassian Cloud Data Residency applies automatically.</p>
+      <p class="zh"><strong>100% Runs on Atlassian：</strong>所有计算（Forge <code>nodejs22.x</code>）与存储（Forge KVS <code>storage:app</code>）均运行于 Atlassian 官方云端，未声明任何外部网络出口权限（零 <code>external.fetch</code>、零外部服务器），自动继承企业 Atlassian Cloud 数据驻留区域。</p>
+      <p>
+        <a href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> &middot;
+        <a href="./terms.html"><span class="en">Terms of Use / EULA</span><span class="zh">服务条款 / EULA</span></a> &middot;
+        <a href="./refund.html"><span class="en">Refund Policy</span><span class="zh">退款政策</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/codegeist-kestrel-guard/issues"><span class="en">Support &amp; Issue Tracker</span><span class="zh">官方支持与工单</span></a>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+    })();
+  </script>
+</body>
+</html>
