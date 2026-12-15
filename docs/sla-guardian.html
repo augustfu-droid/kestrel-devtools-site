@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel SLA Guardian for Jira &amp; JSM — Documentation &amp; Support</title>
+  <meta name="description" content="Zero-egress Runs on Atlassian Forge app for Jira &amp; JSM: 1-click Multi-Project SLA Policy Matrix, Business-Hour &amp; Holiday Calendars, Native JQL Entity Properties, and SHA-256 Compliance Reports." />
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+    a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .badge { display: inline-block; background: #12263f; color: #38bdf8; border: 1px solid #1e3a5f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; margin-right: 8px; margin-bottom: 6px; }
+    .card { background: #121a2b; border: 1px solid #22304a; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    h1, h2, h3 { color: #fff; }
+    p, li { color: #cbd5e1; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #22304a; padding: 10px 12px; text-align: left; font-size: 14px; }
+    th { background: #0f172a; color: #fff; }
+  </style>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge">Runs on Atlassian</span>
+      <span class="badge">Paid via Atlassian</span>
+      <span class="badge">Zero External Egress</span>
+      <span class="badge">Native JQL SLA Search</span>
+    </div>
+
+    <h1>Kestrel SLA Guardian for Jira &amp; JSM</h1>
+    <p class="en">Pure Atlassian Forge SLA engine for Jira Software and Jira Service Management (JSM). Apply SLA policies across dozens of spaces in 1 click, calculate exact business-hour &amp; holiday countdowns, query live SLA states natively in JQL (<code>kestrelSlaStatus</code>, <code>kestrelSlaRemainingMinutes</code>, <code>kestrelSlaBreached</code>), and export SHA-256 tamper-evident CSV &amp; JSON compliance reports — with zero external servers.</p>
+    <p class="zh">100% 基于 Atlassian Forge 原生构建的 Jira &amp; JSM 多项目 SLA 引擎。支持一键跨项目批量下发 SLA 策略矩阵、工作日历与节假日精准倒计时、原生 JQL 字段检索（<code>kestrelSlaStatus</code> / <code>kestrelSlaRemainingMinutes</code> / <code>kestrelSlaBreached</code>）以及 SHA-256 防篡改 CSV/JSON 合规报表导出，全程零外部服务器数据出境。</p>
+
+    <div class="card">
+      <h2><span class="en">Key Capabilities</span><span class="zh">核心能力</span></h2>
+      <ul class="en">
+        <li><strong>1-Click Multi-Project SLA Policy Matrix:</strong> Apply standardized SLA policies across dozens of Jira &amp; JSM projects simultaneously — eliminating manual per-space reconfiguration.</li>
+        <li><strong>Native JQL Entity Property Search:</strong> Indexes <code>kestrelSlaStatus</code> (<code>ON_TRACK</code>, <code>AT_RISK</code>, <code>BREACHED</code>, <code>MET</code>), <code>kestrelSlaRemainingMinutes</code>, and <code>kestrelSlaBreached</code> directly on Jira issues for native JQL queues, filters, and dashboards.</li>
+        <li><strong>Business-Hour &amp; Holiday Calendar Engine:</strong> Computes exact elapsed and remaining business minutes across Mon–Fri schedules, custom UTC timezone offsets, weekends, and company holidays.</li>
+        <li><strong>Event-Driven Triggers &amp; Hourly Breach Watcher:</strong> Automatically starts, pauses (e.g., <em>Waiting for customer</em>), resumes, and stops SLA clocks on issue events, plus an hourly scheduled watcher that flags <code>AT_RISK</code> (&lt;20% remaining) and <code>BREACHED</code> issues proactively.</li>
+        <li><strong>SHA-256 Tamper-Evident Compliance Reports:</strong> Export formula-injection-safe CSV and JSON compliance audit packs with cryptographic SHA-256 hash-chain verification.</li>
+      </ul>
+      <ul class="zh">
+        <li><strong>一键跨项目 SLA 策略矩阵：</strong>在全局控制台一键将标准化 SLA 策略批量下发至数十个 Jira/JSM 项目空间，彻底告别逐项目重复配置的痛点。</li>
+        <li><strong>原生 JQL SLA 检索字段：</strong>通过 <code>jira:entityProperty</code> 将 <code>kestrelSlaStatus</code>（<code>ON_TRACK</code> / <code>AT_RISK</code> / <code>BREACHED</code> / <code>MET</code>）、<code>kestrelSlaRemainingMinutes</code> 与 <code>kestrelSlaBreached</code> 写入工单索引，直接支持原生 JQL 队列、过滤器与仪表盘。</li>
+        <li><strong>工作日历与节假日精准引擎：</strong>精准计算跨日、跨周末、自定义时区偏移与法定节假日内的有效工作分钟数与预计违约时间。</li>
+        <li><strong>事件驱动 + 每小时违约巡检：</strong>工单创建/状态变更时自动启动、暂停（如 <em>Waiting for customer</em>）、恢复与停止计时，并由每小时定时任务主动标记 <code>AT_RISK</code>（剩余 &lt;20%）与 <code>BREACHED</code> 工单。</li>
+        <li><strong>SHA-256 防篡改合规导出：</strong>一键导出防电子表格公式注入的 CSV 与带 SHA-256 哈希链校验的 JSON 合规审计报告。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Transparent Paid via Atlassian Pricing</span><span class="zh">透明定价（Paid via Atlassian）</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">User Tier</span><span class="zh">用户档位</span></th>
+            <th><span class="en">Monthly</span><span class="zh">月付单价</span></th>
+            <th><span class="en">100-User Benchmark</span><span class="zh">百人团队参考</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1–10 users</td>
+            <td><strong>Free ($0)</strong></td>
+            <td>$0 / mo</td>
+          </tr>
+          <tr>
+            <td>11–100 users</td>
+            <td><strong>$1.19 / user / mo</strong></td>
+            <td>$119 / mo</td>
+          </tr>
+          <tr>
+            <td>101–250 users</td>
+            <td><strong>$0.89 / user / mo</strong></td>
+            <td>Volume tier</td>
+          </tr>
+          <tr>
+            <td>251–1,000 users</td>
+            <td><strong>$0.59 / user / mo</strong></td>
+            <td>Enterprise tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Security, Data Residency &amp; Support</span><span class="zh">安全架构、数据驻留与支持</span></h2>
+      <p class="en"><strong>100% Runs on Atlassian:</strong> All compute (Forge <code>nodejs22.x</code>) and storage (Forge KVS <code>storage:app</code>) run exclusively inside Atlassian Cloud with zero outbound network permissions (no <code>external.fetch</code>, no remote backend tokens). Your Atlassian Cloud Data Residency applies automatically.</p>
+      <p class="zh"><strong>100% Runs on Atlassian：</strong>所有计算（Forge <code>nodejs22.x</code>）与存储（Forge KVS <code>storage:app</code>）均运行于 Atlassian 官方云端，未声明任何外部网络出口权限（零 <code>external.fetch</code>、零外部服务器），自动继承企业 Atlassian Cloud 数据驻留区域。</p>
+      <p>
+        <a href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> &middot;
+        <a href="./terms.html"><span class="en">Terms of Use / EULA</span><span class="zh">服务条款 / EULA</span></a> &middot;
+        <a href="./refund.html"><span class="en">Refund Policy</span><span class="zh">退款政策</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/codegeist-kestrel-guard/issues"><span class="en">Support &amp; Issue Tracker</span><span class="zh">官方支持与工单</span></a>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+    })();
+  </script>
+</body>
+</html>
