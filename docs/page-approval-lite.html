@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel Page Approval &amp; Sign-Off Lite for Confluence — Documentation &amp; Support</title>
+  <meta name="description" content="Zero-egress Runs on Atlassian Forge app for Confluence Cloud: version-pinned page approvals with ?pageVersion links, 1-click bulk read confirmations, graceful inactive-user handling, and SHA-256 ISO 27001 / SOC 2 audit export." />
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; background: #0b0f19; color: #f1f5f9; line-height: 1.72; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+    a { color: #38bdf8; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; background: #121a2b; border: 1px solid #22304a; border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .lang-btn.active { background: #38bdf8; color: #04111d; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .badge { display: inline-block; background: #12263f; color: #38bdf8; border: 1px solid #1e3a5f; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; margin-right: 8px; margin-bottom: 6px; }
+    .card { background: #121a2b; border: 1px solid #22304a; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    h1, h2, h3 { color: #fff; }
+    p, li { color: #cbd5e1; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #22304a; padding: 10px 12px; text-align: left; font-size: 14px; }
+    th { background: #0f172a; color: #fff; }
+  </style>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = localStorage.getItem('kestrel_lang');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      var m = (q === 'zh' || q === 'en') ? q : ((s === 'zh' || s === 'en') ? s : (bZh ? 'zh' : 'en'));
+      document.documentElement.setAttribute('data-lang', m);
+      document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">&larr; <span class="en">Back to Kestrel DevTools</span><span class="zh">返回官网首页</span></a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en">English</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge">Runs on Atlassian</span>
+      <span class="badge">Paid via Atlassian</span>
+      <span class="badge">Zero External Egress</span>
+      <span class="badge">ISO 27001 &amp; SOC 2 Ready</span>
+    </div>
+
+    <h1>Kestrel Page Approval &amp; Sign-Off Lite for Confluence</h1>
+    <p class="en">Pure Atlassian Forge document governance app for Confluence Cloud. Pin approvals to exact page versions, automatically detect draft edits with direct <code>?pageVersion=&lt;N&gt;</code> links, launch 1-click space-wide Bulk Read Confirmations, and export SHA-256 tamper-evident ISO 27001 / SOC 2 audit logs — with zero external servers.</p>
+    <p class="zh">100% 基于 Atlassian Forge 原生构建的 Confluence Cloud 页面审批与批量阅读确认插件。支持精确版本锁定审批、页面修改后自动触发重审并保留 <code>?pageVersion=&lt;N&gt;</code> 上一已批版本直达链接、空间级/标签级一键批量审批与阅读回执，以及 SHA-256 防篡改 ISO 27001 / SOC 2 合规审计导出，全程零外部服务器数据出境。</p>
+
+    <div class="card">
+      <h2><span class="en">Key Capabilities</span><span class="zh">核心能力</span></h2>
+      <ul class="en">
+        <li><strong>Version-Pinned Page Approvals:</strong> Records exact Confluence page version, approver, timestamp, and comment. When a page is edited after approval, the <code>avi:confluence:updated:page</code> trigger automatically marks it <code>DRAFT_MODIFIED</code> with a direct <code>?pageVersion=&lt;N&gt;</code> link to the last approved version.</li>
+        <li><strong>1-Click Bulk Approval &amp; Bulk Read Confirmations:</strong> Assign required readers or approvers across an entire space or Confluence label filter (20+ pages in one action) and track real-time completion rates.</li>
+        <li><strong>Graceful Deactivated-User Handling &amp; Duplicate-Signer Guard:</strong> Automatically skips inactive/departed users without terminating active workflows, and blocks duplicate sign-offs on the same version.</li>
+        <li><strong>Cross-Space Approval Audit Center:</strong> Filter all pages by <code>Pending</code>, <code>Approved</code>, <code>Draft Modified</code>, or <code>Expired</code>, verify SHA-256 hash-chain integrity, and export formula-safe ISO 27001 / SOC 2 CSV &amp; JSON bundles.</li>
+      </ul>
+      <ul class="zh">
+        <li><strong>版本锁定页面审批与自动重审：</strong>精确记录 Confluence 页面版本号、审批人与签核时间；页面被编辑后自动触发 <code>avi:confluence:updated:page</code> 事件，将状态切换为 <code>DRAFT_MODIFIED</code> 并提供上一已批版本的 <code>?pageVersion=&lt;N&gt;</code> 直达链接。</li>
+        <li><strong>空间/标签一键批量审批与批量阅读确认：</strong>支持按整个空间或标签筛选一次性对 20+ 页面批量下发审批或阅读回执任务，实时统计完成率与逾期状态。</li>
+        <li><strong>离职/停用用户优雅容错与防重复签核：</strong>自动跳过已停用账号，彻底杜绝因成员离职导致审批流崩溃中断的问题，同时防止同一版本重复签核。</li>
+        <li><strong>跨空间审计中心与防篡改导出：</strong>支持按状态全局检索、SHA-256 哈希链完整性校验，以及防公式注入的 ISO 27001 / SOC 2 CSV 与 JSON 一键导出。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Transparent Paid via Atlassian Pricing</span><span class="zh">透明定价（Paid via Atlassian）</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">User Tier</span><span class="zh">用户档位</span></th>
+            <th><span class="en">Monthly</span><span class="zh">月付单价</span></th>
+            <th><span class="en">100-User Benchmark</span><span class="zh">百人团队参考</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1–10 users</td>
+            <td><strong>Free ($0)</strong></td>
+            <td>$0 / mo</td>
+          </tr>
+          <tr>
+            <td>11–100 users</td>
+            <td><strong>$0.69 / user / mo</strong></td>
+            <td>$69 / mo</td>
+          </tr>
+          <tr>
+            <td>101–250 users</td>
+            <td><strong>$0.55 / user / mo</strong></td>
+            <td>Volume tier</td>
+          </tr>
+          <tr>
+            <td>251–1,000 users</td>
+            <td><strong>$0.39 / user / mo</strong></td>
+            <td>Enterprise tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span class="en">Security, Data Residency &amp; Support</span><span class="zh">安全架构、数据驻留与支持</span></h2>
+      <p class="en"><strong>100% Runs on Atlassian:</strong> All compute (Forge <code>nodejs22.x</code>) and storage (Forge KVS <code>storage:app</code>) run exclusively inside Atlassian Cloud with zero outbound network permissions (no <code>external.fetch</code>, no remote backend tokens). Your Atlassian Cloud Data Residency applies automatically.</p>
+      <p class="zh"><strong>100% Runs on Atlassian：</strong>所有计算（Forge <code>nodejs22.x</code>）与存储（Forge KVS <code>storage:app</code>）均运行于 Atlassian 官方云端，未声明任何外部网络出口权限（零 <code>external.fetch</code>、零外部服务器），自动继承企业 Atlassian Cloud 数据驻留区域。</p>
+      <p>
+        <a href="./privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> &middot;
+        <a href="./terms.html"><span class="en">Terms of Use / EULA</span><span class="zh">服务条款 / EULA</span></a> &middot;
+        <a href="./refund.html"><span class="en">Refund Policy</span><span class="zh">退款政策</span></a> &middot;
+        <a href="https://github.com/augustfu-droid/codegeist-kestrel-guard/issues"><span class="en">Support &amp; Issue Tracker</span><span class="zh">官方支持与工单</span></a>
+      </p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var bZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function setM(m) {
+        if (m !== 'zh' && m !== 'en') m = bZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', m);
+        document.documentElement.lang = m === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('kestrel_lang', m); } catch (e) {}
+        btns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-lang') === m); });
+      }
+      setM(document.documentElement.getAttribute('data-lang'));
+      btns.forEach(function (b) { b.addEventListener('click', function () { setM(b.getAttribute('data-set-lang')); }); });
+    })();
+  </script>
+</body>
+</html>
