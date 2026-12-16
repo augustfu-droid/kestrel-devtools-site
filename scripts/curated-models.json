@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-15",
-  "cutoffCreatedUnix": 1797250980,
+  "lastSyncedDate": "2026-12-16",
+  "cutoffCreatedUnix": 1797366751,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -46,6 +46,16 @@
   },
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
+    {
+      "id": "qwen-qwen3.8-flash-next",
+      "openrouterId": "qwen/qwen3.8-flash-next",
+      "region": "cn",
+      "provider": "阿里 Qwen",
+      "label": "Qwen3.8 Flash Next",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.5,
+      "contextWindow": 262144
+    },
     {
       "id": "deepseek-deepseek-v4.1-flash-1214",
       "openrouterId": "deepseek/deepseek-v4.1-flash-1214",
