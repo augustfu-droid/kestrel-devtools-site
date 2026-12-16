@@ -41,7 +41,7 @@
     </div>
 
     <h1><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></h1>
-    <p><em><span class="en">Effective Date: November 28, 2026</span><span class="zh">生效日期：2026 年 11 月 28 日</span></em></p>
+    <p><em><span class="en">Effective Date: November 28, 2026 &middot; Last Updated: December 16, 2026</span><span class="zh">生效日期：2026 年 11 月 28 日 &middot; 最近更新：2026 年 12 月 16 日</span></em></p>
 
     <h2><span class="en">1. Local-First Software Design</span><span class="zh">一、本地优先架构</span></h2>
     <p class="en">Kestrel DevTools products — including TokenGuard CLI/MCP, TokenGuard for VS Code/Cursor, and ChatVault MD — execute 100% locally on your device. Your source code, git diffs, prompts, and exported AI chat transcripts are never transmitted to Kestrel DevTools servers.</p>
@@ -58,6 +58,26 @@
     <h2><span class="en">4. Data Retention &amp; Contact</span><span class="zh">四、数据保留与联系方式</span></h2>
     <p class="en">We do not sell or share personal data with third parties. To ask about your order data or request its deletion, use the merchant contact at the bottom of your Creem receipt. If you cannot find it, <a href="https://www.creem.io/contact">contact Creem</a>. Do not post personal or order information on GitHub.</p>
     <p class="zh">我们不出售、不向第三方共享任何个人数据。如需查询或删除订单关联数据，请通过 Creem 收据底部的商家联系方式私下联系我们。找不到收据时，请<a href="https://www.creem.io/contact">联系 Creem</a>。请勿在 GitHub 公开发布个人资料或订单信息。</p>
+
+    <h2><span class="en">5. Atlassian Cloud &amp; Forge Apps (Runs on Atlassian)</span><span class="zh">五、Atlassian Cloud 与 Forge 应用（Runs on Atlassian）</span></h2>
+    <p class="en">This section applies to all six Atlassian Cloud apps published by Kestrel DevTools Studio on the Atlassian Marketplace: <strong>Kestrel AI Guard</strong>, <strong>Kestrel PII &amp; Secret Shield for Jira</strong>, <strong>Kestrel PII &amp; Secret Shield for Confluence</strong>, <strong>Kestrel Change Risk &amp; Approval Gate</strong>, <strong>Kestrel Page Approval &amp; Sign-Off Lite</strong>, and <strong>Kestrel SLA Guardian</strong>.</p>
+    <p class="zh">本节适用于 Kestrel DevTools Studio 发布于 Atlassian Marketplace 的全部 6 款 Atlassian Cloud 应用：<strong>Kestrel AI Guard</strong>、<strong>Kestrel PII &amp; Secret Shield for Jira</strong>、<strong>Kestrel PII &amp; Secret Shield for Confluence</strong>、<strong>Kestrel Change Risk &amp; Approval Gate</strong>、<strong>Kestrel Page Approval &amp; Sign-Off Lite</strong> 及 <strong>Kestrel SLA Guardian</strong>。</p>
+    <ul class="en">
+      <li><strong>100% Runs on Atlassian &amp; Zero External Egress:</strong> All six apps execute exclusively inside Atlassian Forge serverless infrastructure with zero external network permissions in <code>manifest.yml</code>. Customer Jira issues, Confluence pages, comments, and audit records never leave Atlassian&rsquo;s cloud boundary and are never sent to Kestrel DevTools servers or third-party AI/analytics endpoints.</li>
+      <li><strong>Forge Storage (KVS) Scope &amp; Minimization:</strong> <em>Kestrel AI Guard</em> is completely stateless and stores no customer data. The five paid compliance and workflow apps use Atlassian-hosted, tenant-isolated Forge Key-Value Storage (<code>storage:app</code>) solely to store app configuration (policies, business-hour calendars, risk thresholds), approval/SLA/redaction status, tamper-evident SHA-256 audit digests, and Atlassian <code>accountId</code> references. Raw secrets, credentials, and unredacted PII copies are never stored.</li>
+      <li><strong>Access Control &amp; User Context:</strong> Interactive user actions execute via <code>asUser()</code> under the invoking Atlassian user&rsquo;s native Jira/Confluence permissions. Background event triggers and scheduled SLA watchers execute strictly within the tenant&rsquo;s Forge sandbox.</li>
+      <li><strong>Retention &amp; Deletion:</strong> Data stored in Forge Storage is retained only while the app is installed on your Atlassian Cloud site. Uninstalling the app triggers Atlassian&rsquo;s managed Forge Storage lifecycle deletion, and site/project administrators may clear or overwrite app configurations at any time.</li>
+      <li><strong>Billing (Paid via Atlassian):</strong> Paid app subscriptions, trials, invoicing, and taxes are processed directly by Atlassian Marketplace (Paid via Atlassian). Kestrel DevTools Studio never collects or stores payment card or bank details.</li>
+      <li><strong>Support &amp; Privacy Inquiries:</strong> For Atlassian app support, security questionnaires, or data-handling questions, contact us through our Atlassian Marketplace vendor support channel or email the support address listed on our Marketplace listing. Please do not include sensitive tenant data or personal credentials in public issue trackers.</li>
+    </ul>
+    <ul class="zh">
+      <li><strong>100% Runs on Atlassian 且零外部出网：</strong>全部 6 款应用均完全运行在 Atlassian Forge 托管环境中，<code>manifest.yml</code> 不声明任何外部网络出网权限。客户的 Jira 工单、Confluence 页面、评论与审计记录绝不离开 Atlassian 云边界，也不会发送至任何 Kestrel DevTools 服务器或第三方 AI/分析服务。</li>
+      <li><strong>Forge Storage（KVS）最小化存储：</strong><em>Kestrel AI Guard</em> 完全无状态，不存储任何客户数据；其余 5 款付费合规与工作流应用仅使用 Atlassian 托管、租户隔离的 Forge 键值存储（<code>storage:app</code>）保存应用配置（策略、工作日历、风险阈值）、审批/SLA/脱敏状态、防篡改 SHA-256 审计摘要及 Atlassian <code>accountId</code> 引用，绝不存储原始密钥、凭据或未脱敏 PII 副本。</li>
+      <li><strong>权限隔离与用户上下文：</strong>用户交互操作均通过 <code>asUser()</code> 在当前 Atlassian 用户的原生 Jira/Confluence 权限下执行；后台事件触发器与定时 SLA 巡检仅在当前租户的 Forge 沙箱内运行。</li>
+      <li><strong>数据保留与删除：</strong>Forge Storage 中的数据仅在应用安装于您的 Atlassian Cloud 站点期间保留；卸载应用后将随 Atlassian 托管的 Forge 存储生命周期自动清除，站点/项目管理员亦可随时重置或覆盖应用配置。</li>
+      <li><strong>计费方式（Paid via Atlassian）：</strong>付费订阅、试用、开票与税费均由 Atlassian Marketplace（Paid via Atlassian）直接处理，Kestrel DevTools Studio 不采集也不存储任何银行卡或支付信息。</li>
+      <li><strong>技术支持与隐私联系：</strong>如需 Atlassian 应用技术支持、安全问卷配合或数据处理咨询，请通过 Atlassian Marketplace 商家支持渠道或商店详情页公示的支持方式联系我们。请勿在公开 GitHub Issue 中张贴敏感租户数据或个人凭据。</li>
+    </ul>
   </div>
   <script>
     (function () {
