@@ -259,11 +259,34 @@ async function main() {
     `${DATE_START}${catalog.lastSyncedDate}${DATE_END}`
   );
 
+  // The FX rate used to be maintained in two places: buildApiPricingJson() refreshes
+  // api/model-prices.json, while calc.html kept its own hardcoded USD_TO_CNY. Nothing
+  // tied them together, so they drifted (html said 6.7017 while the published API said
+  // 6.713) and the calculator displayed a rate its own API contradicted. Patch the
+  // HTML from the same value that is written to the API, and fail loudly if the
+  // pattern is not found, so this cannot silently drift again.
+  const liveFx = await fetchLiveUsdToCny();
+  const apiPricesObj = buildApiPricingJson(liveFx);
+  const fxRate = apiPricesObj.usdToCny;
+  if (!Number.isFinite(fxRate) || fxRate <= 0) {
+    throw new Error(`Refusing to sync a non-finite FX rate: ${fxRate}`);
+  }
+
+  const fxConstRe = /(var\s+USD_TO_CNY\s*=\s*)([0-9]+(?:\.[0-9]+)?)(\s*;)/;
+  if (!fxConstRe.test(nextHtml)) {
+    throw new Error('calc.html USD_TO_CNY declaration not found; cannot sync FX rate');
+  }
+  nextHtml = nextHtml.replace(fxConstRe, `$1${fxRate}$3`);
+
+  const fxLabelRe = /(¥\s*RMB\s*\(≈)([0-9]+(?:\.[0-9]+)?)(\))/;
+  if (!fxLabelRe.test(nextHtml)) {
+    throw new Error('calc.html RMB toggle label not found; cannot sync displayed FX rate');
+  }
+  nextHtml = nextHtml.replace(fxLabelRe, `$1${fxRate.toFixed(2)}$3`);
+
   verifyCalcHtml(nextHtml);
 
-  const liveFx = await fetchLiveUsdToCny();
   const nextCatalogStr = JSON.stringify(catalog, null, 2) + '\n';
-  const apiPricesObj = buildApiPricingJson(liveFx);
   const apiPricesStr = JSON.stringify(apiPricesObj, null, 2) + '\n';
   if (!DRY_RUN) {
     fs.writeFileSync(CATALOG_PATH, nextCatalogStr, 'utf8');
