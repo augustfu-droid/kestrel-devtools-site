@@ -206,3 +206,33 @@ test('No PII or live secret tokens or local username paths appear in site files'
     }
   }
 });
+
+// The FX rate previously lived in two places with nothing tying them together:
+// the daily sync refreshed api/model-prices.json while calc.html kept a hardcoded
+// USD_TO_CNY, and the two drifted (6.7017 vs 6.713) without any test failing on
+// the pipeline. This pins the writer, not just the current value.
+test('The daily sync writes calc.html FX from the same value it publishes to the API', () => {
+  const script = readUtf8NoBom(path.join(SITE_ROOT, 'scripts', 'sync-calc-models.mjs'));
+
+  assert.ok(
+    /var\\s\+USD_TO_CNY/.test(script),
+    'sync-calc-models.mjs must patch the USD_TO_CNY declaration, or calc.html drifts again'
+  );
+  assert.ok(
+    script.includes('fxRate'),
+    'sync-calc-models.mjs must derive the HTML FX rate from the API object (fxRate)'
+  );
+  assert.ok(
+    /RMB\\s\*\\\(≈/.test(script),
+    'sync-calc-models.mjs must also refresh the displayed RMB toggle label'
+  );
+
+  // It must read the rate off the object it is about to write, never a second source.
+  const apiObjUse = script.indexOf('buildApiPricingJson(liveFx)');
+  const fxUse = script.indexOf('apiPricesObj.usdToCny');
+  assert.ok(apiObjUse !== -1 && fxUse !== -1, 'expected apiPricesObj.usdToCny to be assigned');
+  assert.ok(
+    fxUse > apiObjUse,
+    'fxRate must be read from apiPricesObj after it is built from the live rate'
+  );
+});
