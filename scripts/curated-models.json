@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-18",
-  "cutoffCreatedUnix": 1797366751,
+  "lastSyncedDate": "2026-12-19",
+  "cutoffCreatedUnix": 1797612338,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -63,7 +63,7 @@
       "provider": "DeepSeek",
       "label": "DeepSeek V4.1 Flash 1214",
       "inputPer1M": 0.034,
-      "outputPer1M": 0.46,
+      "outputPer1M": 0.75,
       "contextWindow": 1048576
     },
     {
@@ -72,8 +72,8 @@
       "region": "cn",
       "provider": "阿里 Qwen",
       "label": "Qwen4 35B A3B",
-      "inputPer1M": 0.06,
-      "outputPer1M": 0.36,
+      "inputPer1M": 0.02,
+      "outputPer1M": 0.15,
       "contextWindow": 1048576
     },
     {
@@ -200,6 +200,16 @@
       "outputPer1M": 0.6,
       "contextWindow": 1048576,
       "lockDirectPrice": true
+    },
+    {
+      "id": "google-gemini-helium",
+      "openrouterId": "google/gemini-helium",
+      "region": "global",
+      "provider": "Google",
+      "label": "Gemini Helium",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "contextWindow": 1048576
     },
     {
       "id": "openai-gpt-6.3-astra",
