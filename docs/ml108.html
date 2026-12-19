@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
+  <link rel="canonical" href="https://kestreldevtools.site/ml108.html" />
+  <title>Ink into Stars: Machine Learning in 108 Lectures — Kestrel DevTools</title>
+  <meta name="description" content="DRM-free single-file offline HTML book: 108 Chinese Machine Learning lectures, 165 inline InkStar geometric figures, and 53,156 native MathML equations. Available in RMB (¥39 Mianbaoduo) and USD ($15 Creem). 《墨点成星：108 讲机器学习从零到一》离线精排完整版。" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="Ink into Stars: Machine Learning in 108 Lectures — 165 Inline Figures &amp; 53,156 Native MathML" />
+  <meta property="og:description" content="100% offline single-file HTML edition of ML 108 (108 Chinese lectures, 165 embedded InkStar diagrams, 53,156 native MathML equations). Instant Ctrl+F search &amp; print-to-PDF." />
+  <meta property="og:url" content="https://kestreldevtools.site/ml108.html" />
+  <meta property="og:image" content="https://kestreldevtools.site/media/ml108/l026_diamond.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Ink into Stars: Machine Learning in 108 Lectures (《墨点成星：108 讲机器学习从零到一》)",
+    "author": {
+      "@type": "Organization",
+      "name": "Kestrel DevTools",
+      "url": "https://kestreldevtools.site/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kestrel DevTools"
+    },
+    "inLanguage": "zh-CN",
+    "bookFormat": "https://schema.org/EBook",
+    "url": "https://kestreldevtools.site/ml108.html",
+    "image": "https://kestreldevtools.site/media/ml108/l026_diamond.png",
+    "description": "DRM-free single-file offline HTML textbook covering 108 Machine Learning lectures in Chinese, 165 embedded InkStar geometric figures, and 53,156 native MathML equations.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "39",
+        "priceCurrency": "CNY",
+        "availability": "https://schema.org/InStock",
+        "url": "https://mbd.pub/o/bread/YZaZlpltZQ==",
+        "description": "Domestic RMB Edition via Mianbaoduo (5.27 MB 64-color palette lossless ZIP)"
+      },
+      {
+        "@type": "Offer",
+        "price": "15",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl",
+        "description": "Overseas USD Edition via Creem MoR (12.13 MB full ZIP)"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121a2b;
+      --surface-2: #172238;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --zh-text: #cbd5e1;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --paper: #faf6ee;
+      --paper-border: #d8ccb8;
+      --ink: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #152340 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: #04111d; }
+
+    .sep { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .zh-block { margin-top: 0; color: var(--muted); }
+
+    .hero { padding: 44px 0 28px; max-width: 900px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.4);
+      color: #fbbf24; font-size: 13px; font-weight: 600;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.18; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 14px; }
+    .lang-note {
+      display: inline-block; margin: 0 0 22px; padding: 8px 14px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: #cbd5e1; font-size: 13.5px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 11px 20px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; transition: opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #22c55e); color: #04111d; }
+    .btn-warm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b0f02; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin: 28px 0 12px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    h2 { font-size: 24px; margin: 48px 0 16px; letter-spacing: -0.01em; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 520px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+    .fig-card {
+      background: var(--paper); border: 1px solid var(--paper-border); border-radius: 16px;
+      padding: 16px; color: var(--ink); display: flex; flex-direction: column; gap: 10px;
+    }
+    .fig-card img {
+      width: 100%; height: auto; border-radius: 10px; display: block;
+      border: 1px solid rgba(30,41,59,0.08);
+    }
+    .fig-cap { font-size: 13.5px; line-height: 1.5; color: #334155; margin: 0; }
+    .fig-cap strong { color: #0f172a; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card h3 { margin: 6px 0 8px; font-size: 17.5px; line-height: 1.35; }
+    .card p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+    .faq-box {
+      margin-top: 48px; padding: 24px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .faq-box h2 { margin-top: 0; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .faq-item {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .faq-item a { color: var(--accent); text-decoration: none; }
+
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = localStorage.getItem('kestrel_lang');
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        var mode = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? '《墨点成星：108 讲机器学习从零到一》离线完整版 — Kestrel DevTools'
+          : 'Ink into Stars: Machine Learning in 108 Lectures — Kestrel DevTools';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Kestrel <span>DevTools</span></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="./"><span class="en">Home</span><span class="sep"> · </span><span class="zh">首页</span></a>
+          <a href="./calc.html"><span class="en">Free Token Calc</span><span class="sep"> · </span><span class="zh">免费算 Token</span></a>
+          <a href="./radar.html"><span class="en">Agent Radar</span><span class="sep"> · </span><span class="zh">用量雷达</span></a>
+          <a href="./#books"><span class="en">All 5 Books</span><span class="sep"> · </span><span class="zh">全部 5 套书</span></a>
+          <a href="./privacy.html"><span class="en">Privacy</span><span class="sep"> · </span><span class="zh">隐私</span></a>
+          <a href="./terms.html"><span class="en">Terms</span><span class="sep"> · </span><span class="zh">条款</span></a>
+          <a href="./refund.html"><span class="en">Refunds</span><span class="sep"> · </span><span class="zh">退款</span></a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="badge">
+        <span class="en">DRM-Free Single-File Offline Book · 108 Lectures · 165 InkStar Figures · 53,156 Native MathML</span>
+        <span class="sep"> ｜ </span>
+        <span class="zh">无 DRM 单文件离线精排书 · 108 讲 · 165 张水墨原创图 · 53,156 原生 MathML</span>
+      </span>
+      <h1>
+        <span class="en">Ink into Stars: Machine Learning in 108 Lectures</span>
+        <span class="zh">《墨点成星：108 讲机器学习从零到一》</span>
+      </h1>
+      <p class="sub">
+        <span class="en">Every lecture pairs geometric intuition, hand-worked derivations, custom InkStar diagrams, and fixed-seed Python verification — compiled into a single 100% offline HTML book with all 165 figures embedded inline, instant <code>Ctrl+F</code> full-text search, and <code>Ctrl+P</code> print-to-PDF layout.</span>
+        <span class="zh zh-block">把机器学习从「直觉 → 手算推导 → 几何图形 → 固定随机种子 Python 验证」讲透的 108 讲系统教程，现已编译为 100% 断网可看的单文件离线精排 HTML 电子书：165 张 InkStar 水墨风配图全量 base64 内嵌、永不断图，支持 108 讲目录跳转、<code>Ctrl+F</code> 全文秒搜与 <code>Ctrl+P</code> 一键导出高清 PDF。</span>
+      </p>
+      <div class="lang-note">
+        <span class="en"><strong>Language Notice:</strong> All 108 chapters are written in Simplified Chinese (with 2 English sample lectures on GitHub). Preview the full Chinese text free on GitHub before purchasing the compiled offline edition.</span>
+        <span class="zh"><strong>语言与试读说明：</strong>全书 108 讲为简体中文正文（GitHub 仓库另含 2 讲英文试读样章）。建议先在 GitHub 免费试读正文，喜欢再入手单文件精排离线全集。</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-warm" href="https://mbd.pub/o/bread/YZaZlpltZQ==" target="_blank" rel="nofollow noopener"><span class="en">Buy via Mianbaoduo (¥39 RMB)</span><span class="sep"> · </span><span class="zh">国内面包多直购 (早鸟 ¥39)</span></a>
+        <a class="btn btn-primary" href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="nofollow noopener"><span class="en">Buy via Creem ($15 USD)</span><span class="sep"> · </span><span class="zh">海外 Creem 购买 ($15 USD)</span></a>
+        <a class="btn btn-ghost" href="https://github.com/augustfu-droid/ml108" target="_blank" rel="noopener"><span class="en">Read Free on GitHub</span><span class="sep"> · </span><span class="zh">免费试读 108 讲正文 (GitHub)</span></a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">108</div>
+        <div class="stat-label"><span class="en">Complete Lectures (L001–L108)</span><span class="zh">完整体系讲义（第 1–108 讲）</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">165 / 165</div>
+        <div class="stat-label"><span class="en">Inline InkStar Figures (Zero Broken Links)</span><span class="zh">水墨原创配图全内嵌（永不断图）</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">53,156</div>
+        <div class="stat-label"><span class="en">Native MathML Equations (Zero CDN)</span><span class="zh">浏览器原生 MathML 公式（无需 MathJax）</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label"><span class="en">Offline Single HTML · Zero DRM</span><span class="zh">断网单文件直开 · 无 DRM 买断</span></div>
+      </div>
+    </div>
+
+    <h2 id="gallery">
+      <span class="en">InkStar Geometric Figure Previews (4 of 165 Embedded Diagrams)</span>
+      <span class="zh">InkStar 宣纸水墨配图实拍预览（全书共内嵌 165 张）</span>
+    </h2>
+    <div class="gallery">
+      <figure class="fig-card">
+        <img src="./media/ml108/l020_projection.png" alt="Lecture 20: Ordinary Least Squares Orthogonal Projection onto Column Space" loading="lazy" />
+        <figcaption class="fig-cap">
+          <span class="en"><strong>Lecture 20 — OLS Orthogonal Projection:</strong> Why minimizing squared residuals drops a perpendicular foot onto the column space <code>col(X)</code>.</span>
+          <span class="zh"><strong>第 20 讲 · 最小二乘列空间正交投影：</strong>一目了然看懂残差向量为何必然垂直于特征列空间，正规方程不再死记硬背。</span>
+        </figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./media/ml108/l026_diamond.png" alt="Lecture 26: L1 Lasso Diamond Corner Sparsity vs L2 Ridge Circle" loading="lazy" />
+        <figcaption class="fig-cap">
+          <span class="en"><strong>Lecture 26 — L1 Lasso Diamond vs. L2 Ridge Circle:</strong> Loss contours hitting a sharp L1 corner drive weights strictly to zero while L2 shrinks smoothly.</span>
+          <span class="zh"><strong>第 26 讲 · L1 菱形角稀疏解 vs L2 岭回归圆周：</strong>等高线撞上 L1 尖角与 L2 圆周的几何对比，直觉秒懂特征选择与权重衰减。</span>
+        </figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./media/ml108/l046_street.png" alt="Lecture 46: SVM Maximum-Margin Empty Street and Support Vectors" loading="lazy" />
+        <figcaption class="fig-cap">
+          <span class="en"><strong>Lecture 46 — SVM Maximum-Margin Empty Street:</strong> Visualizing the widest margin corridor anchored exclusively by support vectors.</span>
+          <span class="zh"><strong>第 46 讲 · SVM 最大间隔空街心与支持向量：</strong>将支持向量机还原为穿过样本群的最宽「空街心」，清晰呈现间隔边界与支撑点。</span>
+        </figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./media/ml108/l075_graph.png" alt="Lecture 75: Computational Graph and Automatic Differentiation Backpropagation" loading="lazy" />
+        <figcaption class="fig-cap">
+          <span class="en"><strong>Lecture 75 — Computational Graph &amp; Backpropagation:</strong> Forward values and reverse-mode chain-rule gradients traced node by node.</span>
+          <span class="zh"><strong>第 75 讲 · 计算图与反向传播自动微分：</strong>前向数值与反向局部梯度逐节点流转，彻底打通链式法则与深度学习框架底层。</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2 id="syllabus">
+      <span class="en">6-Module 108-Lecture Curriculum Roadmap</span>
+      <span class="zh">全书六大模块 · 108 讲系统路线图</span>
+    </h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">Module 1 · L001–L019</div>
+          <h3><span class="en">Foundations &amp; Optimization Intuition</span><span class="zh">线性代数、微积分直觉与优化基石</span></h3>
+          <p class="en">Vectors, inner products, matrix rank, gradients, convexity, step-size stability, and hand-worked gradient descent trajectories.</p>
+          <p class="zh zh-block">向量内积、矩阵秩与投影、梯度与凸优化直觉、步长震荡与手算梯度下降收敛轨迹。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Module 2 · L020–L027</div>
+          <h3><span class="en">Linear Models &amp; Regularization</span><span class="zh">线性模型、最小二乘与正则化</span></h3>
+          <p class="en">Normal equations, bias-variance decomposition, multicollinearity, Ridge (L2), Lasso (L1), and Elastic Net geometry.</p>
+          <p class="zh zh-block">正交投影与正规方程、偏差-方差分解、多重共线性诊断、岭回归（L2）、Lasso（L1）与弹性网几何解释。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Module 3 · L028–L033</div>
+          <h3><span class="en">Classification &amp; Decision Thresholds</span><span class="zh">分类模型、概率校准与代价阈值</span></h3>
+          <p class="en">Logistic regression, log-odds, Softmax cross-entropy, probability calibration, ROC/PR curves, and cost-sensitive cutoffs.</p>
+          <p class="zh zh-block">逻辑回归与对数几率、Softmax 交叉熵、概率校准、不平衡数据下的 ROC/PR 曲线与业务代价阈值。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Module 4 · L034–L057</div>
+          <h3><span class="en">Non-Parametric, Trees, Ensembles &amp; SVM</span><span class="zh">KNN、决策树、集成学习与支持向量机</span></h3>
+          <p class="en">KNN distance scaling, Gini/entropy splits, Bagging &amp; Random Forests, GBDT &amp; XGBoost second-order boosts, kernels, and soft-margin SVMs.</p>
+          <p class="zh zh-block">KNN 度量缩放、基尼与信息熵分裂、随机森林、GBDT/XGBoost 二阶泰勒近似、核技巧与软间隔 SVM。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Module 5 · L058–L075</div>
+          <h3><span class="en">Unsupervised, Leak-Free Pipelines &amp; XAI</span><span class="zh">无监督学习、防泄漏 Pipeline 与可解释性</span></h3>
+          <p class="en">K-Means, hierarchical clustering, PCA, t-SNE, LOF anomaly detection, strict fold-inside CV pipelines, PDP, and SHAP attribution.</p>
+          <p class="zh zh-block">聚类与降维（PCA/t-SNE）、LOF 异常检测、交叉验证防数据泄漏与折内 Pipeline、PDP 与 SHAP 可解释性。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Module 6 · L076–L108</div>
+          <h3><span class="en">Deep Learning Graphs &amp; RL Core</span><span class="zh">深度学习计算图、注意力机制与强化学习核心</span></h3>
+          <p class="en">Computational graphs, backpropagation, normalization, residual paths, attention mechanics, and Markov decision &amp; policy-gradient fundamentals.</p>
+          <p class="zh zh-block">自动微分计算图、归一化与残差路径、Attention 核心机制，以及马尔可夫决策过程与策略梯度精要。</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq-box" id="delivery">
+      <h2>
+        <span class="en">Instant Delivery Options &amp; FAQ</span>
+        <span class="zh">双渠道购买交付说明与常见问题</span>
+      </h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3><span class="en">Domestic RMB — Mianbaoduo (¥39)</span><span class="zh">国内人民币直购 — 面包多（早鸟 ¥39）</span></h3>
+          <p class="en">Supports Alipay &amp; WeChat Pay with instant download of <code>ML108-offline-108-lectures-mbd.zip</code> (<strong>5.27 MB</strong>, visually lossless 64-color palette-indexed InkStar figures, all 108 lectures + 165 inline images + 53,156 native MathML). <a href="https://mbd.pub/o/bread/YZaZlpltZQ==" target="_blank" rel="nofollow noopener">Open Mianbaoduo checkout &rarr;</a></p>
+          <p class="zh">支持微信 / 支付宝付款后自动发货，立即下载 <code>ML108-offline-108-lectures-mbd.zip</code>（<strong>5.27 MB</strong>，64 色调色板无损精简版，完整包含 108 讲正文 + 165 张内嵌水墨图 + 53,156 原生 MathML），解压双击 HTML 即可阅读。<a href="https://mbd.pub/o/bread/YZaZlpltZQ==" target="_blank" rel="nofollow noopener">前往面包多购买 &rarr;</a></p>
+        </div>
+        <div class="faq-item">
+          <h3><span class="en">Overseas USD — Creem MoR ($15)</span><span class="zh">海外美元购买 — Creem（$15 USD）</span></h3>
+          <p class="en">Global cards, Apple Pay &amp; automated VAT/sales tax invoices handled by Creem. Instant download of <code>ML108-offline-108-lectures.zip</code> (<strong>12.13 MB</strong> full ZIP), backed by our <a href="./refund.html">14-day refund policy</a>. <a href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="nofollow noopener">Open Creem checkout &rarr;</a></p>
+          <p class="zh">支持国际信用卡 / Apple Pay 与全球税费收据（由 Creem 作为 Merchant of Record 自动开具），付款即发 <code>ML108-offline-108-lectures.zip</code>（<strong>12.13 MB</strong> 完整包），享 <a href="./refund.html">14 天退款保障</a>。<a href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="nofollow noopener">前往 Creem 购买 &rarr;</a></p>
+        </div>
+        <div class="faq-item">
+          <h3><span class="en">How do I read &amp; export PDF?</span><span class="zh">如何阅读与导出高清 PDF？</span></h3>
+          <p class="en">Unzip and double-click the single HTML file in Chrome, Edge, Safari, or any mobile browser — zero internet required. Use the built-in 108-lecture sidebar TOC, <code>Ctrl+F</code> for full-text search, or <code>Ctrl+P</code> to save a crisp PDF.</p>
+          <p class="zh">解压后直接用 Chrome / Edge / Safari 或手机浏览器双击打开单个 HTML 文件即可（100% 离线、零云端请求）。内置 108 讲目录跳转，支持 <code>Ctrl+F</code> 全文检索，按 <code>Ctrl+P</code> 可直接另存为高清 PDF。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Kestrel DevTools</strong> ·
+        <span class="en">Independent Software &amp; Technical Publishing</span>
+        <span class="sep"> / </span>
+        <span class="zh">独立软件工具与技术出版</span>
+      </div>
+      <div>
+        <a href="./">Home</a> ·
+        <a href="./zh.html">中文版</a> ·
+        <a href="./en.html">English</a> ·
+        <a href="./privacy.html"><span class="en">Privacy</span><span class="sep">/</span><span class="zh">隐私</span></a> ·
+        <a href="./terms.html"><span class="en">Terms</span><span class="sep">/</span><span class="zh">条款</span></a> ·
+        <a href="./refund.html"><span class="en">Refunds</span><span class="sep">/</span><span class="zh">退款</span></a> ·
+        <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+      function applyLang(mode, updateUrl) {
+        if (mode !== 'zh' && mode !== 'en') mode = browserZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? '《墨点成星：108 讲机器学习从零到一》离线完整版 — Kestrel DevTools'
+          : 'Ink into Stars: Machine Learning in 108 Lectures — Kestrel DevTools';
+        try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === mode);
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', mode);
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      }
+      var cur = document.documentElement.getAttribute('data-lang');
+      applyLang(cur, false);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyLang(b.getAttribute('data-set-lang'), true);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
