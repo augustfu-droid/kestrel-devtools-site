@@ -99,7 +99,7 @@ test('calc.html enforces connect-src none CSP, preserves sync markers, parses in
   assert.ok(calcHtml.includes(`≈${apiPrices.usdToCny.toFixed(2)}`), 'calc.html RMB toggle should display live rounded FX rate');
 });
 
-test('Landing pages and llms.txt align on Agent Usage Radar v1.2.1, 38+ tools, 88/88 tests, and USD pricing', () => {
+test('Landing pages and llms.txt align on Agent Usage Radar v1.2.3, 38+ tools, 105/105 tests, and USD pricing', () => {
   const files = [
     'index.html',
     'radar.html',
@@ -112,7 +112,8 @@ test('Landing pages and llms.txt align on Agent Usage Radar v1.2.1, 38+ tools, 8
 
   for (const rel of files) {
     const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
-    assert.ok(text.includes('v1.2.1') || text.includes('@1.2.1'), `${rel} must reference v1.2.1`);
+    assert.ok(text.includes('v1.2.3') || text.includes('@1.2.3'), `${rel} must reference v1.2.3`);
+    assert.equal(text.includes('v1.2.1') || text.includes('@1.2.1'), false, `${rel} must not contain stale v1.2.1`);
     assert.equal(text.includes('v1.2.0') || text.includes('@1.2.0'), false, `${rel} must not contain stale v1.2.0`);
     assert.ok(text.includes('$14.90'), `${rel} must reference $14.90`);
   }
@@ -126,7 +127,8 @@ test('Landing pages and llms.txt align on Agent Usage Radar v1.2.1, 38+ tools, 8
 
   for (const rel of ['radar.html', 'llms.txt']) {
     const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
-    assert.ok(text.includes('88/88'), `${rel} must advertise 88/88 tests`);
+    assert.ok(text.includes('105/105'), `${rel} must advertise 105/105 tests`);
+    assert.equal(text.includes('88/88'), false, `${rel} must not contain stale 88/88`);
   }
 
   const indexHtml = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
