@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-19",
+  "lastSyncedDate": "2026-12-20",
   "cutoffCreatedUnix": 1797612338,
   "watchedVendors": {
     "qwen": {
@@ -47,6 +47,26 @@
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
     {
+      "id": "minimax-minimax-m4-highspeed",
+      "region": "cn",
+      "provider": "MiniMax",
+      "label": "MiniMax-M4-Highspeed",
+      "inputPer1M": 1.6,
+      "outputPer1M": 6.2,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
+      "id": "doubao-seed-2.2-turbo",
+      "region": "cn",
+      "provider": "字节豆包",
+      "label": "Doubao Seed 2.2 Turbo",
+      "inputPer1M": 0.4469,
+      "outputPer1M": 2.2343,
+      "contextWindow": 1048576,
+      "lockDirectPrice": true
+    },
+    {
       "id": "qwen-qwen3.8-flash-next",
       "openrouterId": "qwen/qwen3.8-flash-next",
       "region": "cn",
@@ -63,7 +83,7 @@
       "provider": "DeepSeek",
       "label": "DeepSeek V4.1 Flash 1214",
       "inputPer1M": 0.034,
-      "outputPer1M": 0.75,
+      "outputPer1M": 0.6,
       "contextWindow": 1048576
     },
     {
@@ -119,12 +139,13 @@
     },
     {
       "id": "glm-5.4",
+      "openrouterId": "z-ai/glm-5.4",
       "region": "cn",
       "provider": "智谱 GLM",
       "label": "GLM-5.4",
-      "inputPer1M": 0.56,
-      "outputPer1M": 1.76,
-      "contextWindow": 1000000,
+      "inputPer1M": 1.4,
+      "outputPer1M": 4.4,
+      "contextWindow": 1048576,
       "lockDirectPrice": true
     },
     {
