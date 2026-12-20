@@ -164,7 +164,48 @@ test('All Creem product links across HTML pages use known IDs and rel="nofollow 
   }
 });
 
-test('Storefront pages have zero commercial RMB pricing and zero frozen domestic channels', () => {
+// This is a product-specific contract, not a general RMB exemption.
+const ML108_OFFERS = [
+  { priceCurrency: 'CNY', price: '39', url: 'https://mbd.pub/o/bread/YZaZlpltZQ==', display: '¥39', channel: /RMB|Mianbaoduo|面包多/, otherChannel: /USD|美元|Creem/i },
+  { priceCurrency: 'USD', price: '15', url: 'https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl', display: '$15', channel: /USD|Creem/, otherChannel: /RMB|CNY|人民币|面包多|Mianbaoduo/i },
+];
+const moneyIn = (html) => html.replace(/<[^>]*>/g, '').match(/[¥￥$]\s*\d+(?:\.\d+)?/g) || [];
+const linksIn = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+
+function assertMl108Ctas(html, context) {
+  const pricedLinks = linksIn(html).filter((m) => moneyIn(m[2]).length);
+  assert.equal(pricedLinks.length, 2, `${context}: exactly two priced purchase links required`);
+  for (const offer of ML108_OFFERS) {
+    const matches = pricedLinks.filter((m) => m[1] === offer.url);
+    assert.equal(matches.length, 1, `${context}: missing or duplicate ${offer.priceCurrency} product link`);
+    const link = matches[0];
+    for (const lang of ['en', 'zh']) {
+      const labels = [...link[2].matchAll(new RegExp(`<span class="${lang}">([\\s\\S]*?)<\\/span>`, 'g'))];
+      assert.equal(labels.length, 1, `${context}: ${lang} purchase label required`);
+      assert.deepEqual(moneyIn(labels[0][1]), [offer.display], `${context}: ${lang} price/currency must match its checkout`);
+      assert.match(labels[0][1], offer.channel, `${context}: ${lang} payment channel must match its checkout`);
+      assert.doesNotMatch(labels[0][1], offer.otherChannel, `${context}: ${lang} must not mix payment channels`);
+    }
+    assert.deepEqual(moneyIn(link[2]), [offer.display, offer.display], `${context}: no extra CTA prices`);
+    const rel = link[0].match(/\brel="([^"]*)"/i)?.[1].split(/\s+/) || [];
+    assert.ok(rel.includes('nofollow') && rel.includes('noopener'), `${context}: purchase link rel required`);
+  }
+}
+
+function verifiedMl108PriceOffset(html) {
+  // Anchor to the product heading, not the surrounding card (which also contains Chip Atlas).
+  const sections = [...html.matchAll(/<h3>\s*<span class="en">Ink into Stars: ML 108 Lectures<\/span>[\s\S]*?<\/h3>[\s\S]*?<div class="cta-row">[\s\S]*?<\/div>/g)];
+  assert.equal(sections.length, 1, 'index.html: exactly one ML 108 section required');
+  const section = sections[0];
+  const prices = [...section[0].matchAll(/<div class="price"[^>]*>([\s\S]*?)<\/div>/gi)];
+  assert.equal(prices.length, 1, 'index.html: ML 108 must have exactly one price block');
+  assert.match(prices[0][1], /^\$15 USD \/ ¥39 RMB(?:\s|<)/, 'index.html: ML 108 requires explicit USD/RMB labels');
+  assert.deepEqual(moneyIn(prices[0][1]), ['$15', '¥39'], 'index.html: ML 108 prices must be exact');
+  assertMl108Ctas(section[0], 'index.html ML 108');
+  return section.index + prices[0].index;
+}
+
+test('Storefront pages allow only the verified ML 108 RMB offer and zero frozen domestic channels', () => {
   const checkedPages = ['index.html', 'radar.html', 'pr-shield.html', 'adguard.html'];
   const frozenChannels = ['闲鱼', '小红书', '知乎', '电鸭', '微信号', '飞书'];
 
@@ -174,8 +215,10 @@ test('Storefront pages have zero commercial RMB pricing and zero frozen domestic
       assert.equal(html.includes(ch), false, `${rel} must not contain frozen domestic channel "${ch}"`);
     }
     assert.equal(/¥\s*(?:299|69|99)\b/.test(html), false, `${rel} must not contain RMB pricing tiers`);
+    const allowedPriceOffset = rel === 'index.html' ? verifiedMl108PriceOffset(html) : -1;
     const priceBlocks = [...html.matchAll(/<div class="price"[^>]*>([\s\S]*?)<\/div>/gi)];
     for (const pb of priceBlocks) {
+      if (pb.index === allowedPriceOffset) continue; // Only this exact, fully verified product block.
       assert.equal(/¥\s*\d+/.test(pb[1]), false, `${rel} .price block must not contain RMB pricing: ${pb[1]}`);
     }
   }
@@ -184,6 +227,35 @@ test('Storefront pages have zero commercial RMB pricing and zero frozen domestic
   assert.ok(adguardHtml.includes('$0'), 'adguard.html must frame tool as $0 MIT self-serve');
   assert.ok(adguardHtml.includes('MIT'), 'adguard.html must mention MIT license');
   assert.equal(/¥\s*0/.test(adguardHtml), false, 'adguard.html must not contain ¥0');
+});
+
+test('ML 108 landing page binds both currencies to the correct CTA, FAQ and structured offer', () => {
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'ml108.html'));
+  const description = html.match(/<meta name="description" content="([^"]+)"/);
+  assert.ok(description, 'ml108.html: search description required');
+  assert.deepEqual(moneyIn(description[1]), ['¥39', '$15'], 'ml108.html: search description prices must match');
+  assert.match(description[1], /RMB \(¥39 Mianbaoduo\) and USD \(\$15 Creem\)/, 'ml108.html: search description channels must match');
+  const ctas = [...html.matchAll(/<div class="cta-row">([\s\S]*?)<\/div>/g)];
+  assert.equal(ctas.length, 1, 'ml108.html: exactly one hero CTA row required');
+  assertMl108Ctas(ctas[0][1], 'ml108.html hero');
+
+  const faqs = [...html.matchAll(/<div class="faq-item">([\s\S]*?)<\/div>/g)];
+  for (const [i, offer] of ML108_OFFERS.entries()) {
+    assert.ok(faqs[i], `ml108.html: ${offer.priceCurrency} delivery FAQ required`);
+    const faq = faqs[i][1];
+    assert.deepEqual(moneyIn(faq), [offer.display, offer.display], `ml108.html: ${offer.priceCurrency} FAQ prices must match`);
+    assert.doesNotMatch(faq, offer.otherChannel, `ml108.html: ${offer.priceCurrency} FAQ must not mix payment channels`);
+    const paymentLinks = linksIn(faq).filter((m) => !m[1].startsWith('./'));
+    assert.deepEqual(paymentLinks.map((m) => m[1]), [offer.url, offer.url], `ml108.html: ${offer.priceCurrency} FAQ checkout links must match`);
+  }
+
+  const metadata = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(metadata.length, 1, 'ml108.html: Book structured data required');
+  const book = JSON.parse(metadata[0][1]);
+  assert.equal(book['@type'], 'Book');
+  assert.deepEqual(book.offers.map(({ priceCurrency, price, url }) => ({ priceCurrency, price, url })),
+    ML108_OFFERS.map(({ priceCurrency, price, url }) => ({ priceCurrency, price, url })),
+    'ml108.html: structured offer prices/currencies/URLs must match the visible checkout options');
 });
 
 test('No PII or live secret tokens or local username paths appear in site files', () => {
