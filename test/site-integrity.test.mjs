@@ -624,3 +624,28 @@ test('every page that sells Pro also says the purchase is reversible', () => {
     assert.match(html, /refund\.html/, `${page} must link the policy it promises`);
   }
 });
+
+test('the free tier advertised on radar.html is the free tier the CLI implements', () => {
+  // The page used to sell Community as `scan` + `sync-prices` only, while the
+  // product is now tiered: a last-7-days JSON export and a permanently free
+  // MCP budget check. Marketing that understates the free tier loses the user
+  // before the trial starts — and marketing that overstates it produces refund
+  // requests. So the command names and the window are both pinned here.
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'radar.html'));
+
+  const community = html.slice(html.indexOf('Community CLI'), html.indexOf('Pro Perpetual'));
+  assert.ok(community.length > 0, 'the Community column must exist');
+  for (const cmd of ['agent-radar scan', 'agent-radar json', 'agent-radar mcp', 'agent-radar sync-prices']) {
+    assert.ok(community.includes(cmd), `Community must advertise ${cmd}, it is free`);
+  }
+  // The window length is a product constant shared with the CLI's
+  // FREE_EXPORT_DAYS. If the page says 7 days and the code says something else,
+  // one of them is lying to a buyer.
+  assert.match(community, /7\s*天|last[- ]7|last 7 days/i, 'Community must state the export window');
+
+  // The paywalled MCP tools must be sold on the Pro side, not given away.
+  const pro = html.slice(html.indexOf('Pro Perpetual'), html.indexOf('</section>', html.indexOf('Pro Perpetual')));
+  assert.ok(pro.includes('get_model_cost_breakdown'), 'Pro must name the cost-breakdown tool it sells');
+  assert.equal(/get_model_cost_breakdown/.test(community), false,
+    'the Pro-only MCP tools must not appear in the Community column');
+});
