@@ -99,7 +99,7 @@ test('calc.html enforces connect-src none CSP, preserves sync markers, parses in
   assert.ok(calcHtml.includes(`≈${apiPrices.usdToCny.toFixed(2)}`), 'calc.html RMB toggle should display live rounded FX rate');
 });
 
-test('Landing pages and llms.txt align on Agent Usage Radar v1.2.5, 38+ tools, 105/105 tests, and USD pricing', () => {
+test('Landing pages and llms.txt align on Agent Usage Radar v1.2.6, 38+ tools, 105/105 tests, and USD pricing', () => {
   const files = [
     'index.html',
     'radar.html',
@@ -112,7 +112,8 @@ test('Landing pages and llms.txt align on Agent Usage Radar v1.2.5, 38+ tools, 1
 
   for (const rel of files) {
     const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
-    assert.ok(text.includes('v1.2.5') || text.includes('@1.2.5') || text.includes('`1.2.5`'), `${rel} must reference v1.2.5`);
+    assert.ok(text.includes('v1.2.6') || text.includes('@1.2.6') || text.includes('`1.2.6`'), `${rel} must reference v1.2.6`);
+    assert.equal(text.includes('v1.2.5') || text.includes('@1.2.5'), false, `${rel} must not contain stale v1.2.5`);
     assert.equal(text.includes('v1.2.4') || text.includes('@1.2.4'), false, `${rel} must not contain stale v1.2.4`);
     assert.equal(text.includes('v1.2.3') || text.includes('@1.2.3'), false, `${rel} must not contain stale v1.2.3`);
     assert.equal(text.includes('v1.2.1') || text.includes('@1.2.1'), false, `${rel} must not contain stale v1.2.1`);
