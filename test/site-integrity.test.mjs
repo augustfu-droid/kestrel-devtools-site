@@ -401,3 +401,33 @@ test('shipped book ships a real full-book search, not just a Ctrl+F claim', () =
     );
   }
 });
+
+test('every page carries the analytics beacon, and the policy discloses it', () => {
+  // The site had no measurement at all, so "no sales" could not be told apart
+  // from "no visitors" — the single question that decides where the next hour
+  // goes. The beacon is asserted per page because a page added later would
+  // otherwise be a blind spot, and the disclosure is asserted because shipping
+  // a tracker that the privacy policy calls "zero analytics" would be a lie in
+  // a legally binding document.
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.html')) pages.push(full);
+    }
+  };
+  walk(DOCS_DIR);
+  assert.ok(pages.length >= 20, `expected the full site, found ${pages.length} pages`);
+  for (const full of pages) {
+    const rel = path.relative(DOCS_DIR, full);
+    assert.match(readUtf8NoBom(full), /plausible\.io\/js\/script\.js/, `${rel} is not measured`);
+  }
+
+  const policy = readUtf8NoBom(path.join(DOCS_DIR, 'privacy.html'));
+  assert.match(policy, /Plausible Analytics/, 'privacy policy must name the analytics processor');
+  assert.match(policy, /no cookies|不写入 Cookie/, 'policy must state that no cookies are set');
+  // The software's own promise must survive the website change.
+  assert.match(policy, /zero behavioral analytics|不包含任何行为埋点/,
+    'the zero-telemetry promise for the CLI and extensions must remain');
+});
