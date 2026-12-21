@@ -556,3 +556,33 @@ test('the guestbook is reachable from the home page and every product page', () 
     assert.match(sitemap, /board\.html/, 'sitemap.xml must list the guestbook once it exists');
   }
 });
+
+test('radar.html sells the one capability competitors cannot copy: the agent checks its own budget', () => {
+  const rel = 'docs/radar.html';
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'radar.html'));
+
+  // `check_daily_token_budget` is a real tool in src/mcp/server.mjs. It is the
+  // only thing here a competitor cannot trivially match: a ledger reads history,
+  // an MCP tool lets the agent act on a budget BEFORE spending. It was buried as
+  // a half-line in the feature list, which is why nobody knew it existed.
+  assert.match(html, /check_daily_token_budget/, `${rel} must name the real MCP tool`);
+  assert.match(
+    html,
+    /before the overspend|在超支之前/,
+    `${rel} must frame the benefit as prevention, not reporting`
+  );
+  assert.match(
+    html,
+    /remaining daily budget|还剩多少预算/,
+    `${rel} must state what the agent can actually ask for`
+  );
+
+  // The hero must not promise a forecast the code does not implement: there is
+  // no forecast/budget CLI command yet (only the MCP tool), so the page must not
+  // claim a `budget` subcommand exists.
+  assert.equal(
+    /agent-radar budget\b/.test(html),
+    false,
+    `${rel} must not advertise a budget subcommand that does not exist`
+  );
+});
