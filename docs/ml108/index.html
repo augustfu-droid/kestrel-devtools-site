@@ -85,7 +85,7 @@ mark{background:#f5d98a;color:var(--ink);padding:0 2px}
   这是完整版里的真实页面，公式是排好版的原生 MathML，不是 <code>$...$</code> 源码。
   本试读只含第 21 讲那 3 张图；<b>完整版</b> 108 讲共 53,128 个公式、165 张配图，
   全部装进一个 HTML，双击就开，不联网也对。
-  （GitHub 免费仓库没有 <code>figs/</code> 目录，所以正文提到的 165 张图在那里都是死链。）
+  （GitHub 免费仓库没有 <code>figs/</code> 目录：正文引用了 250 个图文件名，实际一个文件都没有，全是死链。）
   <br>免费正文在 <a href="https://github.com/augustfu-droid/ml108" target="_blank" rel="noopener">GitHub</a>；
   排好版、可搜索、带图的离线全书在
   <a href="https://www.creem.io/product/prod_7VTp3BZRCs2bQMqByuQXUl" target="_blank" rel="nofollow noopener">Creem（$15）</a>。
@@ -2091,7 +2091,7 @@ M(w) = (w-3)^2 + \frac{1}{2}
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>1.1</mn></mrow><annotation encoding="application/x-tex">\eta=1.1</annotation></semantics></math> 的损失在升高。下降量是负数，不会满足「减少不到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>」这种越来越小的下降。那不叫收敛，那叫发散：步子越过了谷，并且越越过劲。</p>
 <hr />
 <h2 id="两个参数等高线和一条被走出来的路">21.6　两个参数：等高线，和一条被走出来的路</h2>
-<p>两个参数时，损失是一张曲面。立体图容易把路挡住。本讲改成从上往下看：同一条<strong>等高线</strong>上的点，损失相等；越往内圈，损失越低。路径是一串点，在镜头里一步一步连出来。</p>
+<p>两个参数时，损失是一张曲面。立体图容易把路挡住。本讲改成从上往下看：同一条<strong>等高线</strong>上的点，损失相等；越往内圈，损失越低。</p>
 <p>取</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
 L(u,v) = (u-2)^2 + 4(v-1)^2
