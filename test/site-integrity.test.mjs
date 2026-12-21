@@ -402,13 +402,9 @@ test('shipped book ships a real full-book search, not just a Ctrl+F claim', () =
   }
 });
 
-test('every page carries the analytics beacon, and the policy discloses it', () => {
-  // The site had no measurement at all, so "no sales" could not be told apart
-  // from "no visitors" — the single question that decides where the next hour
-  // goes. The beacon is asserted per page because a page added later would
-  // otherwise be a blind spot, and the disclosure is asserted because shipping
-  // a tracker that the privacy policy calls "zero analytics" would be a lie in
-  // a legally binding document.
+test('every storefront page carries the $0 cookieless analytics beacon without CSP conflicts, offline security tools stay zero-network, and privacy.html discloses both', () => {
+  const ANALYTICS_HOST = 'kestrel-site-analytics.kestrel-devtools.workers.dev';
+  const ZERO_NET_TOOLS = new Set(['calc.html', 'second-look/Second-Look.html']);
   const pages = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -420,14 +416,31 @@ test('every page carries the analytics beacon, and the policy discloses it', () 
   walk(DOCS_DIR);
   assert.ok(pages.length >= 20, `expected the full site, found ${pages.length} pages`);
   for (const full of pages) {
-    const rel = path.relative(DOCS_DIR, full);
-    assert.match(readUtf8NoBom(full), /plausible\.io\/js\/script\.js/, `${rel} is not measured`);
+    const rel = path.relative(DOCS_DIR, full).replace(/\\/g, '/');
+    const html = readUtf8NoBom(full);
+    assert.equal(html.includes('plausible.io'), false, `${rel} must not load paid Plausible script`);
+
+    if (ZERO_NET_TOOLS.has(rel)) {
+      assert.ok(html.includes("connect-src 'none'"), `${rel} must preserve strict connect-src 'none'`);
+      assert.equal(html.includes(ANALYTICS_HOST), false, `${rel} offline zero-network tool must not carry an external analytics beacon`);
+      continue;
+    }
+
+    assert.ok(html.includes(`${ANALYTICS_HOST}/b.js`), `${rel} is not measured by the $0 self-hosted beacon`);
+    // If a page sets a meta CSP, verify it does not silently block the beacon it includes.
+    const cspMatch = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+    if (cspMatch) {
+      const csp = cspMatch[1];
+      assert.ok(csp.includes(ANALYTICS_HOST), `${rel} CSP must allow ${ANALYTICS_HOST} so the beacon is not silently blocked`);
+      assert.equal(csp.includes("connect-src 'none'"), false, `${rel} CSP must not use connect-src 'none' on a measured page`);
+    }
   }
 
   const policy = readUtf8NoBom(path.join(DOCS_DIR, 'privacy.html'));
-  assert.match(policy, /Plausible Analytics/, 'privacy policy must name the analytics processor');
+  assert.match(policy, /kestrel-site-analytics\.kestrel-devtools\.workers\.dev/, 'privacy policy must name our self-hosted analytics endpoint');
   assert.match(policy, /no cookies|不写入 Cookie/, 'policy must state that no cookies are set');
-  // The software's own promise must survive the website change.
+  assert.match(policy, /no IP addresses|不保存 IP/, 'policy must state that no IP addresses are stored');
+  assert.match(policy, /calc\.html/, 'policy must disclose offline zero-network exception for calc.html');
   assert.match(policy, /zero behavioral analytics|不包含任何行为埋点/,
     'the zero-telemetry promise for the CLI and extensions must remain');
 });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://kestrel-site-analytics.kestrel-devtools.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://kestrel-site-analytics.kestrel-devtools.workers.dev; form-action 'none'; base-uri 'self';" />
 <title>Agent Usage Radar v1.2.8 · Kestrel DevTools</title>
 <meta name="description" content="Universal AI Agent Token & AIGC Credit Radar (v1.2.8). npx agent-usage-radar scan across 38+ agents, IDEs, WSL2 & AIGC studios. 100% local read-only, Zero-PII, Early-Bird Pro $14.90." />
 <link rel="canonical" href="https://kestreldevtools.site/radar.html" />
@@ -213,11 +213,8 @@
     .hero{padding:40px 0 24px}
   }
 </style>
-  <!-- Privacy-respecting, cookieless page-view count. No personal data, no
-       cross-site identifiers, no cookies: a page view, the path, and a randomly
-       rotated daily hash. This exists only because nothing on this site was
-       measured, so "no sales" could not be separated from "no visitors". -->
-  <script defer data-domain="kestreldevtools.site" src="https://plausible.io/js/script.js"></script>
+  <!-- $0/mo self-hosted cookieless aggregate pageview counter (Cloudflare Workers + D1 Free Tier). Zero cookies, zero IP storage, zero PII. -->
+  <script defer src="https://kestrel-site-analytics.kestrel-devtools.workers.dev/b.js"></script>
 </head>
 <body>
 

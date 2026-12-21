@@ -1,0 +1,8 @@
+name = "kestrel-site-analytics"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kestrel-site-analytics"
+database_id = "6600141c-916a-46ec-9f7d-96f1ee6ea56a"

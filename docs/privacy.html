@@ -29,11 +29,8 @@
       document.title = m === 'zh' ? '隐私政策 — Kestrel DevTools' : 'Privacy Policy — Kestrel DevTools';
     } catch (e) {}
   </script>
-  <!-- Privacy-respecting, cookieless page-view count. No personal data, no
-       cross-site identifiers, no cookies: a page view, the path, and a randomly
-       rotated daily hash. This exists only because nothing on this site was
-       measured, so "no sales" could not be separated from "no visitors". -->
-  <script defer data-domain="kestreldevtools.site" src="https://plausible.io/js/script.js"></script>
+  <!-- $0/mo self-hosted cookieless aggregate pageview counter (Cloudflare Workers + D1 Free Tier). Zero cookies, zero IP storage, zero PII. -->
+  <script defer src="https://kestrel-site-analytics.kestrel-devtools.workers.dev/b.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -54,9 +51,9 @@
 
     <h2><span class="en">2. Telemetry &amp; Analytics</span><span class="zh">二、遥测与追踪</span></h2>
     <p class="en">Our CLI tools, IDE extensions, and browser extensions contain zero behavioral analytics, ad trackers, or telemetry beacons.</p>
-    <p class="en">This website records aggregate page views only. It uses Plausible Analytics, which sets no cookies, collects no personal data, and builds no cross-site or cross-session profile: the only signals are the page path, the referring site, and a coarse location derived from the request. The software itself still sends us nothing.</p>
+    <p class="en">This website records aggregate page views only using our own cookieless, self-hosted Cloudflare Worker counter (<code>kestrel-site-analytics.kestrel-devtools.workers.dev</code>). It sets no cookies, stores no IP addresses, collects no personal data, and builds no cross-site or cross-session profile: only aggregate daily counts by page path, referring hostname, and coarse country code are stored. Offline security tools on this site (<code>calc.html</code> and <code>Second-Look.html</code>) enforce strict <code>connect-src 'none'</code> and make zero network requests. The software itself still sends us nothing.</p>
     <p class="zh">我们的 CLI 工具、IDE 扩展与浏览器插件不包含任何行为埋点、广告追踪器或后台遥测信标。</p>
-    <p class="zh">本网站仅统计页面浏览总量，使用 Plausible Analytics：不写入 Cookie、不采集个人数据、不建立跨站或跨会话画像，仅记录页面路径、来源站点与由请求推导的粗略地区。软件本身依然不上报任何数据。</p>
+    <p class="zh">本网站仅通过自建的零成本、无 Cookie Cloudflare Worker 聚合计数器（<code>kestrel-site-analytics.kestrel-devtools.workers.dev</code>）统计页面浏览总量：不写入 Cookie、不保存 IP 地址、不采集个人数据、不建立跨站或跨会话画像，仅按日汇总页面路径、来源域名与粗略国家/地区计数。本站离线安全工具页（<code>calc.html</code> 与 <code>Second-Look.html</code>）严格执行 <code>connect-src 'none'</code>，不发起任何网络请求。软件本身依然不上报任何数据。</p>
 
     <h2><span class="en">3. License Activation &amp; Order Processing</span><span class="zh">三、授权激活与订单处理</span></h2>
     <p class="en">Payments, tax calculation, and receipts are processed by our Merchant of Record (Creem). When you activate a Pro license key, only your license key and a non-reversible hashed machine identifier are sent to our license verification endpoint to enforce device activation limits. Offline Ed25519 keys require zero network requests.</p>

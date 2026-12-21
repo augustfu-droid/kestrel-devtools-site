@@ -85,7 +85,8 @@
       document.title = m === 'zh' ? '留言板 — Kestrel DevTools' : 'Guestbook — Kestrel DevTools';
     } catch (e) {}
   </script>
-  <script defer data-domain="kestreldevtools.site" src="https://plausible.io/js/script.js"></script>
+  <!-- $0/mo self-hosted cookieless aggregate pageview counter (Cloudflare Workers + D1 Free Tier). Zero cookies, zero IP storage, zero PII. -->
+  <script defer src="https://kestrel-site-analytics.kestrel-devtools.workers.dev/b.js"></script>
 </head>
 <body>
   <div class="wrap">
