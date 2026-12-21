@@ -248,6 +248,30 @@
           <a class="btn btn-ghost" href="https://github.com/augustfu-droid/tokenguard-mcp" target="_blank" rel="noopener">GitHub (MIT)</a>
           <a class="btn btn-ghost" href="https://github.com/augustfu-droid/vscode-tokenguard" target="_blank" rel="noopener">VS Code .vsix</a>
         </div>
+        <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--muted);">
+          <summary style="cursor:pointer;color:var(--text);">
+            <span class="en">How do I get my license key &amp; activate? (3 steps · 3 devices + CI)</span>
+            <span class="zh">付完钱怎么拿到激活码并启用？（三步 · 3 台设备 + CI）</span>
+          </summary>
+          <ol style="margin:10px 0 6px;padding-left:18px;line-height:1.7;">
+            <li>
+              <span class="en"><strong>Copy from the confirmation page or receipt email:</strong> Creem displays your license key immediately after checkout and emails a copy to your payment email.</span>
+              <span class="zh"><strong>付款完成页或收据邮件：</strong>Creem 在付款成功页直接显示激活码，并同步发至付款邮箱。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Lost the email?</strong> Sign in to the <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Creem customer portal</a> with your checkout email to view your key anytime.</span>
+              <span class="zh"><strong>没收到邮件？</strong>用付款邮箱登录 <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Creem 客户门户</a>，在历史订单中随时查看。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Activate once for CLI + IDE:</strong> Run <code>npx tokenguard-mcp activate &lt;KEY&gt;</code> (or activate inside the VS Code/Cursor extension). Both share <code>~/.tokenguard/license.json</code>; in CI set <code>TOKENGUARD_LICENSE_KEY</code>.</span>
+              <span class="zh"><strong>CLI 与编辑器共用一次激活：</strong>执行 <code>npx tokenguard-mcp activate &lt;激活码&gt;</code>（或在 VS Code/Cursor 扩展内输入），两者共享本地 <code>~/.tokenguard/license.json</code>；CI 环境设置 <code>TOKENGUARD_LICENSE_KEY</code>。</span>
+            </li>
+          </ol>
+          <p style="margin:6px 0 0;line-height:1.6;">
+            <span class="en">3 devices = up to 3 separate machines simultaneously; reinstalling on the same machine does not use an extra seat. Run <code>npx tokenguard-mcp deactivate</code> on an old machine before moving to a 4th.</span>
+            <span class="zh">3 台设备指最多同时激活 3 台不同机器；同机重装不重复占额。换第 4 台前请先在旧机运行 <code>npx tokenguard-mcp deactivate</code> 释放名额。</span>
+          </p>
+        </details>
       </div>
 
       <div class="card">
@@ -279,6 +303,30 @@
           <a class="btn btn-primary" href="https://www.creem.io/product/prod_6FAs5ee2liyqtEKnREORms" target="_blank" rel="nofollow noopener"><span class="en">Buy ChatVault Pro ($6.90)</span><span class="sep"> · </span><span class="zh">购买 ChatVault Pro ($6.90)</span></a>
           <a class="btn btn-ghost" href="./privacy.html"><span class="en">Privacy Policy</span><span class="sep"> · </span><span class="zh">隐私政策</span></a>
         </div>
+        <details style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--muted);">
+          <summary style="cursor:pointer;color:var(--text);">
+            <span class="en">How do I get my license key &amp; activate? (3 steps · 3 devices)</span>
+            <span class="zh">付完钱怎么拿到激活码并启用？（三步 · 3 台设备）</span>
+          </summary>
+          <ol style="margin:10px 0 6px;padding-left:18px;line-height:1.7;">
+            <li>
+              <span class="en"><strong>Confirmation page or receipt email:</strong> Copy the license key shown right after payment on Creem (also emailed to your checkout address).</span>
+              <span class="zh"><strong>付款完成页或收据邮件：</strong>付款成功后页面直接展示激活码，Creem 也会同步发到付款邮箱。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Can't find the email?</strong> Sign in to the <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Creem customer portal</a> with your payment email to retrieve past order keys.</span>
+              <span class="zh"><strong>找不到邮件？</strong>用付款邮箱登录 <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Creem 客户门户</a>，在历史订单中随时找回。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Paste inside the extension:</strong> Open ChatVault MD in your browser, open Pro activation, and paste your key to unlock selective Q&amp;A export, Obsidian YAML frontmatter, and JSON backup.</span>
+              <span class="zh"><strong>在扩展内激活：</strong>点击浏览器中的 ChatVault MD 图标，进入 Pro 激活区粘贴激活码，立即解锁按条勾选导出、Obsidian YAML 与 JSON 归档。</span>
+            </li>
+          </ol>
+          <p style="margin:6px 0 0;line-height:1.6;">
+            <span class="en">Covers up to 3 separate browser profiles/machines; reinstalling on the same browser does not consume another seat. Deactivate an old device before activating a 4th.</span>
+            <span class="zh">同一激活码最多支持 3 台设备/浏览器配置；同设备重装不重复占额。换第 4 台前请先在旧设备停用释放名额。</span>
+          </p>
+        </details>
       </div>
 
       <div class="card">
