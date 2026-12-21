@@ -10,6 +10,12 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kestreldevtools.site/zh.html" />
   </url>
   <url>
+    <loc>https://kestreldevtools.site/left-as-an-exercise.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://kestreldevtools.site/radar.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
