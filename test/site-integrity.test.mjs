@@ -609,3 +609,18 @@ test('radar.html pairs the buy button with the refund it can actually honour', (
   // before paying, and that command must be the real one.
   assert.match(html, /npx agent-usage-radar scan/, 'the pre-purchase check must be a real command');
 });
+
+test('every page that sells Pro also says the purchase is reversible', () => {
+  // A price with no way out is the hardest thing to ask of a stranger. Each
+  // entry point that links Creem has to carry the refund next to it, including
+  // the English landing page, which reaches checkout without going via radar.
+  for (const [page, pattern] of [
+    ['radar.html', /14\s*天内不满意可全额退款|Full refund within 14 days/],
+    ['en.html', /full refund within 14 days/i],
+  ]) {
+    const html = readUtf8NoBom(path.join(DOCS_DIR, page));
+    assert.match(html, /creem\.io\/product/, `${page} sells Pro`);
+    assert.match(html, pattern, `${page} must state the refund beside the price`);
+    assert.match(html, /refund\.html/, `${page} must link the policy it promises`);
+  }
+});
