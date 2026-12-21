@@ -431,3 +431,78 @@ test('every page carries the analytics beacon, and the policy discloses it', () 
   assert.match(policy, /zero behavioral analytics|不包含任何行为埋点/,
     'the zero-telemetry promise for the CLI and extensions must remain');
 });
+
+test('the guestbook renders from the live GitHub API, not a mock or fixture', () => {
+  const rel = 'docs/board.html';
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'board.html'));
+
+  // It must point at the real REST endpoint for this repo, with the guestbook label.
+  // The page composes the URL from OWNER/REPO constants, so assert the parts and
+  // resolve them the same way the page does instead of demanding one literal string.
+  assert.match(html, /api\.github\.com\/repos\//, `${rel} must read issues from the GitHub REST API`);
+  const ownerM = html.match(/var\s+OWNER\s*=\s*'([^']+)'/);
+  const repoM = html.match(/var\s+REPO\s*=\s*'([^']+)'/);
+  assert.ok(ownerM, `${rel} must define OWNER`);
+  assert.ok(repoM, `${rel} must define REPO`);
+  assert.equal(ownerM[1], 'augustfu-droid', `${rel} OWNER must be this repo's owner`);
+  assert.equal(repoM[1], 'kestrel-devtools-site', `${rel} REPO must be this site's repo`);
+  assert.match(html, /LABEL\s*=\s*'guestbook'/, `${rel} must filter on the guestbook label`);
+  assert.match(html, /fetch\(/, `${rel} must actually fetch at runtime`);
+
+  // The classic way this page silently rots is a hardcoded array quietly
+  // replacing the fetch. A local fixture would show up as an inline JS array of
+  // message-shaped objects with no network call behind it.
+  assert.equal(
+    /const\s+(?:MESSAGES|MOCK|FAKE|SAMPLE_MESSAGES|FIXTURE)\s*=/i.test(html),
+    false,
+    `${rel} must not ship a hardcoded message array`
+  );
+
+  // No third-party comment vendor, and no secret can live in a static page.
+  assert.equal(
+    /giscus\.app|utteranc\.es|disqus\.com|commento\.io/i.test(html),
+    false,
+    `${rel} must not outsource comments to a third-party widget`
+  );
+  assert.equal(
+    /(?:creem_live_|apify_api_|ghp_|github_pat_|npm_[A-Za-z0-9]{20,}|sk_live_)/.test(html),
+    false,
+    `${rel} must not contain any live secret`
+  );
+
+  // Every rendered field has to pass through the escaper before innerHTML.
+  // Checking each occurrence's immediate prefix is exact; a regex over the whole
+  // statement gives false positives whenever one call nests inside another.
+  assert.match(html, /function esc\(/, `${rel} must define an HTML escaper`);
+  const contentHits = [...html.matchAll(/\bit\.(?:body|title)\b/g)];
+  assert.ok(contentHits.length > 0, `${rel} must render message body/title`);
+  for (const hit of contentHits) {
+    const prefix = html.slice(Math.max(0, hit.index - 4), hit.index);
+    const suffix = html.slice(hit.index, hit.index + 24);
+    // A truthiness test (`it.body ? ... : ''`) is not content output; the branches
+    // it guards are checked as their own occurrences.
+    const isGuard = /^\s*\?\s*$/.test(html.slice(hit.index + ('it.body'.length), hit.index + 26))
+      || /^\s*\?/.test(html.slice(hit.index + 7, hit.index + 12));
+    if (isGuard) continue;
+    assert.equal(
+      prefix,
+      'fmt(',
+      `${rel} must route every it.body / it.title through fmt(), found raw use at offset ${hit.index} (${JSON.stringify(suffix)})`
+    );
+  }
+
+  // A dead board is worse than no board: the failure path must be visible.
+  assert.match(html, /\.catch\(/, `${rel} must handle a failed fetch`);
+  assert.match(html, /Could not load messages|暂时读不到留言/, `${rel} must surface load failures to the visitor`);
+});
+
+test('the guestbook is reachable from the home page and linked from the sitemap', () => {
+  const home = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
+  assert.match(home, /href="\.\/board\.html"/, 'index.html must link to the guestbook');
+
+  const sitemapPath = path.join(DOCS_DIR, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = readUtf8NoBom(sitemapPath);
+    assert.match(sitemap, /board\.html/, 'sitemap.xml must list the guestbook once it exists');
+  }
+});
