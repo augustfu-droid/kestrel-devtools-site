@@ -499,6 +499,32 @@
             <br><code style="overflow-wrap:anywhere">npx agent-usage-radar status</code>
             <br><a href="https://github.com/augustfu-droid/agent-usage-radar#community-mit-vs-pro-perpetual-buyout" target="_blank" rel="noopener" style="text-decoration:underline"><span class="zh">查看激活步骤</span><span class="en">Activation instructions</span></a>
           </div>
+
+          <details style="max-width:760px;margin:14px auto 0;border:1px solid var(--line2);border-radius:10px;padding:12px 16px;">
+            <summary style="cursor:pointer;font-size:13px;color:var(--fg2);">
+              <span class="zh">付完钱怎么拿到激活码？（三步）</span>
+              <span class="en">How do I get my license key after paying? (3 steps)</span>
+            </summary>
+            <ol style="margin:12px 0 4px;padding-left:20px;font-size:13px;line-height:1.8;color:var(--fg2);">
+              <li>
+                <span class="zh"><b>付款完成页</b>会直接显示你的 license key。别急着关页面，先复制下来。Creem 同时会把这张 key 写进<b>收据邮件</b>。</span>
+                <span class="en"><b>The confirmation page</b> shows your license key right after payment. Copy it before you close the tab. Creem also puts the key in your <b>receipt email</b>.</span>
+              </li>
+              <li>
+                <span class="zh">找不到邮件就登录 <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="text-decoration:underline">Creem 客户门户</a>，用付款时的邮箱登录，历史订单里能看到 key。</span>
+                <span class="en">If the email is missing, sign in to the <a href="https://www.creem.io/login" target="_blank" rel="noopener" style="text-decoration:underline">Creem customer portal</a> with the email you paid with — past orders list the key.</span>
+              </li>
+              <li>
+                <span class="zh">在本机执行 <code style="overflow-wrap:anywhere">npx agent-usage-radar activate &lt;你的-key&gt;</code>。试用期内激活不会重置任何设置，直接转成正式授权。</span>
+                <span class="en">Run <code style="overflow-wrap:anywhere">npx agent-usage-radar activate &lt;your-key&gt;</code>. Activating during the trial keeps every setting and simply converts to a permanent license.</span>
+              </li>
+            </ol>
+            <p style="margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--fg3);">
+              <span class="zh">3 台设备指的是：同一个 key 可以在 3 台机器上分别激活；同一台机器重装系统或重装工具不额外占用名额。第 4 台会被拒绝，此时请在新的那台上激活，并先从旧机器停用一台。</span>
+              <span class="en">“3 devices” means one key activates on three separate machines; reinstalling on the same machine does not consume another seat. A fourth machine is refused — deactivate one old device first, then activate the new one.</span>
+            </p>
+          </details>
+
           <div style="height:10px"></div>
           <a class="btn block" href="https://github.com/augustfu-droid/agent-usage-radar/releases/latest" target="_blank" rel="noopener">
             <span class="zh">先免费试用 14 天（下载 v1.2.6 / npx）</span><span class="en">Start 14-Day Free Trial (v1.2.6 / npx)</span>
