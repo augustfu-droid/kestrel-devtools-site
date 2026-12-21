@@ -316,3 +316,44 @@ test('The daily sync writes calc.html FX from the same value it publishes to the
     'fxRate must be read from apiPricesObj after it is built from the live rate'
   );
 });
+
+// The ML 108 book shipped with 53 inlined figures while every page promised 165,
+// and 112 "图暂缺" placeholders sat in 43 lectures. Both were buyer-visible.
+// These assertions read the *artifact*, not a build script's counter, so the ad
+// copy and the file can never drift apart again.
+test('ML 108 figures and equations quoted on the site match the shipped file', () => {
+  const shipped = path.join(SITE_ROOT, '..', 'deliverables', 'ML108-offline-108-lectures-mbd.html');
+  if (!fs.existsSync(shipped)) return; // source-only checkout: nothing to cross-check
+
+  const book = readUtf8NoBom(shipped);
+  const figures = (book.match(/data:image\/png;base64,/g) || []).length;
+  const equations = (book.match(/<math[\s>]/g) || []).length;
+  const lectures = (book.match(/<template data-lecture=/g) || []).length;
+
+  assert.equal(figures, 165, 'shipped book must inline all 165 figures');
+  assert.equal(lectures, 108, 'shipped book must contain 108 lectures');
+  assert.equal(book.includes('图暂缺'), false, 'shipped book must not contain missing-figure placeholders');
+
+  // Every page that quotes a figure count or equation count must quote these.
+  for (const rel of ['index.html', 'ml108.html', 'llms.txt']) {
+    const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(text.includes(String(figures)), `${rel} must quote the real figure count (${figures})`);
+    assert.ok(
+      text.includes(equations.toLocaleString('en-US')),
+      `${rel} must quote the real equation count (${equations.toLocaleString('en-US')})`
+    );
+    assert.equal(text.includes('53,156'), false, `${rel} must not quote the stale 53,156 count`);
+  }
+});
+
+test('ML 108 sample page links resolve and carry real figures', () => {
+  const sample = readUtf8NoBom(path.join(DOCS_DIR, 'ml108', 'index.html'));
+  assert.ok(sample.includes('data:image/png;base64,'), 'sample must embed at least one real figure');
+  assert.equal(sample.includes('图暂缺'), false, 'sample must not contain missing-figure placeholders');
+
+  const sitemap = readUtf8NoBom(path.join(DOCS_DIR, 'sitemap.xml'));
+  assert.ok(sitemap.includes('https://kestreldevtools.site/ml108/'), 'sitemap must list the sample page');
+
+  const landing = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
+  assert.ok(landing.includes('href="./ml108/"'), 'index.html must link the sample page');
+});
