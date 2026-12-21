@@ -525,9 +525,17 @@ test('the guestbook renders from the live GitHub API, not a mock or fixture', ()
   assert.match(html, /Could not load messages|暂时读不到留言/, `${rel} must surface load failures to the visitor`);
 });
 
-test('the guestbook is reachable from the home page and linked from the sitemap', () => {
+test('the guestbook is reachable from the home page and every product page', () => {
   const home = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
   assert.match(home, /href="\.\/board\.html"/, 'index.html must link to the guestbook');
+
+  // The pages where someone is actually deciding whether to buy are the ones
+  // that need a way to ask a question. A board linked only from the home page
+  // is a board nobody finds at the moment they have something to say.
+  for (const page of ['radar.html', 'ml108.html']) {
+    const html = readUtf8NoBom(path.join(DOCS_DIR, page));
+    assert.match(html, /href="\.\/board\.html"/, `${page} must link to the guestbook`);
+  }
 
   const sitemapPath = path.join(DOCS_DIR, 'sitemap.xml');
   if (fs.existsSync(sitemapPath)) {
