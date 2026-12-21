@@ -586,3 +586,26 @@ test('radar.html sells the one capability competitors cannot copy: the agent che
     `${rel} must not advertise a budget subcommand that does not exist`
   );
 });
+
+test('radar.html pairs the buy button with the refund it can actually honour', () => {
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'radar.html'));
+
+  // The storefront sells to first-time buyers who have never seen the tool run.
+  // With no reviews and no stars, the refund is the only thing that makes a
+  // $14.90 payment reversible, so it has to sit next to the button rather than
+  // on a policy page nobody opens.
+  assert.match(html, /14\s*天内不满意可全额退款|Full refund within 14 days/,
+    'the buy area must state the 14-day refund next to the button');
+
+  // A promise is only worth what the policy page backs it with. If refund.html
+  // ever loses the clause, this test should fail before a buyer discovers it.
+  const refund = readUtf8NoBom(path.join(DOCS_DIR, 'refund.html'));
+  assert.match(refund, /14 calendar days|14 个自然日/,
+    'refund.html must keep the 14-day window the radar page promises');
+  assert.match(refund, /no-questions-asked|无需说明理由|无理由|无门槛退款/i,
+    'refund.html must keep the no-questions-asked wording');
+
+  // The claim has to stay runnable: the reader is told to check fit for free
+  // before paying, and that command must be the real one.
+  assert.match(html, /npx agent-usage-radar scan/, 'the pre-purchase check must be a real command');
+});
