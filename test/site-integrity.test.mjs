@@ -491,6 +491,35 @@ test('the guestbook renders from the live GitHub API, not a mock or fixture', ()
     );
   }
 
+  // A visitor who posts and comes back must see their own message. GitHub serves
+  // the issue list with a short cache lifetime, so an unqualified fetch can show
+  // a board that silently omits the newest post.
+  assert.match(html, /cache:\s*'no-store'/, `${rel} must bypass the HTTP cache when reading the board`);
+  assert.match(html, /pageshow/, `${rel} must reload after a bfcache back-navigation`);
+  assert.match(html, /visibilitychange/, `${rel} must refresh when the tab regains focus`);
+
+  // GitHub's list endpoint reports a `comments` count that lags behind reality
+  // (verified: a real reply came back as comments=0). Gating the reply slot on
+  // that number hides the very answers the page promises, so the slot must be
+  // mounted unconditionally and removed when the fetch finds nothing.
+  assert.equal(
+    /comments\s*>\s*0\s*\?/.test(html),
+    false,
+    `${rel} must not gate the reply slot on the lagging comments count`
+  );
+  assert.match(html, /data-comments/, `${rel} must mount a reply slot per message`);
+  assert.match(html, /removeChild\(slot\)/, `${rel} must drop the slot when a message has no reply`);
+
+  // A static page shares the 60 req/h anonymous rate limit, so reply fetching
+  // has to be budgeted rather than one request per message forever.
+  const budgetM = html.match(/var\s+budget\s*=\s*(\d+)/);
+  assert.ok(budgetM, `${rel} must set a reply request budget`);
+  const budgetN = Number(budgetM[1]);
+  assert.ok(
+    budgetN >= 1 && budgetN <= 10,
+    `${rel} reply budget must stay between 1 and 10, got ${budgetN}`
+  );
+
   // A dead board is worse than no board: the failure path must be visible.
   assert.match(html, /\.catch\(/, `${rel} must handle a failed fetch`);
   assert.match(html, /Could not load messages|暂时读不到留言/, `${rel} must surface load failures to the visitor`);

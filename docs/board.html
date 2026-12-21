@@ -45,7 +45,19 @@
     .msg .body code { background: #1e293b; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
     .msg .actions { margin-top: 10px; font-size: 12px; }
     .reply { border-left: 3px solid #38bdf8; background: #101d33; border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 10px 0 0; font-size: 13px; }
-    .reply .who { color: #38bdf8; font-weight: 700; font-size: 12px; }
+    .reply .who { color: #38bdf8; font-weight: 700; font-size: 12px; margin-bottom: 2px; }
+    .reply .body { font-size: 13px; color: #e2e8f0; white-space: pre-wrap; word-break: break-word; }
+    .reply .body + .who { margin-top: 10px; }
+    .reply .body code { background: #1e293b; padding: 1px 5px; border-radius: 4px; }
+    .reply .body strong { color: #fff; }
+    .reply .body .h { display: block; font-weight: 700; color: #fff; margin: 6px 0 2px; }
+    .reply .body .li { display: block; padding-left: 14px; text-indent: -10px; }
+    .reply table { border-collapse: collapse; margin: 8px 0; font-size: 12px; width: 100%; }
+    .reply th, .reply td { border: 1px solid #24334f; padding: 5px 8px; text-align: left; }
+    .reply th { background: #16233b; color: #fff; font-weight: 700; }
+    .msg .body table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+    .msg th, .msg td { border: 1px solid #24334f; padding: 5px 8px; text-align: left; }
+    .msg th { background: #16233b; color: #fff; font-weight: 700; }
 
     .state { text-align: center; color: #64748b; font-size: 14px; padding: 28px 12px; }
     .state.err { color: #fca5a5; }
@@ -150,6 +162,24 @@
     // already-escaped text in our own fixed tag strings.
     function fmt(s) {
       var h = esc(s).replace(/\r\n/g, '\n');
+      // Markdown tables in maintainer replies are common (a hash/size table is
+      // the natural way to answer a download question), and they look broken as
+      // raw pipes. Convert them to a real table before the per-line rules run.
+      h = h.replace(/(^\|.+\|\s*\n\|[\s:|-]+\|\s*\n(?:\|.*\|\s*(?:\n|$))+)/gm, function (block) {
+        var rows = block.trim().split('\n');
+        var out = '<table>';
+        for (var r = 0; r < rows.length; r++) {
+          if (/^\|[\s:|-]+\|$/.test(rows[r].trim())) continue;
+          var cells = rows[r].trim().replace(/^\||\|$/g, '').split('|');
+          var tag = r === 0 ? 'th' : 'td';
+          out += '<tr>';
+          for (var c = 0; c < cells.length; c++) {
+            out += '<' + tag + '>' + cells[c].trim() + '</' + tag + '>';
+          }
+          out += '</tr>';
+        }
+        return out + '</table>';
+      });
       h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
       h = h.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
       h = h.replace(/(^|[\s(])~~([^~\n]+)~~/g, '$1<del>$2</del>');
@@ -189,7 +219,8 @@
           + esc(t('No messages yet. Yours can be the first.', '还没有留言。你可以做第一个。'))
           + '</div>';
         return;
-      }      var frag = document.createDocumentFragment();
+      }
+      var frag = document.createDocumentFragment();
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
         if (it.pull_request) continue;
@@ -202,15 +233,64 @@
           + '<span>#' + esc(it.number) + ' · ' + esc(isoToLocal(it.created_at)) + '</span>'
           + '</div>'
           + '<div class="body">' + fmt(it.title) + (it.body ? '\n' + fmt(it.body) : '') + '</div>'
-          + (comments > 0
-              ? '<div class="reply"><div class="who">' + esc(t(comments + ' reply', comments + ' 条回复'))
-                + '</div></div>'
-              : '')
+          // Always mount the slot. GitHub's list endpoint serves a `comments`
+          // count that lags behind new comments (verified: a real reply with
+          // comments=0), so trusting it would hide exactly the answers this
+          // board promises. The slot is removed again if the fetch finds none.
+          + '<div class="reply" data-comments="' + esc(it.comments_url) + '" data-count="' + esc(comments) + '" hidden>'
+          + '<div class="who">' + esc(t('Loading reply…', '正在加载回复…')) + '</div></div>'
           + '<div class="actions"><a href="' + esc(it.html_url) + '" target="_blank" rel="noopener noreferrer">'
           + esc(t('Open & reply on GitHub', '在 GitHub 上查看并回复')) + ' &rarr;</a></div>';
         frag.appendChild(d);
       }
       list.appendChild(frag);
+      fillReplies();
+    }
+
+    // The board promises a public answer on every message, so showing only a
+    // count would be a promise the page cannot keep. Fetch the maintainer's
+    // replies for the messages currently on screen and render them inline.
+    // Requests are capped and parallel: this is a static page hitting a shared
+    // rate limit (60 req/h unauthenticated), so a fixed budget matters.
+    function fillReplies() {
+      var slots = document.querySelectorAll('.reply[data-comments]');
+      var budget = 8;
+      for (var i = 0; i < slots.length && i < budget; i++) {
+        (function (slot) {
+          var url = slot.getAttribute('data-comments');
+          fetch(url + '?per_page=10', { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (list) {
+              if (!Array.isArray(list) || list.length === 0) {
+                slot.parentNode.removeChild(slot);
+                return;
+              }
+              var out = '';
+              for (var k = 0; k < list.length; k++) {
+                var c = list[k];
+                out += '<div class="who">' + esc(c.user ? c.user.login : 'maintainer') + '</div>'
+                  + '<div class="body">' + fmt(c.body) + '</div>';
+              }
+              slot.innerHTML = out;
+              slot.hidden = false;
+            })
+            .catch(function () {
+              // Distinguish "no answer yet" from "could not check": only claim a
+              // reply exists when the count said so.
+              if (Number(slot.getAttribute('data-count')) > 0) {
+                slot.innerHTML = '<div class="who">'
+                  + esc(t('Reply on GitHub', '在 GitHub 上查看回复')) + '</div>';
+                slot.hidden = false;
+              } else {
+                slot.parentNode.removeChild(slot);
+              }
+            });
+        })(slots[i]);
+      }
+      // Beyond the request budget, leave nothing ambiguous on screen.
+      for (var j = budget; j < slots.length; j++) {
+        if (slots[j].parentNode) slots[j].parentNode.removeChild(slots[j]);
+      }
     }
 
     function setState(msg, isErr) {
@@ -224,7 +304,11 @@
       var url = API + '?state=all&labels=' + encodeURIComponent(LABEL)
         + '&per_page=' + PER_PAGE + '&page=' + (page + 1)
         + '&sort=created&direction=desc';
-      fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+      // no-store matters for a real visitor: GitHub serves this list with a short
+      // cache lifetime, so someone who posts a message and comes straight back
+      // would not see their own post. Reading the board is the one moment where
+      // staleness is actively misleading.
+      fetch(url, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
@@ -288,6 +372,26 @@
     syncLangButtons();
     setComposeLinks();
     load();
+
+    // Posting opens GitHub in a new tab, so the common return path is a back
+    // navigation that restores this page from bfcache without re-running the
+    // fetch. Without this the visitor lands on a board that does not show the
+    // message they just wrote.
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      page = 0;
+      document.getElementById('more').hidden = true;
+      load();
+    });
+    // Same idea for a tab that stayed open while the message was written. Skipped
+    // once the visitor has paged back, so switching tabs never resets their place.
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && page <= 1) {
+        page = 0;
+        document.getElementById('more').hidden = true;
+        load();
+      }
+    });
   })();
   </script>
 </body>
