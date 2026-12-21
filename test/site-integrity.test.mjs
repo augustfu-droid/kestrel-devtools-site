@@ -357,3 +357,28 @@ test('ML 108 sample page links resolve and carry real figures', () => {
   const landing = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
   assert.ok(landing.includes('href="./ml108/"'), 'index.html must link the sample page');
 });
+
+test('shipped book ships a real full-book search, not just a Ctrl+F claim', () => {
+  const shipped = path.join(SITE_ROOT, '..', 'deliverables', 'ML108-offline-108-lectures-mbd.html');
+  if (!fs.existsSync(shipped)) return;
+  const book = readUtf8NoBom(shipped);
+
+  // The lectures sit inside <template>, so the browser's own Ctrl+F cannot reach
+  // them. Any page that advertises "Ctrl+F full-text search" is selling a feature
+  // that does not work. The file must carry its own index instead.
+  assert.ok(book.includes('id="searchdata"') === false, 'search must not ship a duplicated text index');
+  assert.ok(book.includes('function buildIndex'), 'book must build a search index over all lectures');
+  assert.ok(book.includes("querySelectorAll('math,svg,script,style')"),
+            'search index must strip math before indexing, or digit queries flood results');
+  assert.ok(book.includes('id="results"'), 'search must render a result list, not only in-place marks');
+  assert.ok(book.includes('分布在'), 'search must report how many lectures matched');
+
+  // The advertised shortcut has to match the shipped behaviour.
+  for (const rel of ['index.html', 'ml108.html']) {
+    const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.equal(
+      /Ctrl\+F/.test(text), false,
+      `${rel} must not advertise Ctrl+F: template-held lectures are invisible to the browser's find`
+    );
+  }
+});
