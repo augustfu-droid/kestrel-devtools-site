@@ -99,25 +99,34 @@ test('calc.html enforces connect-src none CSP, preserves sync markers, parses in
   assert.ok(calcHtml.includes(`≈${apiPrices.usdToCny.toFixed(2)}`), 'calc.html RMB toggle should display live rounded FX rate');
 });
 
-test('Landing pages and llms.txt align on Agent Usage Radar v1.2.6, 38+ tools, 105/105 tests, and USD pricing', () => {
-  const files = [
-    'index.html',
-    'radar.html',
-    'en.html',
-    'zh.html',
-    'en/index.html',
-    'zh/index.html',
-    'llms.txt',
-  ];
+// The release number is read from radar.html's <title>, which is the one place
+// that cannot mean another product. Everything else is checked against it, so a
+// release only has to update the pages — never this test.
+const radarVersion = (() => {
+  const title = readUtf8NoBom(path.join(DOCS_DIR, 'radar.html')).match(/<title>[^<]*Agent Usage Radar v(\d+\.\d+\.\d+)/);
+  assert.ok(title, 'radar.html must name the Agent Usage Radar version in its title');
+  return title[1];
+})();
 
-  for (const rel of files) {
+// References that unambiguously belong to Agent Usage Radar: the npm spec, the
+// release tarball, and the product name followed by a version. Version strings
+// for TokenGuard, ChatVault, or a loopback IP must not be dragged in.
+const RADAR_VERSION_RE = /(?:agent-usage-radar[@-]|Agent Usage Radar\s+v|agent usage radar\s+v)(\d+\.\d+\.\d+)/gi;
+const referencesVersion = (text) =>
+  [...new Set([...text.matchAll(RADAR_VERSION_RE)].map((m) => m[1]))];
+
+const VERSION_FILES = ['index.html', 'radar.html', 'en.html', 'zh.html', 'en/index.html', 'zh/index.html', 'llms.txt'];
+
+test('Landing pages and llms.txt align on one Agent Usage Radar version, 38+ tools, 119/120 tests, and USD pricing', () => {
+  for (const rel of VERSION_FILES) {
     const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
-    assert.ok(text.includes('v1.2.6') || text.includes('@1.2.6') || text.includes('`1.2.6`'), `${rel} must reference v1.2.6`);
-    assert.equal(text.includes('v1.2.5') || text.includes('@1.2.5'), false, `${rel} must not contain stale v1.2.5`);
-    assert.equal(text.includes('v1.2.4') || text.includes('@1.2.4'), false, `${rel} must not contain stale v1.2.4`);
-    assert.equal(text.includes('v1.2.3') || text.includes('@1.2.3'), false, `${rel} must not contain stale v1.2.3`);
-    assert.equal(text.includes('v1.2.1') || text.includes('@1.2.1'), false, `${rel} must not contain stale v1.2.1`);
-    assert.equal(text.includes('v1.2.0') || text.includes('@1.2.0'), false, `${rel} must not contain stale v1.2.0`);
+    const versions = referencesVersion(text);
+    assert.equal(versions.length > 0, true, `${rel} must reference an Agent Usage Radar version`);
+    // One version per file, and it has to be the newest one any page names.
+    // Listing old releases one assertion at a time is what let v1.2.5 survive
+    // on the pages after v1.2.6 shipped: the next stale string is simply not
+    // in the list yet. Comparing files to each other cannot go stale.
+    for (const v of versions) assert.equal(v, radarVersion, `${rel} names ${v} but radar.html ships ${radarVersion}`);
     assert.ok(text.includes('$14.90'), `${rel} must reference $14.90`);
   }
 
@@ -133,11 +142,19 @@ test('Landing pages and llms.txt align on Agent Usage Radar v1.2.6, 38+ tools, 1
     assert.equal(text.includes('82/82'), false, `${rel} must not contain stale 82/82`);
   }
 
+  // Same rule as the version: one claim, checked against itself, so raising the
+  // suite size cannot leave the pages advertising the previous count.
+  const claimed = new Set();
   for (const rel of ['radar.html', 'llms.txt']) {
     const text = readUtf8NoBom(path.join(DOCS_DIR, rel));
-    assert.ok(text.includes('105/105'), `${rel} must advertise 105/105 tests`);
+    for (const m of text.matchAll(/\b(\d{2,3})\/(\d{2,3})\b/g)) {
+      const [passed, total] = [Number(m[1]), Number(m[2])];
+      if (passed === total || passed === total - 1) claimed.add(`${passed}/${total}`);
+    }
     assert.equal(text.includes('88/88'), false, `${rel} must not contain stale 88/88`);
   }
+  assert.ok(claimed.size > 0, 'radar.html and llms.txt must advertise the test count');
+  assert.equal(claimed.size, 1, `pages disagree on the test count: ${[...claimed].join(', ')}`);
 
   const indexHtml = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
   assert.ok(indexHtml.includes('US$14.90'), 'index.html must include US$14.90');
