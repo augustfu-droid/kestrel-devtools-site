@@ -654,3 +654,48 @@ test('the free tier advertised on radar.html is the free tier the CLI implements
   assert.equal(/get_model_cost_breakdown/.test(community), false,
     'the Pro-only MCP tools must not appear in the Community column');
 });
+
+test('every indexable page declares a canonical URL and a usable description', () => {
+  // Found by audit, not by a failing build: 14 of 26 pages had no canonical and
+  // 7 had no meta description. Neither breaks the page for a reader, which is
+  // exactly why they went unnoticed -- but a search engine that cannot tell
+  // which URL is canonical, or has nothing to show under the title, is a page
+  // that does not get clicked. Two pages are exempt: the offline zero-network
+  // tools, which are meant to be opened from disk and have no site URL.
+  const EXEMPT = new Set(['calc.html', 'second-look/Second-Look.html']);
+
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.html')) pages.push(full);
+    }
+  };
+  walk(DOCS_DIR);
+
+  const missingCanonical = [];
+  const missingDescription = [];
+  const shortDescription = [];
+
+  for (const full of pages) {
+    const rel = path.relative(DOCS_DIR, full).replace(/\\/g, '/');
+    if (EXEMPT.has(rel)) continue;
+    const html = readUtf8NoBom(full);
+
+    if (!/rel="canonical"\s+href="https:\/\/kestreldevtools\.site\//.test(html)) {
+      missingCanonical.push(rel);
+    }
+
+    const m = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    // A description under ~70 characters is too thin to survive a search
+    // snippet, so it counts as missing rather than as present.
+    if (!m || m[1].trim().length < 70) {
+      (m ? shortDescription : missingDescription).push(rel);
+    }
+  }
+
+  assert.deepEqual(missingCanonical, [], 'every page needs a canonical URL');
+  assert.deepEqual(missingDescription, [], 'every page needs a meta description');
+  assert.deepEqual(shortDescription, [], 'a description under 70 chars is not usable in search');
+});
