@@ -186,6 +186,11 @@ test('All Creem product links across HTML pages use known IDs and rel="nofollow 
       const relTokens = new Set(relAttr[1].toLowerCase().split(/\s+/));
       assert.ok(relTokens.has('nofollow') && relTokens.has('noopener'), `Creem link must have rel="nofollow noopener" in ${relPath}: ${tag}`);
     }
+    assert.equal(html.includes('creem.io/login'), false, `${relPath} must use official customer portal https://www.creem.io/portal/login instead of broken /login`);
+  }
+  for (const rel of ['index.html', 'radar.html']) {
+    const html = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(html.includes('https://www.creem.io/portal/login'), `${rel} must link to Creem customer portal /portal/login`);
   }
 });
 

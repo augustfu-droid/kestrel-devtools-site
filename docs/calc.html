@@ -225,8 +225,8 @@
         <span class="zh">🔒 100% 浏览器纯本地运算 · 硬件级 CSP 禁网锁死 (connect-src 'none') · 零数据上传</span>
       </div>
       <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">
-        <span class="en">🔄 Auto-synced daily via CI · Catalog date: <code><!-- AUTO_SYNC_DATE_START -->2026-12-20<!-- AUTO_SYNC_DATE_END --></code></span>
-        <span class="zh">🔄 模型库与公开价格每日云端自动巡检同步 · 最新校对日期：<code><!-- AUTO_SYNC_DATE_START -->2026-12-20<!-- AUTO_SYNC_DATE_END --></code></span>
+        <span class="en">🔄 Auto-synced daily via CI · Catalog date: <code><!-- AUTO_SYNC_DATE_START -->2026-12-22<!-- AUTO_SYNC_DATE_END --></code></span>
+        <span class="zh">🔄 模型库与公开价格每日云端自动巡检同步 · 最新校对日期：<code><!-- AUTO_SYNC_DATE_START -->2026-12-22<!-- AUTO_SYNC_DATE_END --></code></span>
       </div>
       <h1>
         <span class="en">AI Token Cost Calculator &amp; Pre-Prompt Secret Leak Redactor</span>
@@ -434,7 +434,7 @@
         {"id":"minimax-minimax-m4-highspeed","region":"cn","provider":"MiniMax","label":"MiniMax-M4-Highspeed","inputPer1M":1.6,"outputPer1M":6.2,"contextWindow":1048576},
         {"id":"doubao-seed-2.2-turbo","region":"cn","provider":"字节豆包","label":"Doubao Seed 2.2 Turbo","inputPer1M":0.4469,"outputPer1M":2.2343,"contextWindow":1048576},
         {"id":"qwen-qwen3.8-flash-next","region":"cn","provider":"阿里 Qwen","label":"Qwen3.8 Flash Next","inputPer1M":0.15,"outputPer1M":0.5,"contextWindow":262144},
-        {"id":"deepseek-deepseek-v4.1-flash-1214","region":"cn","provider":"DeepSeek","label":"DeepSeek V4.1 Flash 1214","inputPer1M":0.034,"outputPer1M":0.6,"contextWindow":1048576},
+        {"id":"deepseek-deepseek-v4.1-flash-1214","region":"cn","provider":"DeepSeek","label":"DeepSeek V4.1 Flash 1214","inputPer1M":0.034,"outputPer1M":0.46,"contextWindow":1048576},
         {"id":"qwen-qwen4-35b-a3b","region":"cn","provider":"阿里 Qwen","label":"Qwen4 35B A3B","inputPer1M":0.02,"outputPer1M":0.15,"contextWindow":1048576},
         {"id":"minimax-minimax-m4","region":"cn","provider":"MiniMax","label":"MiniMax M4","inputPer1M":0.8,"outputPer1M":3.1,"contextWindow":1048576},
         {"id":"qwen4-max","region":"cn","provider":"阿里 Qwen","label":"Qwen4-Max","inputPer1M":1.5,"outputPer1M":4.5,"contextWindow":1000000},
@@ -448,7 +448,10 @@
         {"id":"doubao-seed-2.1-pro","region":"cn","provider":"字节豆包","label":"Doubao Seed 2.1 Pro","inputPer1M":0.88,"outputPer1M":4.41,"contextWindow":256000},
         {"id":"minimax-m3","region":"cn","provider":"MiniMax","label":"MiniMax-M3","inputPer1M":0.3,"outputPer1M":1.2,"contextWindow":512000},
         {"id":"minimax-m3.1-flash","region":"cn","provider":"MiniMax","label":"MiniMax-M3.1-Flash","inputPer1M":0.15,"outputPer1M":0.6,"contextWindow":1048576},
-        // Global Flagships (17)
+        // Global Flagships (20)
+        {"id":"openai-gpt-6.2-cyber","region":"global","provider":"OpenAI","label":"GPT-6.2 Cyber","inputPer1M":40,"outputPer1M":200,"contextWindow":1050000},
+        {"id":"anthropic-claude-opus-5.6","region":"global","provider":"Anthropic","label":"Claude Opus 5.6","inputPer1M":4,"outputPer1M":20,"contextWindow":1000000},
+        {"id":"anthropic-claude-sonnet-5.6","region":"global","provider":"Anthropic","label":"Claude Sonnet 5.6","inputPer1M":2,"outputPer1M":10,"contextWindow":1000000},
         {"id":"google-gemini-helium","region":"global","provider":"Google","label":"Gemini Helium","inputPer1M":1.5,"outputPer1M":7.5,"contextWindow":1048576},
         {"id":"openai-gpt-6.3-astra","region":"global","provider":"OpenAI","label":"GPT-6.3 Astra","inputPer1M":8,"outputPer1M":40,"contextWindow":1050000},
         {"id":"gpt-6.2-astra","region":"global","provider":"OpenAI","label":"GPT-6.2 Astra","inputPer1M":8,"outputPer1M":40,"contextWindow":1050000},
@@ -470,7 +473,7 @@
       /* === AUTO_SYNC_MODELS_END === */
       var regionFilter = 'all';
       var currencyMode = 'usd';
-      var USD_TO_CNY = 6.7084;
+      var USD_TO_CNY = 6.712;
 
       var SECRET_RULES = [
         { id: 'AWS_KEY', label: 'AWS Access Key ID', re: /\bAKIA[0-9A-Z]{16}\b/g },
