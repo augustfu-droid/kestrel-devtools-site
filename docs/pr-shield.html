@@ -69,7 +69,8 @@
     <p class="en">Zero-Echo GitHub Pull Request security gate that blocks leaked API credentials, regulated PII, hidden Unicode AI prompt-injection characters, unsafe MCP configs, and GitHub Actions workflow injection before they merge.</p>
     <p class="zh">零回显（Zero-Echo）GitHub Pull Request 安全合规门禁。在代码合并前精准拦截泄露的 API 密钥、受监管 PII、隐藏 Unicode AI 提示词注入字符、不安全的 MCP 配置以及 GitHub Actions 工作流注入风险。</p>
     <div class="cta-row">
-      <a class="btn" href="https://github.com/marketplace/actions/kestrel-pr-shield-ai-code-mcp-secret-scanner" target="_blank" rel="noopener"><span class="en">Install from GitHub Marketplace &rarr;</span><span class="zh">前往 GitHub Marketplace 一键安装 &rarr;</span></a>
+      <a class="btn" href="https://github.com/apps/kestrel-pr-shield/installations/new" target="_blank" rel="noopener"><span class="en">Install GitHub App (Free) &rarr;</span><span class="zh">一键安装 GitHub App（免费）&rarr;</span></a>
+      <a class="btn btn-ghost" href="https://github.com/marketplace/actions/kestrel-pr-shield-ai-code-mcp-secret-scanner" target="_blank" rel="noopener"><span class="en">GitHub Marketplace Action</span><span class="zh">GitHub Marketplace Action</span></a>
       <a class="btn btn-ghost" href="https://github.com/augustfu-droid/kestrel-pr-shield" target="_blank" rel="noopener"><span class="en">GitHub Repository (MIT)</span><span class="zh">GitHub 开源仓库 (MIT)</span></a>
     </div>
 
@@ -99,7 +100,7 @@ jobs:
   security-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: augustfu-droid/kestrel-pr-shield@v1.0.0
+      - uses: augustfu-droid/kestrel-pr-shield@v1.1.0
         with:
           fail-on: critical</pre>
       <p>
