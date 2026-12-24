@@ -699,3 +699,21 @@ test('every indexable page declares a canonical URL and a usable description', (
   assert.deepEqual(missingDescription, [], 'every page needs a meta description');
   assert.deepEqual(shortDescription, [], 'a description under 70 chars is not usable in search');
 });
+
+test('homepage wires live Firefox AMO ChatVault MD and PR Shield App links without leaking pre-buy notes', () => {
+  const html = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
+  assert.ok(
+    html.includes('https://addons.mozilla.org/en-US/firefox/addon/chatvault-md/'),
+    'index.html must link to live Firefox AMO ChatVault MD add-on page'
+  );
+  assert.ok(
+    html.includes('https://github.com/apps/kestrel-pr-shield/installations/new'),
+    'index.html must link to live Kestrel PR Shield GitHub App install URL'
+  );
+  const enNoteMatches = html.match(/Please install the <a href="https:\/\/addons\.mozilla\.org\/en-US\/firefox\/addon\/chatvault-md\//g) || [];
+  const zhNoteMatches = html.match(/请先安装 <a href="https:\/\/addons\.mozilla\.org\/en-US\/firefox\/addon\/chatvault-md\//g) || [];
+  const copyMdMatches = html.match(/Copy Markdown/g) || [];
+  assert.equal(enNoteMatches.length, 1, 'EN ChatVault pre-buy note must appear exactly once on index.html');
+  assert.equal(zhNoteMatches.length, 1, 'ZH ChatVault pre-buy note must appear exactly once on index.html');
+  assert.equal(copyMdMatches.length, 2, 'Copy Markdown should appear only once in EN and once in ZH on the ChatVault card');
+});
