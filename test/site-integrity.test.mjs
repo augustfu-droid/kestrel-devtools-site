@@ -716,4 +716,8 @@ test('homepage wires live Firefox AMO ChatVault MD and PR Shield App links witho
   assert.equal(enNoteMatches.length, 1, 'EN ChatVault pre-buy note must appear exactly once on index.html');
   assert.equal(zhNoteMatches.length, 1, 'ZH ChatVault pre-buy note must appear exactly once on index.html');
   assert.equal(copyMdMatches.length, 2, 'Copy Markdown should appear only once in EN and once in ZH on the ChatVault card');
+  assert.ok(html.includes('Works on Firefox and Chrome'), 'ChatVault card must clarify Firefox and Chrome license compatibility');
+  assert.ok(html.includes('click Deactivate while online'), 'ChatVault card must instruct online Deactivate before uninstall/migration');
+  assert.equal(html.includes('reinstalling on the same browser does not consume another seat'), false, 'ChatVault card must not claim browser extension reinstall auto-reuses random UUID seat without Deactivate');
+  assert.equal(html.includes('同设备重装不重复占额'), false, 'ChatVault ZH card must not claim reinstall auto-reuses random UUID seat without Deactivate');
 });
