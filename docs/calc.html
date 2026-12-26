@@ -226,8 +226,8 @@
         <span class="zh">🔒 100% 浏览器纯本地运算 · 硬件级 CSP 禁网锁死 (connect-src 'none') · 零数据上传</span>
       </div>
       <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">
-        <span class="en">🔄 Auto-synced daily via CI · Catalog date: <code><!-- AUTO_SYNC_DATE_START -->2026-12-24<!-- AUTO_SYNC_DATE_END --></code></span>
-        <span class="zh">🔄 模型库与公开价格每日云端自动巡检同步 · 最新校对日期：<code><!-- AUTO_SYNC_DATE_START -->2026-12-24<!-- AUTO_SYNC_DATE_END --></code></span>
+        <span class="en">🔄 Auto-synced daily via CI · Catalog date: <code><!-- AUTO_SYNC_DATE_START -->2026-12-26<!-- AUTO_SYNC_DATE_END --></code></span>
+        <span class="zh">🔄 模型库与公开价格每日云端自动巡检同步 · 最新校对日期：<code><!-- AUTO_SYNC_DATE_START -->2026-12-26<!-- AUTO_SYNC_DATE_END --></code></span>
       </div>
       <h1>
         <span class="en">AI Token Cost Calculator &amp; Pre-Prompt Secret Leak Redactor</span>
@@ -431,7 +431,8 @@
     (function () {
       /* === AUTO_SYNC_MODELS_START === */
       var MODELS = [
-        // Chinese Flagships (17)
+        // Chinese Flagships (18)
+        {"id":"moonshotai-kimi-k3.2-flash","region":"cn","provider":"月之暗面 Kimi","label":"Kimi K3.2 Flash","inputPer1M":0.3,"outputPer1M":1.2,"contextWindow":1048576},
         {"id":"minimax-minimax-m4-highspeed","region":"cn","provider":"MiniMax","label":"MiniMax-M4-Highspeed","inputPer1M":1.6,"outputPer1M":6.2,"contextWindow":1048576},
         {"id":"doubao-seed-2.2-turbo","region":"cn","provider":"字节豆包","label":"Doubao Seed 2.2 Turbo","inputPer1M":0.4469,"outputPer1M":2.2343,"contextWindow":1048576},
         {"id":"qwen-qwen3.8-flash-next","region":"cn","provider":"阿里 Qwen","label":"Qwen3.8 Flash Next","inputPer1M":0.15,"outputPer1M":0.5,"contextWindow":262144},
@@ -474,7 +475,7 @@
       /* === AUTO_SYNC_MODELS_END === */
       var regionFilter = 'all';
       var currencyMode = 'usd';
-      var USD_TO_CNY = 6.6887;
+      var USD_TO_CNY = 6.6886;
 
       var SECRET_RULES = [
         { id: 'AWS_KEY', label: 'AWS Access Key ID', re: /\bAKIA[0-9A-Z]{16}\b/g },

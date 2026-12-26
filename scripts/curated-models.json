@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-24",
-  "cutoffCreatedUnix": 1797888342,
+  "lastSyncedDate": "2026-12-26",
+  "cutoffCreatedUnix": 1798207066,
   "watchedVendors": {
     "qwen": {
       "region": "cn",
@@ -46,6 +46,16 @@
   },
   "excludeIdRegex": "(:free|:batch|:extended|guard|embed|tts|image|audio|moderation|banana|omni|vision-exp|-legal|thinking-experimental|-pro$)",
   "baselineModels": [
+    {
+      "id": "moonshotai-kimi-k3.2-flash",
+      "openrouterId": "moonshotai/kimi-k3.2-flash",
+      "region": "cn",
+      "provider": "月之暗面 Kimi",
+      "label": "Kimi K3.2 Flash",
+      "inputPer1M": 0.3,
+      "outputPer1M": 1.2,
+      "contextWindow": 1048576
+    },
     {
       "id": "minimax-minimax-m4-highspeed",
       "region": "cn",
