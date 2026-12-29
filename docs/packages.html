@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://kestrel-site-analytics.kestrel-devtools.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://kestrel-site-analytics.kestrel-devtools.workers.dev; form-action 'none'; base-uri 'self';" />
+  <link rel="icon" type="image/png" href="./media/kestrel-avatar.png" />
+  <link rel="canonical" href="https://kestreldevtools.site/packages.html" />
+  <title>Fixed-Scope B2B Engineering &amp; Security Packages — Kestrel DevTools</title>
+  <meta name="description" content="Fixed-scope, tool-backed B2B engineering packages by Kestrel DevTools: 48h OWASP MCP03 &amp; AI coding rules CI audit ($195), custom hardened enterprise MCP servers ($395–$595), Python OR-Tools/Pyomo MILP optimization ($295–$950), and realtime telephony Voice AI bridges ($295–$750). Strict 1-revision cap, reproducible test/SARIF proof, 0 hourly billing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fixed-Scope B2B Engineering &amp; Security Packages — Kestrel DevTools" />
+  <meta property="og:description" content="Productized B2B deliverables backed by 7,500+/mo npm downloads &amp; 5 Official MCP Registry servers: 48h MCP03/Rules CI Audit ($195), Custom Hardened MCP ($395–$595), Python OR/MILP ($295–$950), and Telephony Voice AI Bridge ($295–$750)." />
+  <meta property="og:url" content="https://kestreldevtools.site/packages.html" />
+  <meta property="og:image" content="https://kestreldevtools.site/media/preview-banner.png" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121a2b;
+      --surface-2: #172238;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --zh-text: #cbd5e1;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #152340 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: #04111d; }
+
+    .sep { display: none !important; }
+    [data-lang="zh"] .en { display: none !important; }
+    [data-lang="en"] .zh { display: none !important; }
+    .zh-block { margin-top: 0; color: var(--muted); }
+
+    .hero { padding: 42px 0 26px; max-width: 920px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+      color: var(--accent); font-size: 12.5px; font-weight: 700;
+    }
+    .badge.green {
+      background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.38); color: #86efac;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.18; margin: 10px 0 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+      margin: 18px 0 26px;
+    }
+    .proof-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .proof-val { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .proof-lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .escrow-notice {
+      background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(34,197,94,0.08));
+      border: 1px solid rgba(56,189,248,0.42);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin: 10px 0 36px;
+    }
+    .escrow-notice h2 {
+      margin: 0 0 8px; font-size: 17.5px; color: #fff; display: flex; align-items: center; gap: 8px;
+    }
+    .escrow-notice p { margin: 0 0 8px; font-size: 14px; color: #cbd5e1; }
+    .escrow-notice p:last-child { margin-bottom: 0; }
+    .escrow-notice a { color: var(--accent); font-weight: 600; }
+
+    h2.section-title { font-size: 24px; margin: 40px 0 18px; letter-spacing: -0.01em; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+    @media (max-width: 560px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 32px rgba(56,189,248,0.10); }
+    .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card h3 { margin: 8px 0 6px; font-size: 20px; line-height: 1.35; color: #fff; }
+    .price { font-size: 24px; font-weight: 800; color: var(--green); margin: 8px 0 10px; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+    .asset-bar {
+      font-size: 12.5px; color: #cbd5e1; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; margin: 10px 0 14px;
+    }
+    .asset-bar a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .asset-bar a:hover { text-decoration: underline; }
+    .card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    ul { margin: 0 0 16px; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+    li { margin-bottom: 8px; }
+    code {
+      background: rgba(148,163,184,0.14); padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: #7dd3fc;
+    }
+    .proof-box {
+      font-size: 12.5px; color: #bbf7d0; background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.32); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px;
+    }
+    .proof-box strong { color: #86efac; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; border: 1px solid transparent;
+      transition: opacity 0.12s ease, border-color 0.12s ease; font-family: inherit;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #22c55e); color: #04111d; }
+    .btn-warm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1b0f02; }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin: 18px 0 36px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    .step-num { font-size: 12px; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.05em; }
+    .step-card h3 { margin: 6px 0 8px; font-size: 17px; color: #fff; }
+    .step-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .brief-panel {
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 16px;
+      padding: 24px; margin-top: 24px; box-shadow: 0 0 36px rgba(56,189,248,0.10);
+    }
+    .brief-panel h2 { margin: 0 0 8px; font-size: 22px; color: #fff; }
+    .brief-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .field {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field select, .field input {
+      width: 100%; background: #080c15; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: inherit;
+    }
+    textarea#briefOutput {
+      width: 100%; min-height: 220px; resize: vertical; background: #080c15; color: #e2e8f0;
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .pii-warn {
+      font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,0.10);
+      border: 1px solid rgba(245,158,11,0.35); border-radius: 10px; padding: 9px 12px; margin-bottom: 14px;
+    }
+    .copy-toast { font-size: 13px; font-weight: 700; color: #86efac; min-height: 20px; margin-top: 10px; }
+
+    footer {
+      margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var saved = localStorage.getItem('kestrel_lang');
+        var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+        var mode = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : (browserZh ? 'zh' : 'en'));
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? '企业级定版工程与安全交付方案 — Kestrel DevTools'
+          : 'Fixed-Scope B2B Engineering & Security Packages — Kestrel DevTools';
+      } catch (e) {}
+    })();
+  </script>
+  <!-- $0/mo self-hosted cookieless aggregate pageview counter (Cloudflare Workers + D1 Free Tier). Zero cookies, zero IP storage, zero PII. -->
+  <script defer src="https://kestrel-site-analytics.kestrel-devtools.workers.dev/b.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Kestrel <span>DevTools</span></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="./"><span class="en">Home</span><span class="zh">官网首页</span></a>
+          <a class="active" href="./packages.html"><span class="en">B2B Packages</span><span class="zh">企业定版方案</span></a>
+          <a href="./calc.html"><span class="en">Free Token Calc</span><span class="zh">免费算 Token</span></a>
+          <a href="./rules.html"><span class="en">RulesLint</span><span class="zh">规则防投毒</span></a>
+          <a href="./pr-shield.html"><span class="en">PR Shield</span><span class="zh">PR 安全门禁</span></a>
+          <a href="./radar.html"><span class="en">Agent Radar</span><span class="zh">用量雷达</span></a>
+          <a href="./board.html"><span class="en">Guestbook</span><span class="zh">留言板</span></a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">English</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge green">
+          <span class="en">Strict 1-Revision Cap · Reproducible Test/SARIF Proof · 0 Open-Ended Hourly Billing</span>
+          <span class="zh">严格 1 次修订封顶 · 可复现测试/SARIF 机器验收 · 零无底洞按时计费</span>
+        </span>
+        <span class="badge">
+          <span class="en">Zero Discovery Calls · 100% Upfront Marketplace Escrow</span>
+          <span class="zh">免冗长销售会议 · 100% 第三方平台资金托管</span>
+        </span>
+      </div>
+      <h1>
+        <span class="en">Fixed-Scope, Tool-Backed B2B Engineering &amp; Security Packages</span>
+        <span class="zh">基于成熟开源工具底座的企业级定版工程与安全交付方案</span>
+      </h1>
+      <p class="sub">
+        <span class="en">Need deterministic CI guardrails, a hardened Model Context Protocol (MCP) server, a provably feasible Python MILP/CP-SAT optimization solver, or a zero-markup telephony Voice AI bridge? Order fixed-scope engineering deliverables built directly on our production open-source toolchains — with binary pass/fail verification and zero hourly billing surprises.</span>
+        <span class="zh zh-block">需要可落地的 AI 编码安全门禁、防投毒企业级 MCP 服务、带严格可行性数学校验器的 Python 运筹优化引擎，或零每分钟抽成的实时电话语音 AI 网关？我们基于自研开源工具矩阵提供边界清晰、一口价定版交付方案，以自动化测试与数学证明作为客观验收标准。</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#packages"><span class="en">Compare 4 Fixed-Scope Packages</span><span class="zh">查看 4 大定版工程方案</span></a>
+        <a class="btn btn-warm" href="#scope-brief"><span class="en">1-Click Copy [KESTREL-PKG] Scope Brief</span><span class="zh">一键复制 [KESTREL-PKG] 需求确认单</span></a>
+        <a class="btn btn-ghost" href="./#software"><span class="en">Looking for Self-Serve Software Licenses? &rarr;</span><span class="zh">购买自助即发软件激活码与电子书 &rarr;</span></a>
+      </div>
+    </section>
+
+    <div class="proof-strip">
+      <div class="proof-item">
+        <div class="proof-val">7,500+/mo</div>
+        <div class="proof-lbl">
+          <span class="en">Organic npm CLI &amp; MCP package downloads across 5 published tools</span>
+          <span class="zh">旗下 5 款已发布 npm CLI 与 MCP 工具月均自然下载量</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">5 / 5 Live</div>
+        <div class="proof-lbl">
+          <span class="en">Verified servers listed on the Official MCP Registry &amp; 1,130+ Open VSX installs</span>
+          <span class="zh">5 款服务全量收录于 Official MCP Registry · Open VSX 安装 1,130+</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">15 / 16 Feasible</div>
+        <div class="proof-lbl">
+          <span class="en">FrontierOR private OR benchmark instances solved (&gt;1.0 reference-beating VRP/DARP)</span>
+          <span class="zh">FrontierOR 运筹私有集 15/16 可行求解（VRP/DARP 得分超基准 &gt;1.0）</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-val">0 Hourly Drift</div>
+        <div class="proof-lbl">
+          <span class="en">Fixed USD deliverables, strict 1-revision cap, machine-verifiable exit criteria</span>
+          <span class="zh">固定美金总价 · 严格 1 次范围内修订 · 自动化脚本客观验收</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="escrow-notice" aria-label="Engagement and Escrow Separation Notice">
+      <h2>
+        <span class="en">Engagement &amp; Escrow Isolation Notice (Zero Direct Checkout on This Page)</span>
+        <span class="zh">采购签约与第三方担保托管声明（本页不设直接收款结账）</span>
+      </h2>
+      <p class="en">
+        <strong>Strict Product vs. Engineering Separation:</strong> Self-serve, instant-delivery software licenses and DRM-free technical monographs are sold separately on <a href="./#software">/#software</a> and <a href="./#books">/#books</a> via our automated digital software checkout.
+      </p>
+      <p class="en">
+        <strong>100% External B2B Marketplace Escrow:</strong> Fixed-scope B2B engineering deliverables listed on this page are <strong>never</strong> billed through self-serve digital license links. Every package below is contracted, invoiced, and 100% upfront-escrowed exclusively through standard B2B procurement and freelance escrow rails (<strong>Upwork Project Catalog</strong>, <strong>Contra Escrow</strong>, or <strong>Fiverr Escrow</strong>) following a rapid asynchronous <code>[KESTREL-PKG]</code> scope confirmation — <strong>zero sales calls required</strong>.
+      </p>
+      <p class="zh">
+        <strong>标准化软件与定制工程严格隔离：</strong>付款即自动发货的自助软件授权码与无 DRM 技术专著，仅在官网首页 <a href="./#software">/#software</a> 与 <a href="./#books">/#books</a> 独立销售。
+      </p>
+      <p class="zh">
+        <strong>100% 外部合规企业平台托管担保：</strong>本页列出的 4 项企业级定版工程交付包<strong>绝不</strong>混用自助数字软件收银通道。所有定版工程均在异步确认 <code>[KESTREL-PKG]</code> 边界清单（无需开销售会议）后，统一通过成熟国际 B2B 采购与第三方资金托管平台（<strong>Upwork Project Catalog</strong>、<strong>Contra Escrow</strong> 或 <strong>Fiverr</strong>）签约与托管里程碑款项，验收通过后再放款。
+      </p>
+    </section>
+
+    <h2 id="packages" class="section-title">
+      <span class="en">4 Fixed-Scope Engineering Packages</span>
+      <span class="zh">4 大定版工程与安全交付包</span>
+    </h2>
+
+    <div class="pkg-grid">
+      <!-- Package 1 -->
+      <article class="card featured">
+        <div>
+          <div class="tag">PKG-01 · Fast Foot-in-Door Security Gate · 48h SLA</div>
+          <h3>
+            <span class="en">1. 48h AI Coding Rules, OWASP MCP03 &amp; Token-Bloat CI Security Audit</span>
+            <span class="zh">1. 48 小时 AI 编码规则、OWASP MCP03 防投毒与上下文肥胖 CI 安全审计</span>
+          </h3>
+          <div class="price">
+            $195 Flat
+            <span>
+              <span class="en">48-Hour Turnaround · 1 Repository / Monorepo · Strict 1-Revision Cap</span>
+              <span class="zh">48 小时一口价交付 · 覆盖单仓或 Monorepo · 含 1 次范围内微调</span>
+            </span>
+          </div>
+          <div class="asset-bar">
+            <span class="en"><strong>Powered by:</strong> <a href="https://www.npmjs.com/package/rules-lint" target="_blank" rel="noopener"><code>rules-lint v1.1.0</code></a> · <a href="https://www.npmjs.com/package/mcp-bloat" target="_blank" rel="noopener"><code>mcp-bloat v1.1.0</code></a> · <a href="./pr-shield.html">Kestrel PR Shield</a></span>
+            <span class="zh"><strong>底层自研工具：</strong> <a href="https://www.npmjs.com/package/rules-lint" target="_blank" rel="noopener"><code>rules-lint v1.1.0</code></a> · <a href="https://www.npmjs.com/package/mcp-bloat" target="_blank" rel="noopener"><code>mcp-bloat v1.1.0</code></a> · <a href="./pr-shield.html">Kestrel PR Shield</a></span>
+          </div>
+          <p class="en">Eliminate hidden prompt-injection backdoors, unpinned MCP tool-poisoning risks, and 20-turn schema token waste across your engineering team's AI coding configs.</p>
+          <p class="zh zh-block">一次性扫清研发团队 AI 规则文件中的隐藏 Unicode 后门、未锁哈希的 MCP 工具投毒隐患以及高昂的上下文 Schema 空耗，并固化为自动化 PR 合并门禁。</p>
+          <ul>
+            <li>
+              <span class="en"><strong>Multi-Pass AI Rule &amp; Skill Audit:</strong> Scans <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>SKILL.md</code>, <code>.cursorrules</code>, and <code>copilot-instructions.md</code> for UTF-16 surrogate-reassembly Unicode Tags, BiDi overrides, <code>SKILL-INJECT</code> breakouts, and cross-tool contradictions.</span>
+              <span class="zh"><strong>多遍幂等 AI 规则与技能审计：</strong>深度扫描 <code>CLAUDE.md</code>、<code>AGENTS.md</code>、<code>SKILL.md</code> 与 <code>.cursorrules</code> 中的 UTF-16 代理对重组标签投毒、BiDi 伪装、<code>SKILL-INJECT</code> 越界指令与跨工具规则冲突。</span>
+            </li>
+            <li>
+              <span class="en"><strong>OWASP MCP03 &amp; SHA-256 Pinning:</strong> Audits active MCP server tool schemas for tool poisoning/shadowing, cuts redundant schema token burn, and commits a cryptographic Rug-Pull lockfile (<code>.mcp-lock.json</code>).</span>
+              <span class="zh"><strong>OWASP MCP03 审计与哈希锁死：</strong>核查 MCP 工具描述投毒与同名劫持，裁剪高耗能冗余 Schema，并生成防篡改 SHA-256 锁定文件 <code>.mcp-lock.json</code>。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Merge-Blocking GitHub Actions PR:</strong> Ready-to-merge workflow outputting <code>SARIF 2.1.0</code> findings with Zero-Echo secret masking.</span>
+              <span class="zh"><strong>即合即用 GitHub Actions 门禁 PR：</strong>提交完整工作流补丁，原生输出零回显脱敏 <code>SARIF 2.1.0</code> 报告并在合并前自动阻断违规变更。</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="proof-box">
+            <span class="en"><strong>Reproducible Acceptance Proof:</strong> Clean exit code <code>0</code> on <code>npx rules-lint scan --strict</code> &amp; <code>npx mcp-bloat</code> + validated <code>SARIF 2.1.0</code> report + pinned <code>.mcp-lock.json</code> PR diff.</span>
+            <span class="zh"><strong>客观机器验收标准：</strong><code>npx rules-lint scan --strict</code> 与 <code>npx mcp-bloat</code> 零告警通过（退出码 <code>0</code>）+ 标准 <code>SARIF 2.1.0</code> 产物 + <code>.mcp-lock.json</code> PR 补丁。</span>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" data-select-pkg="PKG-01 ($195 Flat · 48h) — AI Coding Rules, OWASP MCP03 & Token-Bloat CI Security Audit">
+              <span class="en">Select PKG-01 in Scope Brief &darr;</span>
+              <span class="zh">选定 PKG-01 填入需求单 &darr;</span>
+            </button>
+            <a class="btn btn-ghost" href="./rules.html"><span class="en">Try RulesLint Live</span><span class="zh">在线体验 RulesLint</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Package 2 -->
+      <article class="card featured">
+        <div>
+          <div class="tag">PKG-02 · Production Agent Infrastructure · 4–5 Days</div>
+          <h3>
+            <span class="en">2. Custom Hardened Enterprise MCP Server</span>
+            <span class="zh">2. 企业级高安全定制 MCP Server 开发与防篡改加固</span>
+          </h3>
+          <div class="price">
+            $395 Std / $595 Prem
+            <span>
+              <span class="en">Std: stdio (&le;4 tools, 4d) · Prem: Streamable-HTTP + Auth + Docker (&le;8 tools, 5d)</span>
+              <span class="zh">标准版 $395：stdio (&le;4 个工具, 4天) · 旗舰版 $595：Streamable-HTTP + 鉴权 + Docker (&le;8 个工具, 5天)</span>
+            </span>
+          </div>
+          <div class="asset-bar">
+            <span class="en"><strong>Backed by:</strong> 5 live <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.augustfu-droid" target="_blank" rel="noopener">Official MCP Registry</a> packages (<code>7,500+/mo</code> npm downloads)</span>
+            <span class="zh"><strong>实力背书：</strong> 5 款已上线 <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.augustfu-droid" target="_blank" rel="noopener">Official MCP Registry</a> 官方注册表包（月下载 <code>7,500+</code>）</span>
+          </div>
+          <p class="en">Expose your internal REST, GraphQL, SQL, or SaaS workflows to Claude Code, Cursor, Codex, and Windsurf through a lean, token-budgeted, OWASP MCP03-hardened TypeScript or Python MCP server.</p>
+          <p class="zh zh-block">将您的内部 REST/GraphQL 接口、数据库查询或业务系统封装为严格控制 Token 体积、符合 OWASP MCP03 安全基线的 TypeScript 或 Python 标准 MCP 服务。</p>
+          <ul>
+            <li>
+              <span class="en"><strong>Standard ($395 · 4 Days):</strong> Custom <code>stdio</code> MCP server (&le;4 strictly typed JSON-Schema tools), input sanitization, Zero-Echo error handling, automated JSON-RPC 2.0 test suite (<code>node:test</code> or <code>pytest</code>), and <code>.mcp-lock.json</code> hash pinfile.</span>
+              <span class="zh"><strong>标准版（$395 · 4 天）：</strong>定制 <code>stdio</code> MCP 服务（&le;4 个强类型校验工具）、参数注入过滤、零回显错误处理、自动化 JSON-RPC 2.0 测试集及 <code>.mcp-lock.json</code> 哈希锁定。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Premium ($595 · 5 Days):</strong> Dual <code>Streamable-HTTP</code> + <code>stdio</code> transport (&le;8 tools), Bearer auth middleware, explicit read/write dry-run guardrails, structured OpenTelemetry latency spans, <code>Dockerfile</code>, and CI workflow.</span>
+              <span class="zh"><strong>旗舰版（$595 · 5 天）：</strong>支持 <code>Streamable-HTTP</code> 与 <code>stdio</code> 双协议（&le;8 个工具）、Bearer 鉴权中间件、读写权限隔离与 Dry-Run 保护、OTel 耗时追踪、<code>Dockerfile</code> 及 CI 门禁。</span>
+            </li>
+            <li>
+              <span class="en"><strong>100% Client-Owned Codebase:</strong> Zero proprietary runtime SDK lock-in; clean MIT/Apache-compatible source handover.</span>
+              <span class="zh"><strong>100% 源码交付零绑定：</strong>零私有黑盒 SDK 依赖，交付干净可独立维护的工程仓库与部署文档。</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="proof-box">
+            <span class="en"><strong>Reproducible Acceptance Proof:</strong> <code>100%</code> green JSON-RPC protocol &amp; schema-tamper regression tests + <code>mcp-bloat</code> verification showing lean tool-schema token footprint.</span>
+            <span class="zh"><strong>客观机器验收标准：</strong>自动化 JSON-RPC 协议调用与防篡改回归测试 <code>100%</code> 通过 + <code>mcp-bloat</code> 上下文体积达标核验报告。</span>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" data-select-pkg="PKG-02 ($395 Std / $595 Prem · 4-5d) — Custom Hardened Enterprise MCP Server">
+              <span class="en">Select PKG-02 in Scope Brief &darr;</span>
+              <span class="zh">选定 PKG-02 填入需求单 &darr;</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Package 3 -->
+      <article class="card">
+        <div>
+          <div class="tag">PKG-03 · Mathematical Decision Optimization · 3–7 Days</div>
+          <h3>
+            <span class="en">3. Python Operations Research, MILP &amp; CP-SAT Optimization Engine</span>
+            <span class="zh">3. Python 运筹优化、混合整数规划 (MILP) 与 CP-SAT 求解引擎</span>
+          </h3>
+          <div class="price">
+            $295 Basic / $595 Std / $950 Prem
+            <span>
+              <span class="en">Basic (3d, &le;5 constraints) · Std (5d, &le;12 constraints + Excel CLI) · Prem (7d, FastAPI/Docker)</span>
+              <span class="zh">基础版 $295 (3天, &le;5类约束) · 标准版 $595 (5天, &le;12类约束+Excel CLI) · 旗舰版 $950 (7天, FastAPI/Docker)</span>
+            </span>
+          </div>
+          <div class="asset-bar">
+            <span class="en"><strong>Stack &amp; Proof:</strong> <code>OR-Tools CP-SAT</code> · <code>Pyomo</code> · <code>HiGHS</code> · Standalone <code>checker.py</code> verifier</span>
+            <span class="zh"><strong>求解技术栈：</strong> <code>OR-Tools CP-SAT</code> · <code>Pyomo</code> · <code>HiGHS</code> · 独立数学可行性校验器 <code>checker.py</code></span>
+          </div>
+          <p class="en">Replace brittle spreadsheet heuristics with an exact mathematical solver for Vehicle Routing (VRP/DARP), shift rostering, 1D/2D cutting-stock, facility allocation, or perishable inventory replenishment.</p>
+          <p class="zh zh-block">告别易出错的人工排表与启发式凑数：针对车辆路径规划 (VRP/DARP)、排班调度、下料切割、选址分配与易腐库存补货，构建具备严格数学下界证明的精确优化引擎。</p>
+          <ul>
+            <li>
+              <span class="en"><strong>Basic ($295 · 3 Days):</strong> Clean Python MILP or CP-SAT model (&le;5 constraint families) + CSV/JSON I/O runner + standalone mathematical constraint verifier (<code>checker.py</code>).</span>
+              <span class="zh"><strong>基础版（$295 · 3 天）：</strong>单目标 MILP 或 CP-SAT 数学建模（&le;5 类核心约束）+ CSV/JSON 读写脚本 + 独立约束可行性核验脚本 <code>checker.py</code>。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Standard ($595 · 5 Days):</strong> Production VRP, scheduling, cutting-stock, or inventory engine (&le;12 constraint families, soft-penalty slacks &amp; deterministic time limits) + Excel/CSV CLI + <code>pytest</code> suite.</span>
+              <span class="zh"><strong>标准版（$595 · 5 天）：</strong>生产级路径/排班/下料/库存求解器（&le;12 类复杂业务约束、软约束惩罚松弛与确定性时限控制）+ Excel/CSV 命令行 + <code>pytest</code> 测试集。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Premium ($950 · 7 Days):</strong> Multi-stage / warm-start decomposition solver + containerized <code>FastAPI</code> + <code>Docker</code> microservice + parameter sensitivity &amp; optimality-gap report.</span>
+              <span class="zh"><strong>旗舰版（$950 · 7 天）：</strong>多目标/热启动分解加速求解 + 容器化 <code>FastAPI</code> + <code>Docker</code> 微服务接口 + 参数敏感性与最优性间隙分析报告。</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="proof-box">
+            <span class="en"><strong>Reproducible Acceptance Proof:</strong> Binary mathematical verification — <code>0</code> hard-constraint violations audited by standalone <code>checker.py</code> + logged dual bound &amp; provable optimality gap <code>%</code>.</span>
+            <span class="zh"><strong>客观机器验收标准：</strong>零主观扯皮的二元数学验收——独立 <code>checker.py</code> 核验硬约束违约数为 <code>0</code> + 完整输出对偶界与可证明最优性间隙（Optimality Gap <code>%</code>）。</span>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" data-select-pkg="PKG-03 ($295 Basic / $595 Std / $950 Prem · 3-7d) — Python Operations Research, MILP & CP-SAT Optimization Engine">
+              <span class="en">Select PKG-03 in Scope Brief &darr;</span>
+              <span class="zh">选定 PKG-03 填入需求单 &darr;</span>
+            </button>
+            <a class="btn btn-ghost" href="./sample/" target="_blank" rel="noopener"><span class="en">View Algorithms Proof Sample</span><span class="zh">查看算法数学证明样章</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Package 4 -->
+      <article class="card">
+        <div>
+          <div class="tag">PKG-04 · Zero-Markup Voice Infrastructure · 3–7 Days</div>
+          <h3>
+            <span class="en">4. Guardrail-First Realtime Telephony Voice AI Bridge</span>
+            <span class="zh">4. 护栏优先的低延迟实时电话语音 AI 网关（零分钟抽成源码）</span>
+          </h3>
+          <div class="price">
+            $295 Basic / $495 Std / $750 Prem
+            <span>
+              <span class="en">Twilio ConversationRelay / Telnyx G.711 &mu;-law &harr; Gemini Live / OpenAI Realtime · 0 SaaS Markup</span>
+              <span class="zh">直连 Twilio / Telnyx G.711 &mu;-law 与 Gemini Live / OpenAI Realtime · 零第三方平台按分钟加价</span>
+            </span>
+          </div>
+          <div class="asset-bar">
+            <span class="en"><strong>Architecture:</strong> Low-latency bidirectional WebSocket Docker codebase · Deterministic tool-call &amp; PII guardrails</span>
+            <span class="zh"><strong>核心架构：</strong> 超低延迟双向 WebSocket 容器化源码 · 内置工具调用白名单与零回显 PII 脱敏护栏</span>
+          </div>
+          <p class="en">Stop paying $0.08–$0.15/min voice-wrapper SaaS markups. Own a self-hosted, low-latency WebSocket telephony bridge connecting your carrier directly to frontier realtime audio models.</p>
+          <p class="zh zh-block">告别每分钟 $0.08–$0.15 的语音中间商 SaaS 溢价：完全自主掌控部署在您自有云上的低延迟 WebSocket 电话语音网关，由运营商音频流直连前沿实时语音大模型。</p>
+          <ul>
+            <li>
+              <span class="en"><strong>Basic ($295 · 3 Days):</strong> Self-hosted TypeScript/Node or Python WebSocket bridge linking 1 carrier (<code>Twilio ConversationRelay</code> or <code>Telnyx G.711 &mu;-law</code>) to <code>Gemini Live</code> or <code>OpenAI Realtime</code> + natural barge-in interruption + <code>Dockerfile</code>.</span>
+              <span class="zh"><strong>基础版（$295 · 3 天）：</strong>自托管 TypeScript/Node 或 Python 双向 WebSocket 桥接器（支持 <code>Twilio ConversationRelay</code> 或 <code>Telnyx G.711 &mu;-law</code> 直连 <code>Gemini Live</code> / <code>OpenAI Realtime</code>）+ 自然打断处理 + <code>Dockerfile</code>。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Standard ($495 · 5 Days):</strong> Basic + &le;3 schema-validated webhook tool calls (booking/CRM/order status) + Zero-Echo PII transcript redaction + DTMF keypad fallback.</span>
+              <span class="zh"><strong>标准版（$495 · 5 天）：</strong>含基础版 + &le;3 个强 Schema 校验业务 Webhook 工具调用 + 通话日志零回显 PII 自动脱敏 + DTMF 按键兜底路由。</span>
+            </li>
+            <li>
+              <span class="en"><strong>Premium ($750 · 7 Days):</strong> Standard + warm SIP/PSTN human-agent transfer + automatic dual-model failover (<code>Gemini Live</code> &harr; <code>OpenAI Realtime</code>) + WebSocket stream smoke-test harness &amp; <code>docker-compose.yml</code>.</span>
+              <span class="zh"><strong>旗舰版（$750 · 7 天）：</strong>含标准版 + SIP/PSTN 人工坐席平滑转接 + 双实时模型故障自动切换 + WebSocket 音频帧压测套件与 <code>docker-compose.yml</code>。</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="proof-box">
+            <span class="en"><strong>Reproducible Acceptance Proof:</strong> Passing automated WebSocket audio-frame/barge-in &amp; tool-guardrail test suite + container healthcheck + 100% self-hosted repo (<code>$0/min</code> wrapper fee).</span>
+            <span class="zh"><strong>客观机器验收标准：</strong>自动化 WebSocket 音频帧流转、打断响应与工具护栏测试集全绿通过 + 容器健康检查就绪 + 100% 自托管源码交付。</span>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" data-select-pkg="PKG-04 ($295 Basic / $495 Std / $750 Prem · 3-7d) — Guardrail-First Realtime Telephony Voice AI Bridge">
+              <span class="en">Select PKG-04 in Scope Brief &darr;</span>
+              <span class="zh">选定 PKG-04 填入需求单 &darr;</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-title">
+      <span class="en">How Async Fixed-Scope Delivery Works (Zero Sales Calls)</span>
+      <span class="zh">三步异步交付流程（免销售会议 · 边界清晰）</span>
+    </h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">Step 01 · Async Intake (&lt;24h)</div>
+        <h3>
+          <span class="en">Lock Exact <code>[KESTREL-PKG]</code> Scope</span>
+          <span class="zh">异步锁定 <code>[KESTREL-PKG]</code> 验收边界</span>
+        </h3>
+        <p class="en">Generate and copy your 4-field <code>[KESTREL-PKG]</code> brief below. Submit it via our sanitized GitHub scope intake or paste it directly when messaging us on your preferred freelance escrow platform.</p>
+        <p class="zh">在下方生成器选择目标方案与分层，一键复制结构化 <code>[KESTREL-PKG]</code> 需求单，通过本仓库公开脱敏工单或您常用的国际第三方担保平台私信提交。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 02 · 100% Upfront Escrow</div>
+        <h3>
+          <span class="en">Contract via Upwork, Contra, or Fiverr</span>
+          <span class="zh">通过 Upwork / Contra / Fiverr 托管资金</span>
+        </h3>
+        <p class="en">We reply with written pass/fail acceptance criteria and the exact fixed-price milestone link on <strong>Upwork Project Catalog</strong>, <strong>Contra</strong> (supports corporate card checkout), or <strong>Fiverr</strong>. Funds stay safely in escrow.</p>
+        <p class="zh">我们在 24 小时内书面回复明确的自动化测试/数学验收标准，并发送对应一口价 <strong>Upwork Project Catalog</strong>、<strong>Contra</strong>（支持企业卡直接托管）或 <strong>Fiverr</strong> 担保订单链接。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 03 · Proof-Backed Handover</div>
+        <h3>
+          <span class="en">Automated Verification + 1-Revision Cap</span>
+          <span class="zh">可复现脚本验收 + 1 次范围内修订保障</span>
+        </h3>
+        <p class="en">Receive the complete source repository or PR patch alongside reproducible <code>SARIF 2.1.0</code>, <code>node:test</code>/<code>pytest</code>, or <code>checker.py</code> verification logs, plus 1 structured revision round within the locked scope.</p>
+        <p class="zh">交付完整源码或 PR 补丁，附带可一键复现的 <code>SARIF 2.1.0</code>、自动化测试或 <code>checker.py</code> 零违约核验日志，并享有 1 次锁定范围内的结构化微调修订。</p>
+      </div>
+    </div>
+
+    <section id="scope-brief" class="brief-panel">
+      <h2>
+        <span class="en">1-Click Copy <code>[KESTREL-PKG]</code> Async Scope Brief Template</span>
+        <span class="zh">一键生成并复制 <code>[KESTREL-PKG]</code> 异步定版需求单</span>
+      </h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+        <span class="en"> Runs 100% client-side in your browser. Customize the fields below, copy the formatted <code>[KESTREL-PKG]</code> brief in one click, and open a pre-filled sanitized GitHub Scope Request or paste it on Upwork / Contra / Fiverr.</span>
+        <span class="zh">100% 浏览器本地生成。选择下方套餐包与偏好担保平台，一键复制 <code>[KESTREL-PKG]</code> 标准需求单，即可直接跳转提交脱敏 GitHub 需求工单，或粘贴至 Upwork / Contra / Fiverr 发起托管订单。</span>
+      </p>
+
+      <div class="pii-warn">
+        <span class="en"><strong>Zero-PII &amp; Security Rule:</strong> Never paste live API keys, private credentials, customer PII, or confidential secrets into this brief or public GitHub issues. Share only high-level stack details and constraint counts; private repo access is arranged only after marketplace NDA/escrow is active.</span>
+        <span class="zh"><strong>零隐私泄露（Zero-PII）安全铁律：</strong>请勿在下方文本框或公开 GitHub 工单中粘贴任何真实 API 密钥、生产凭据、个人邮箱/电话或机密业务明文；仅需描述技术栈与约束规模，私有仓库授权统一在第三方担保平台签约后进行。</span>
+      </div>
+
+      <div class="brief-controls">
+        <div class="field">
+          <label for="pkgSelect">
+            <span class="en">1. Fixed-Scope Package &amp; Tier</span>
+            <span class="zh">1. 选择定版方案与档位</span>
+          </label>
+          <select id="pkgSelect">
+            <option value="PKG-01 ($195 Flat · 48h) — AI Coding Rules, OWASP MCP03 & Token-Bloat CI Security Audit">PKG-01 ($195 Flat · 48h) — MCP03 &amp; AI Rules CI Audit</option>
+            <option value="PKG-02 Standard ($395 · 4d) — Custom Hardened stdio MCP Server (<=4 tools)">PKG-02 Standard ($395 · 4d) — Custom stdio MCP (&le;4 tools)</option>
+            <option value="PKG-02 Premium ($595 · 5d) — Custom Streamable-HTTP MCP Server (<=8 tools + Auth + Docker)">PKG-02 Premium ($595 · 5d) — Streamable-HTTP MCP (&le;8 tools + Docker)</option>
+            <option value="PKG-03 Basic ($295 · 3d) — Python MILP / CP-SAT Optimization Script (<=5 constraints)">PKG-03 Basic ($295 · 3d) — Python MILP/CP-SAT (&le;5 constraints)</option>
+            <option value="PKG-03 Standard ($595 · 5d) — Production VRP / Scheduling / Inventory Engine (<=12 constraints)">PKG-03 Standard ($595 · 5d) — VRP/Scheduling/Inventory (&le;12 constraints)</option>
+            <option value="PKG-03 Premium ($950 · 7d) — Multi-Objective OR Solver + FastAPI/Docker + Gap Report">PKG-03 Premium ($950 · 7d) — OR Solver + FastAPI/Docker + Report</option>
+            <option value="PKG-04 Basic ($295 · 3d) — Realtime Telephony Voice AI WebSocket Bridge (1 Carrier + Docker)">PKG-04 Basic ($295 · 3d) — Voice AI Bridge (Twilio/Telnyx + Docker)</option>
+            <option value="PKG-04 Standard ($495 · 5d) — Voice AI Bridge + <=3 Guardrailed Tool Webhooks + PII Redaction">PKG-04 Standard ($495 · 5d) — Voice AI Bridge + &le;3 Tools + PII Redaction</option>
+            <option value="PKG-04 Premium ($750 · 7d) — Voice AI Bridge + Warm SIP Transfer + Dual-Model Failover">PKG-04 Premium ($750 · 7d) — Voice AI Bridge + SIP Handoff + Failover</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="escrowSelect">
+            <span class="en">2. Preferred B2B Escrow Platform</span>
+            <span class="zh">2. 偏好第三方签约与资金托管平台</span>
+          </label>
+          <select id="escrowSelect">
+            <option value="Upwork Project Catalog (100% Upfront Milestone Escrow)">Upwork Project Catalog (Milestone Escrow)</option>
+            <option value="Contra Upfront Escrow (Corporate Card / Invoice Checkout)">Contra Escrow (Corporate Card Checkout)</option>
+            <option value="Fiverr Fixed-Scope Milestone Order">Fiverr Fixed-Scope Order</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stackInput">
+            <span class="en">3. Sanitized Stack &amp; Target Acceptance Criteria</span>
+            <span class="zh">3. 脱敏技术栈与预期验收指标简述</span>
+          </label>
+          <input id="stackInput" type="text" maxlength="220" placeholder="e.g. TypeScript monorepo, 3 MCP servers, GitHub Actions SARIF gate / Python VRP 80 stops, 6 time-window constraints" />
+        </div>
+      </div>
+
+      <textarea id="briefOutput" aria-label="[KESTREL-PKG] Scope Brief Output"></textarea>
+
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="copyBriefBtn">
+          <span class="en">1-Click Copy [KESTREL-PKG] Brief</span>
+          <span class="zh">一键复制 [KESTREL-PKG] 需求确认单</span>
+        </button>
+        <a class="btn btn-warm" id="ghIssueBtn" href="https://github.com/augustfu-droid/kestrel-devtools-site/issues/new" target="_blank" rel="noopener noreferrer">
+          <span class="en">Open Pre-Filled Scope Request on GitHub (Zero-PII) &rarr;</span>
+          <span class="zh">在 GitHub 提交预填脱敏需求单（Zero-PII）&rarr;</span>
+        </a>
+        <a class="btn btn-ghost" href="./board.html">
+          <span class="en">Public Guestbook Q&amp;A &rarr;</span>
+          <span class="zh">公开留言板咨询 &rarr;</span>
+        </a>
+      </div>
+      <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Kestrel DevTools</strong> ·
+        <span class="en">Independent Software, Public-API Data Tools &amp; Fixed-Scope Engineering</span>
+        <span class="zh">独立开发者工具、公开数据管线与企业级定版工程</span>
+      </div>
+      <div>
+        <a href="./"><span class="en">Home</span><span class="zh">官网首页</span></a> ·
+        <a href="./#software"><span class="en">Self-Serve Software</span><span class="zh">自助软件工具</span></a> ·
+        <a href="./privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a> ·
+        <a href="./terms.html"><span class="en">Terms</span><span class="zh">条款</span></a> ·
+        <a href="./refund.html"><span class="en">Refunds</span><span class="zh">退款</span></a> ·
+        <a href="./board.html"><span class="en">Guestbook</span><span class="zh">留言板</span></a> ·
+        <a href="https://github.com/augustfu-droid" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-set-lang]');
+      var browserZh = ((navigator.language || '').toLowerCase().indexOf('zh') === 0);
+
+      function applyLang(mode, updateUrl) {
+        if (mode !== 'zh' && mode !== 'en') mode = browserZh ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', mode);
+        document.documentElement.lang = mode === 'zh' ? 'zh-CN' : 'en';
+        document.title = mode === 'zh'
+          ? '企业级定版工程与安全交付方案 — Kestrel DevTools'
+          : 'Fixed-Scope B2B Engineering & Security Packages — Kestrel DevTools';
+        try { localStorage.setItem('kestrel_lang', mode); } catch (e) {}
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === mode);
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', mode);
+          window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      }
+
+      applyLang(document.documentElement.getAttribute('data-lang'), false);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyLang(b.getAttribute('data-set-lang'), true);
+        });
+      });
+
+      var pkgSelect = document.getElementById('pkgSelect');
+      var escrowSelect = document.getElementById('escrowSelect');
+      var stackInput = document.getElementById('stackInput');
+      var briefOutput = document.getElementById('briefOutput');
+      var copyBriefBtn = document.getElementById('copyBriefBtn');
+      var ghIssueBtn = document.getElementById('ghIssueBtn');
+      var copyToast = document.getElementById('copyToast');
+
+      function buildBrief() {
+        var pkg = pkgSelect.value;
+        var escrow = escrowSelect.value;
+        var stack = (stackInput.value || '').trim() || '[Describe target stack, tool/constraint count, and desired delivery date — NO secrets or PII]';
+        var code = pkg.split(' ')[0] || 'PKG-01';
+        var text =
+          '[KESTREL-PKG] Fixed-Scope B2B Engineering Scope Brief\n' +
+          '----------------------------------------------------\n' +
+          '1. Selected Package : ' + pkg + '\n' +
+          '2. Escrow Platform  : ' + escrow + '\n' +
+          '3. Sanitized Scope  : ' + stack + '\n' +
+          '4. Engagement Terms : Fixed-scope USD deliverable · Strict 1-revision cap · Reproducible test/SARIF/checker proof · 0 open-ended hourly billing\n' +
+          '5. Zero-PII Check   : Confirmed — contains 0 live API keys, credentials, or confidential PII.\n';
+        briefOutput.value = text;
+
+        var title = '[KESTREL-PKG] ' + code + ' Async Scope Pre-Check';
+        ghIssueBtn.href =
+          'https://github.com/augustfu-droid/kestrel-devtools-site/issues/new?labels=b2b-package' +
+          '&title=' + encodeURIComponent(title) +
+          '&body=' + encodeURIComponent(text);
+      }
+
+      [pkgSelect, escrowSelect, stackInput].forEach(function (el) {
+        el.addEventListener('input', buildBrief);
+        el.addEventListener('change', buildBrief);
+      });
+
+      document.querySelectorAll('[data-select-pkg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-select-pkg') || '';
+          var codePrefix = target.split(' ')[0];
+          for (var i = 0; i < pkgSelect.options.length; i++) {
+            if (pkgSelect.options[i].value.indexOf(codePrefix) === 0) {
+              pkgSelect.selectedIndex = i;
+              break;
+            }
+          }
+          buildBrief();
+          var el = document.getElementById('scope-brief');
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      copyBriefBtn.addEventListener('click', function () {
+        var isZh = document.documentElement.getAttribute('data-lang') === 'zh';
+        var val = briefOutput.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            copyToast.textContent = isZh
+              ? '已复制 [KESTREL-PKG] 需求确认单！可直接粘贴至 Upwork / Contra / Fiverr 或点击右侧按钮提交脱敏 GitHub 工单。'
+              : 'Copied [KESTREL-PKG] scope brief to clipboard! Paste on Upwork / Contra / Fiverr or open a pre-filled GitHub scope request.';
+          }, function () {
+            briefOutput.focus();
+            briefOutput.select();
+            copyToast.textContent = isZh
+              ? '已为您选中需求单全文，请按 Ctrl+C / Cmd+C 复制。'
+              : 'Selected brief text — press Ctrl+C / Cmd+C to copy.';
+          });
+        } else {
+          briefOutput.focus();
+          briefOutput.select();
+          copyToast.textContent = isZh
+            ? '已为您选中需求单全文，请按 Ctrl+C / Cmd+C 复制。'
+            : 'Selected brief text — press Ctrl+C / Cmd+C to copy.';
+        }
+      });
+
+      buildBrief();
+    })();
+  </script>
+</body>
+</html>

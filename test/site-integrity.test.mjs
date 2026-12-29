@@ -236,7 +236,7 @@ function verifiedMl108PriceOffset(html) {
 }
 
 test('Storefront pages allow only the verified ML 108 RMB offer and zero frozen domestic channels', () => {
-  const checkedPages = ['index.html', 'radar.html', 'pr-shield.html', 'adguard.html'];
+  const checkedPages = ['index.html', 'radar.html', 'pr-shield.html', 'adguard.html', 'packages.html'];
   const frozenChannels = ['闲鱼', '小红书', '知乎', '电鸭', '微信号', '飞书'];
 
   for (const rel of checkedPages) {
@@ -720,4 +720,93 @@ test('homepage wires live Firefox AMO ChatVault MD and PR Shield App links witho
   assert.ok(html.includes('click Deactivate while online'), 'ChatVault card must instruct online Deactivate before uninstall/migration');
   assert.equal(html.includes('reinstalling on the same browser does not consume another seat'), false, 'ChatVault card must not claim browser extension reinstall auto-reuses random UUID seat without Deactivate');
   assert.equal(html.includes('同设备重装不重复占额'), false, 'ChatVault ZH card must not claim reinstall auto-reuses random UUID seat without Deactivate');
+});
+
+test('packages.html enforces 100% Creem Live MoR isolation, strict CSP & analytics beacon, 4 fixed-scope B2B SKUs, Zero-PII intake, and internal nav/sitemap wiring', () => {
+  const pkgPath = path.join(DOCS_DIR, 'packages.html');
+  assert.equal(fs.existsSync(pkgPath), true, 'docs/packages.html must exist');
+  const html = readUtf8NoBom(pkgPath);
+
+  // Hard Creem Live MoR firewall: 0 creem.io URLs, scripts, or substrings anywhere on packages.html.
+  assert.equal(/creem\.io/i.test(html), false, 'packages.html must contain ZERO creem.io occurrences (Creem Live MoR isolation)');
+  assert.equal(/creem/i.test(html), false, 'packages.html must not mention Creem checkout on custom/fixed-scope B2B page');
+
+  // Strict CSP + cookieless Cloudflare D1 beacon + clean inline JS syntax.
+  const cspMatch = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+  assert.ok(cspMatch, 'packages.html must declare a strict Content-Security-Policy meta tag');
+  assert.ok(
+    cspMatch[1].includes('https://kestrel-site-analytics.kestrel-devtools.workers.dev'),
+    'packages.html CSP must allow self-hosted cookieless analytics worker'
+  );
+  assert.ok(
+    html.includes('https://kestrel-site-analytics.kestrel-devtools.workers.dev/b.js'),
+    'packages.html must include the $0 cookieless D1 analytics beacon'
+  );
+
+  const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(inlineScripts.length >= 2, 'packages.html must include inline language & [KESTREL-PKG] brief builder scripts');
+  for (const s of inlineScripts) {
+    assert.doesNotThrow(() => new Function(s[1]), 'packages.html inline script must parse cleanly');
+  }
+
+  // Zero-PII contact invariant: uses existing GitHub Issues / Guestbook intake, 0 personal Gmail / mailto leaks.
+  assert.equal(/mailto:/i.test(html), false, 'packages.html must not invent or expose personal mailto addresses');
+  assert.equal(/gmail\.com/i.test(html), false, 'packages.html must not expose personal Gmail addresses');
+  assert.ok(
+    html.includes('https://github.com/augustfu-droid/kestrel-devtools-site/issues/new'),
+    'packages.html must wire Zero-PII pre-filled GitHub scope intake matching site conventions'
+  );
+
+  // Showcase all 4 fixed-scope tool-backed B2B packages, pricing tiers, escrow isolation notice, and [KESTREL-PKG] brief template.
+  for (const requiredToken of [
+    '[KESTREL-PKG]',
+    'Strict 1-Revision Cap',
+    '0 Open-Ended Hourly Billing',
+    'Upwork Project Catalog',
+    'Contra',
+    'Fiverr',
+    './#software',
+    '$195',
+    'rules-lint v1.1.0',
+    'mcp-bloat v1.1.0',
+    'Kestrel PR Shield',
+    'SARIF 2.1.0',
+    '.mcp-lock.json',
+    '$395',
+    '$595',
+    'Streamable-HTTP',
+    'registry.modelcontextprotocol.io',
+    '$295',
+    '$950',
+    'OR-Tools',
+    'Pyomo',
+    'checker.py',
+    '$495',
+    '$750',
+    'Twilio ConversationRelay',
+    'Telnyx',
+    'Gemini Live',
+    'OpenAI Realtime',
+  ]) {
+    assert.ok(html.includes(requiredToken), `packages.html missing required B2B package specification token: ${requiredToken}`);
+  }
+
+  // Sitemap & subtle internal navigation links across index.html, calc.html, rules.html, and pr-shield.html.
+  const sitemap = readUtf8NoBom(path.join(DOCS_DIR, 'sitemap.xml'));
+  assert.ok(
+    sitemap.includes('<loc>https://kestreldevtools.site/packages.html</loc>'),
+    'docs/sitemap.xml must list https://kestreldevtools.site/packages.html'
+  );
+
+  for (const rel of ['index.html', 'calc.html', 'rules.html', 'pr-shield.html']) {
+    const pageHtml = readUtf8NoBom(path.join(DOCS_DIR, rel));
+    assert.ok(
+      pageHtml.includes('href="./packages.html"'),
+      `${rel} must include internal navigation/footer link to ./packages.html`
+    );
+    assert.ok(
+      pageHtml.includes('企业定版方案'),
+      `${rel} must include bilingual ZH label 企业定版方案 for ./packages.html`
+    );
+  }
 });
