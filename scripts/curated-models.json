@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2026-12-28",
+  "lastSyncedDate": "2026-12-29",
   "cutoffCreatedUnix": 1798207066,
   "watchedVendors": {
     "qwen": {
@@ -92,8 +92,8 @@
       "region": "cn",
       "provider": "DeepSeek",
       "label": "DeepSeek V4.1 Flash 1214",
-      "inputPer1M": 0.02,
-      "outputPer1M": 0.1,
+      "inputPer1M": 0.015,
+      "outputPer1M": 0.06,
       "contextWindow": 1048576
     },
     {
@@ -102,8 +102,8 @@
       "region": "cn",
       "provider": "阿里 Qwen",
       "label": "Qwen4 35B A3B",
-      "inputPer1M": 0.06,
-      "outputPer1M": 0.36,
+      "inputPer1M": 0.02,
+      "outputPer1M": 0.15,
       "contextWindow": 1048576
     },
     {
