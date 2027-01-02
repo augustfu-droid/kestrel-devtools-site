@@ -97,6 +97,13 @@ test('calc.html enforces connect-src none CSP, preserves sync markers, parses in
   assert.equal(Number(fxMatch[1]), apiPrices.usdToCny, 'calc.html USD_TO_CNY must match api/model-prices.json usdToCny');
   assert.equal(calcHtml.includes('7.15'), false, 'calc.html must not contain stale hardcoded 7.15 FX rate');
   assert.ok(calcHtml.includes(`≈${apiPrices.usdToCny.toFixed(2)}`), 'calc.html RMB toggle should display live rounded FX rate');
+  assert.ok(
+    calcHtml.includes('"id":"gemini-3.8-flash","region":"global","provider":"Google","label":"Gemini 3.8 Flash","inputPer1M":1.5,"outputPer1M":7.5'),
+    'calc.html must reflect Gemini 3.8 Flash post-2027-01-01 official $1.50/$7.50 pricing'
+  );
+  assert.equal(apiPrices.llmModels['gemini-3.8-flash']?.nextRates?.effectiveFrom, '2027-01-01');
+  assert.equal(apiPrices.llmModels['gemini-3.8-flash']?.nextRates?.inputPer1M, 1.5);
+  assert.equal(apiPrices.llmModels['gemini-3.8-flash']?.nextRates?.outputPer1M, 7.5);
 });
 
 // The release number is read from radar.html's <title>, which is the one place

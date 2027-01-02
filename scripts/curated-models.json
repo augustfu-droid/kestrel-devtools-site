@@ -233,6 +233,18 @@
       "lockDirectPrice": true
     },
     {
+      "id": "xai-grok-5-beta",
+      "region": "global",
+      "provider": "xAI",
+      "label": "Grok 5 Beta",
+      "inputPer1M": 1,
+      "outputPer1M": 3,
+      "contextWindow": 576000,
+      "cacheReadPer1M": 0.1,
+      "priceNote": "official beta 50% promo (<256K ctx; list 2/6) released 2026-12-31",
+      "lockDirectPrice": true
+    },
+    {
       "id": "openai-gpt-6.2-cyber",
       "openrouterId": "openai/gpt-6.2-cyber",
       "region": "global",
@@ -427,9 +439,11 @@
       "region": "global",
       "provider": "Google",
       "label": "Gemini 3.8 Flash",
-      "inputPer1M": 0.75,
-      "outputPer1M": 3.75,
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
       "contextWindow": 1048576,
+      "cacheReadPer1M": 0.15,
+      "priceNote": "standard 1.50/7.50 effective 2027-01-01",
       "lockDirectPrice": true
     },
     {
