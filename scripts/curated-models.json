@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedDate": "2027-01-01",
+  "lastSyncedDate": "2027-01-02",
   "cutoffCreatedUnix": 1798207066,
   "watchedVendors": {
     "qwen": {
@@ -92,8 +92,8 @@
       "region": "cn",
       "provider": "DeepSeek",
       "label": "DeepSeek V4.1 Flash 1214",
-      "inputPer1M": 0.03,
-      "outputPer1M": 0.12,
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
       "contextWindow": 1048576
     },
     {
