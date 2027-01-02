@@ -817,3 +817,41 @@ test('packages.html enforces 100% Creem Live MoR isolation, strict CSP & analyti
     );
   }
 });
+
+test('packages.html and board.html omit privileged ?labels= on GitHub issue compose links, lock read-only brief preview, and resolve fallback anchors', () => {
+  const pkgHtml = readUtf8NoBom(path.join(DOCS_DIR, 'packages.html'));
+  const boardHtml = readUtf8NoBom(path.join(DOCS_DIR, 'board.html'));
+  const indexHtml = readUtf8NoBom(path.join(DOCS_DIR, 'index.html'));
+
+  // Non-collaborators cannot set labels via /issues/new?labels=..., which risks GitHub 404 or broken query handling.
+  assert.equal(/issues\/new\?labels=/i.test(pkgHtml), false, 'packages.html must not pass ?labels= on /issues/new');
+  assert.ok(
+    pkgHtml.includes("https://github.com/augustfu-droid/kestrel-devtools-site/issues/new?title="),
+    'packages.html must prefill only title and body on /issues/new'
+  );
+  assert.match(
+    pkgHtml,
+    /<textarea\s+id="briefOutput"[^>]*\baria-describedby="briefHelp"[^>]*\breadonly\b/i,
+    'packages.html briefOutput must be readonly and linked to #briefHelp so copy and GitHub prefill never desync'
+  );
+  assert.ok(pkgHtml.includes('id="briefHelp"'), 'packages.html must define #briefHelp');
+  assert.ok(
+    pkgHtml.includes("if (pkgSelect.value.split(' ')[0] !== codePrefix)"),
+    'packages.html card button must preserve an already-selected higher tier of the same package'
+  );
+  assert.equal(
+    pkgHtml.includes('Zero-PII Check   : Confirmed'),
+    false,
+    'packages.html must ask the buyer to review private details rather than pre-asserting Zero-PII check'
+  );
+
+  // Guestbook compose links must also omit ?labels= while preserving LABEL = 'guestbook' on API reads.
+  assert.equal(/issues\/new[\s\S]{0,160}\?labels=/i.test(boardHtml), false, 'board.html compose links must not pass ?labels=');
+  assert.match(boardHtml, /\?title='\s*\+\s*encodeURIComponent/, 'board.html compose links must prefill ?title= directly');
+  assert.equal(/href="\.\/#contact"/i.test(boardHtml), false, 'board.html must not link to non-existent ./#contact');
+  assert.ok(boardHtml.includes('href="./#support"'), 'board.html must route software/book support to ./#support');
+  assert.ok(boardHtml.includes('href="./packages.html#scope-brief"'), 'board.html must route project briefs to ./packages.html#scope-brief');
+  assert.ok(/\bid="support"/.test(indexHtml), 'index.html must expose #support target referenced by board.html');
+  assert.ok(/\bid="scope-brief"/.test(pkgHtml), 'packages.html must expose #scope-brief target referenced by board.html');
+});
+

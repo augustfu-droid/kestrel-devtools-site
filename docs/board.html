@@ -100,15 +100,15 @@
 
     <h1><span class="en">Guestbook</span><span class="zh">留言板</span></h1>
     <p class="lede">
-      <span class="en">Ask a question, report a bug, or tell us what is missing. Every message gets a public answer — no account, no email required.</span>
-      <span class="zh">提问、报 bug、说缺什么都可以。每条都会公开回复——不用注册，不用留邮箱。</span>
+      <span class="en">Read messages here or sign in to GitHub to ask a question or report a bug.</span>
+      <span class="zh">浏览留言无需登录。要提问或报错，请先登录 GitHub。</span>
     </p>
 
     <div class="compose">
       <h2><span class="en">Leave a message</span><span class="zh">写留言</span></h2>
       <p>
-        <span class="en">Messages live in this site's public GitHub issue tracker, so nothing is locked inside a vendor database you cannot audit later.</span>
-        <span class="zh">留言存放在本站的公开 GitHub issue 里，不会被锁在你事后无法核对的厂商数据库里。</span>
+        <span class="en">Review your draft on GitHub before submitting. Posted issues are public under your GitHub username. Messages appear here once tagged for the guestbook.</span>
+        <span class="zh">按钮会打开 GitHub 草稿页。请核对后再提交。内容和 GitHub 用户名会公开，维护者添加留言标签后才会显示在这里。</span>
       </p>
       <div class="btnrow">
         <a class="btn" id="new-question" href="#" target="_blank" rel="noopener noreferrer">
@@ -120,8 +120,8 @@
       </div>
     </div>
     <p class="privacy">
-      <span class="en"><strong>Two ways in.</strong> The buttons open a pre-filled GitHub form — one click, posts under your GitHub name. No GitHub account? Use the <a href="./#contact">contact route on the home page</a> instead; it reaches the same inbox.</span>
-      <span class="zh"><strong>两种投递方式。</strong>按钮会打开预填好的 GitHub 表单，一键发布，用你的 GitHub 名字署名。没有 GitHub 账号？用<a href="./#contact">首页的联系方式</a>，进的是同一个收件箱。</span>
+      <span class="en"><strong>Keep private details out of public posts.</strong> For an existing software or book order, use <a href="./#support">customer support</a>. For project work, <a href="./packages.html#scope-brief">copy a brief</a> into your existing marketplace conversation.</span>
+      <span class="zh"><strong>不要公开个人信息、密钥或订单号。</strong>软件和电子书订单请走<a href="./#support">售后支持</a>。定制开发可<a href="./packages.html#scope-brief">复制需求单</a>，粘贴到已有的接单平台对话中。</span>
     </p>
 
     <div class="boardhead">
@@ -203,11 +203,9 @@
 
     function setComposeLinks() {
       var q = 'https://github.com/' + OWNER + '/' + REPO + '/issues/new'
-        + '?labels=' + LABEL
-        + '&title=' + encodeURIComponent(t('[Question] ', '[提问] '));
+        + '?title=' + encodeURIComponent(t('[Question] ', '[提问] '));
       var b = 'https://github.com/' + OWNER + '/' + REPO + '/issues/new'
-        + '?labels=' + LABEL + ',bug'
-        + '&title=' + encodeURIComponent(t('[Bug] ', '[Bug] '));
+        + '?title=' + encodeURIComponent(t('[Bug] ', '[Bug] '));
       document.getElementById('new-question').href = q;
       document.getElementById('new-bug').href = b;
     }

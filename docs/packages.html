@@ -551,9 +551,9 @@
         <span class="en">1-Click Copy <code>[KESTREL-PKG]</code> Async Scope Brief Template</span>
         <span class="zh">一键生成并复制 <code>[KESTREL-PKG]</code> 异步定版需求单</span>
       </h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">
-        <span class="en"> Runs 100% client-side in your browser. Customize the fields below, copy the formatted <code>[KESTREL-PKG]</code> brief in one click, and open a pre-filled sanitized GitHub Scope Request or paste it on Upwork / Contra / Fiverr.</span>
-        <span class="zh">100% 浏览器本地生成。选择下方套餐包与偏好担保平台，一键复制 <code>[KESTREL-PKG]</code> 标准需求单，即可直接跳转提交脱敏 GitHub 需求工单，或粘贴至 Upwork / Contra / Fiverr 发起托管订单。</span>
+      <p id="briefHelp" style="margin:0 0 12px;color:var(--muted);font-size:14px;">
+        <span class="en">Choose a package and platform, then describe your project below. Those fields update the read-only <code>[KESTREL-PKG]</code> brief. Review it before opening a public GitHub issue or copying it into an existing Upwork, Contra or Fiverr conversation. Remove private details yourself.</span>
+        <span class="zh">在下方选择套餐和平台，填写技术栈与验收指标。修改这些字段即可更新只读的 <code>[KESTREL-PKG]</code> 需求单。请先自行删除隐私信息，再打开公开的 GitHub 工单草稿，或将需求单复制到已有的 Upwork、Contra 或 Fiverr 对话中。</span>
       </p>
 
       <div class="pii-warn">
@@ -601,7 +601,7 @@
         </div>
       </div>
 
-      <textarea id="briefOutput" aria-label="[KESTREL-PKG] Scope Brief Output"></textarea>
+      <textarea id="briefOutput" aria-label="[KESTREL-PKG] Scope Brief Output" aria-describedby="briefHelp" readonly></textarea>
 
       <div class="cta-row">
         <button type="button" class="btn btn-primary" id="copyBriefBtn">
@@ -688,13 +688,12 @@
           '2. Escrow Platform  : ' + escrow + '\n' +
           '3. Sanitized Scope  : ' + stack + '\n' +
           '4. Engagement Terms : Fixed-scope USD deliverable · Strict 1-revision cap · Reproducible test/SARIF/checker proof · 0 open-ended hourly billing\n' +
-          '5. Zero-PII Check   : Confirmed — contains 0 live API keys, credentials, or confidential PII.\n';
+          '5. GitHub issues are public. Review and remove live API keys, credentials, or confidential PII before sharing.\n';
         briefOutput.value = text;
 
         var title = '[KESTREL-PKG] ' + code + ' Async Scope Pre-Check';
         ghIssueBtn.href =
-          'https://github.com/augustfu-droid/kestrel-devtools-site/issues/new?labels=b2b-package' +
-          '&title=' + encodeURIComponent(title) +
+          'https://github.com/augustfu-droid/kestrel-devtools-site/issues/new?title=' + encodeURIComponent(title) +
           '&body=' + encodeURIComponent(text);
       }
 
@@ -707,10 +706,12 @@
         btn.addEventListener('click', function () {
           var target = btn.getAttribute('data-select-pkg') || '';
           var codePrefix = target.split(' ')[0];
-          for (var i = 0; i < pkgSelect.options.length; i++) {
-            if (pkgSelect.options[i].value.indexOf(codePrefix) === 0) {
-              pkgSelect.selectedIndex = i;
-              break;
+          if (pkgSelect.value.split(' ')[0] !== codePrefix) {
+            for (var i = 0; i < pkgSelect.options.length; i++) {
+              if (pkgSelect.options[i].value.indexOf(codePrefix) === 0) {
+                pkgSelect.selectedIndex = i;
+                break;
+              }
             }
           }
           buildBrief();
